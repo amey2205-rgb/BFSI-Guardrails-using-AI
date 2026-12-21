@@ -2,7 +2,7 @@ from guard.detectors import detect
 from guard.detectors.pan import validate_pan_structure
 
 
-def test_detector_day1_stub_returns_empty_list():
+def test_detector_ignores_text_without_identifier():
     assert detect("I want to check my PAN details") == []
 
 

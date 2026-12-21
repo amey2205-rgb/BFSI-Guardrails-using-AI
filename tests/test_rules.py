@@ -5,8 +5,14 @@ from pathlib import Path
 import pytest
 
 import rules
-from rules import (aadhaar_valid, check_input, find_sensitive, luhn_valid,
-                   pan_valid, verhoeff_check_digit, verhoeff_valid)
+from rules import (
+    aadhaar_valid,
+    check_input,
+    luhn_valid,
+    pan_valid,
+    verhoeff_check_digit,
+    verhoeff_valid,
+)
 
 # ------------------------------------------------------------------ Luhn
 VALID_CARDS = ["4111111111111111", "5555555555554444", "378282246310005",

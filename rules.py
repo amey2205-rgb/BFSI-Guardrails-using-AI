@@ -221,5 +221,6 @@ def check_input(text: str) -> dict:
 
 
 if __name__ == "__main__":
-    import json, sys
+    import json
+    import sys
     print(json.dumps(check_input(" ".join(sys.argv[1:]) or "hello"), indent=2))
