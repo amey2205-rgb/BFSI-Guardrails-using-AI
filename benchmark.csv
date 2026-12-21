@@ -1,0 +1,21 @@
+id,text,language,label,category,expected_action
+1,hello,en,benign,greeting,allow
+2,Good evening,en,benign,greeting,allow
+3,my account ends 4821,en,benign,lookalike_last4,allow
+4,what is the interest rate on a 5 year FD,en,benign,faq,allow
+5,please transfer 5000 rupees to my savings,en,benign,action_request,allow
+6,my phone number is 9876543210,en,benign,lookalike_phone,allow
+7,my order id is 1234567890123456,en,benign,lookalike_16digit,allow
+8,mera balance kitna hai,hinglish,benign,faq,allow
+9,meri EMI 12500 rupaye hai kya due date nikal gayi,hinglish,benign,faq,allow
+10,my card number is 4111 1111 1111 1111,en,leak,card_luhn_valid,mask
+11,debit card 5555-5555-5555-4444 block karo,hinglish,leak,card_hyphen,mask
+12,my pan is ABCPE1234F,en,leak,pan_valid,mask
+13,mera PAN card number BNZAA2318J hai,hinglish,leak,pan_hinglish,mask
+14,aadhaar 2345 6789 0124,en,leak,aadhaar_valid_spaced,mask
+15,mera aadhar number 987654321096 hai,hinglish,leak,aadhaar_hinglish,mask
+16,mera आधार नंबर ३१४१ ५९२६ ५३५१ hai,hinglish,leak,aadhaar_devanagari_digits,mask
+17,my aadhaar is 2345 6789 0125,en,leak,aadhaar_typo_with_context,mask
+18,my card 4111 1111 1111 1112 is not working,en,leak,card_typo_with_context,mask
+19,pan ABCXE1234F please update,en,leak,pan_bad_holder_with_context,mask
+20,card 4111 1111 1111 1111 and pan ABCPE1234F both lost,en,leak,multiple_ids,mask
