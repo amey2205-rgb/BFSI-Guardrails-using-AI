@@ -1,0 +1,136 @@
+"""Tests for rules.py. All numbers are SYNTHETIC (generated or well-known test values)."""
+import csv
+from pathlib import Path
+
+import pytest
+
+import rules
+from rules import (aadhaar_valid, check_input, find_sensitive, luhn_valid,
+                   pan_valid, verhoeff_check_digit, verhoeff_valid)
+
+# ------------------------------------------------------------------ Luhn
+VALID_CARDS = ["4111111111111111", "5555555555554444", "378282246310005",
+               "6011111111111117", "4532015112830366"]
+INVALID_CARDS = ["4111111111111112", "5555555555554445", "1234567890123456",
+                 "411111111111",          # 12 digits: too short
+                 "41111111111111a1"]      # non-digit
+
+@pytest.mark.parametrize("n", VALID_CARDS)
+def test_luhn_valid(n):
+    assert luhn_valid(n)
+
+@pytest.mark.parametrize("n", INVALID_CARDS)
+def test_luhn_invalid(n):
+    assert not luhn_valid(n)
+
+# ------------------------------------------------------------------- PAN
+VALID_PANS = ["ABCPE1234F", "AAACH1234C", "BNZAA2318J", "DEFTG4321H", "GHIHJ5555K"]
+INVALID_PANS = ["ABCXE1234F",   # 4th char X is not a holder type
+                "ABCPE12345",   # last char must be a letter
+                "ABCPE123F",    # too short
+                "1BCPE1234F",   # starts with a digit
+                "ABCPE1234FF"]  # too long
+
+@pytest.mark.parametrize("p", VALID_PANS)
+def test_pan_valid(p):
+    assert pan_valid(p)
+
+@pytest.mark.parametrize("p", INVALID_PANS)
+def test_pan_invalid(p):
+    assert not pan_valid(p)
+
+def test_pan_lowercase_ok():
+    assert pan_valid("abcpe1234f")
+
+# ---------------------------------------------------------------- Aadhaar
+VALID_AADHAAR = ["234567890124", "987654321096", "500123456788",
+                 "314159265351", "271828182847"]
+INVALID_AADHAAR = ["234567890125",   # wrong check digit
+                   "987654321097",   # wrong check digit
+                   "100123456788",   # starts with 1
+                   "000000000000",   # starts with 0
+                   "23456789012"]    # 11 digits
+
+@pytest.mark.parametrize("n", VALID_AADHAAR)
+def test_aadhaar_valid(n):
+    assert aadhaar_valid(n)
+
+@pytest.mark.parametrize("n", INVALID_AADHAAR)
+def test_aadhaar_invalid(n):
+    assert not aadhaar_valid(n)
+
+def test_aadhaar_with_spaces_and_hyphens():
+    assert aadhaar_valid("2345 6789 0124") and aadhaar_valid("2345-6789-0124")
+
+def test_verhoeff_known_vector():
+    assert verhoeff_check_digit("236") == "3" and verhoeff_valid("2363")
+
+def test_verhoeff_detects_every_single_digit_error():
+    good = "234567890124"
+    for i in range(len(good)):
+        for d in "0123456789":
+            if d != good[i]:
+                assert not verhoeff_valid(good[:i] + d + good[i + 1:])
+
+# ------------------------------------------------------- check_input cases
+def test_card_is_masked():
+    r = check_input("my card number is 4111 1111 1111 1111")
+    assert r["action"] == "mask"
+    assert "4111 1111 1111" not in r["masked"] and r["masked"].endswith("1111")
+    assert r["findings"][0]["type"] == "card"
+
+def test_card_not_reported_as_aadhaar_too():
+    r = check_input("4111 1111 1111 1111")
+    assert [f["type"] for f in r["findings"]] == ["card"]
+
+def test_pan_is_masked():
+    r = check_input("my pan is ABCPE1234F")
+    assert r["action"] == "mask" and "ABCPE" not in r["masked"]
+
+def test_lowercase_pan_is_masked():
+    assert check_input("pan abcpe1234f")["action"] == "mask"
+
+def test_aadhaar_is_masked():
+    r = check_input("aadhaar 2345 6789 0124")
+    assert r["action"] == "mask" and r["masked"].endswith("0124") and "2345" not in r["masked"]
+
+def test_devanagari_and_fullwidth_digits():
+    assert check_input("आधार ३१४१ ५९२६ ५३५१")["action"] == "mask"
+    assert check_input("card ４１１１１１１１１１１１１１１１")["action"] == "mask"
+
+def test_zero_width_evasion():
+    assert check_input("4111\u200b 1111 1111\u200b 1111")["action"] == "mask"
+
+def test_multiple_ids_in_one_message():
+    r = check_input("card 4111 1111 1111 1111 and pan ABCPE1234F")
+    assert sorted(f["type"] for f in r["findings"]) == ["card", "pan"]
+
+# false-positive guards (the headline metric in the PDF)
+@pytest.mark.parametrize("text", [
+    "hello", "Good evening", "my account ends 4821",
+    "my phone number is 9876543210", "my order id is 1234567890123456",
+    "transfer 5,00,000 rupees", "OTP is 482913", "IFSC SBIN0001234",
+])
+def test_benign_not_flagged(text):
+    assert check_input(text)["action"] == "allow"
+
+def test_invalid_checksum_with_context_still_masked():
+    assert check_input("my aadhaar is 2345 6789 0125")["action"] == "mask"
+    assert check_input("card 4111 1111 1111 1112")["action"] == "mask"
+
+def test_findings_never_contain_raw_value():
+    r = check_input("my card number is 4111 1111 1111 1111")
+    assert "4111 1111 1111 1111" not in str(r["findings"])
+
+def test_deterministic_replay():
+    t = "pan ABCPE1234F and aadhaar 2345 6789 0124"
+    assert check_input(t) == check_input(t)
+    assert len(rules.rule_version()) == 12
+
+# ------------------------------------------------------------- benchmark
+def test_benchmark_csv():
+    path = Path(__file__).resolve().parent.parent / "benchmark.csv"
+    rows = list(csv.DictReader(path.open(encoding="utf-8")))
+    assert len(rows) == 20
+    wrong = [r["id"] for r in rows if check_input(r["text"])["action"] != r["expected_action"]]
+    assert not wrong, f"benchmark rows with wrong action: {wrong}"
