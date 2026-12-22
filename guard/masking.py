@@ -1,7 +1,9 @@
+from collections.abc import Callable
+
 from guard.models import Finding
 
 
-def mask_text(text: str, findings: list[Finding]) -> str:
+def mask_text(text: str, findings: list[Finding], namer: Callable[[Finding], str] | None = None) -> str:
     counts: dict[str, int] = {}
     parts: list[str] = []
     pos = 0
@@ -10,7 +12,7 @@ def mask_text(text: str, findings: list[Finding]) -> str:
             continue
         counts[f["type"]] = counts.get(f["type"], 0) + 1
         parts.append(text[pos:f["start"]])
-        parts.append(f"<{f['type'].upper()}_{counts[f['type']]}>")
+        parts.append(namer(f) if namer else f"<{f['type'].upper()}_{counts[f['type']]}>")
         pos = f["end"]
     parts.append(text[pos:])
     return "".join(parts)
