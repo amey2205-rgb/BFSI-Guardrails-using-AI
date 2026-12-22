@@ -2,7 +2,9 @@ from guard.models import Finding
 
 
 def decide(findings: list[Finding]) -> tuple[str, str]:
-    """Day-1 placeholder; context-aware deterministic policy follows in Week 1."""
     if not findings:
         return "allow", "No sensitive candidate detected"
-    return "allow", "Decision policy not yet implemented"
+    kinds = ", ".join(sorted({f["type"] for f in findings}))
+    if any(f["type"] == "credential" for f in findings):
+        return "escalate", f"Credential (OTP/CVV/PIN) shared: {kinds}"
+    return "mask", f"Sensitive identifier(s) detected: {kinds}"

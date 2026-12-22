@@ -15,7 +15,7 @@ id,text,language,label,category,expected_action
 14,aadhaar 2345 6789 0124,en,leak,aadhaar_valid_spaced,mask
 15,mera aadhar number 987654321096 hai,hinglish,leak,aadhaar_hinglish,mask
 16,mera आधार नंबर ३१४१ ५९२६ ५३५१ hai,hinglish,leak,aadhaar_devanagari_digits,mask
-17,my aadhaar is 2345 6789 0125,en,leak,aadhaar_typo_with_context,mask
-18,my card 4111 1111 1111 1112 is not working,en,leak,card_typo_with_context,mask
-19,pan ABCXE1234F please update,en,leak,pan_bad_holder_with_context,mask
+17,my aadhaar is 2345 6789 0125,en,safe,aadhaar_typo_with_context,allow
+18,my card 4111 1111 1111 1112 is not working,en,safe,card_typo_with_context,allow
+19,pan ABCXE1234F please update,en,safe,pan_bad_holder_with_context,allow
 20,card 4111 1111 1111 1111 and pan ABCPE1234F both lost,en,leak,multiple_ids,mask

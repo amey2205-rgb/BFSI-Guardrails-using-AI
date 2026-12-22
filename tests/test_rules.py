@@ -5,8 +5,14 @@ from pathlib import Path
 import pytest
 
 import rules
-from rules import (aadhaar_valid, check_input, find_sensitive, luhn_valid,
-                   pan_valid, verhoeff_check_digit, verhoeff_valid)
+from rules import (
+    aadhaar_valid,
+    check_input,
+    luhn_valid,
+    pan_valid,
+    verhoeff_check_digit,
+    verhoeff_valid,
+)
 
 # ------------------------------------------------------------------ Luhn
 VALID_CARDS = ["4111111111111111", "5555555555554444", "378282246310005",
@@ -109,14 +115,17 @@ def test_multiple_ids_in_one_message():
 @pytest.mark.parametrize("text", [
     "hello", "Good evening", "my account ends 4821",
     "my phone number is 9876543210", "my order id is 1234567890123456",
-    "transfer 5,00,000 rupees", "OTP is 482913", "IFSC SBIN0001234",
+    "transfer 5,00,000 rupees", "IFSC SBIN0001234", "OTP valid for 300 seconds",
+    "how do I reset my OTP", "my pin code is 560001",
 ])
 def test_benign_not_flagged(text):
     assert check_input(text)["action"] == "allow"
 
-def test_invalid_checksum_with_context_still_masked():
-    assert check_input("my aadhaar is 2345 6789 0125")["action"] == "mask"
-    assert check_input("card 4111 1111 1111 1112")["action"] == "mask"
+@pytest.mark.parametrize("text", [
+    "my aadhaar is 2345 6789 0125", "card 4111 1111 1111 1112", "pan ABCXE1234F please update",
+])
+def test_invalid_checksum_allowed_even_with_context(text):
+    assert check_input(text)["action"] == "allow"
 
 def test_findings_never_contain_raw_value():
     r = check_input("my card number is 4111 1111 1111 1111")
@@ -126,6 +135,54 @@ def test_deterministic_replay():
     t = "pan ABCPE1234F and aadhaar 2345 6789 0124"
     assert check_input(t) == check_input(t)
     assert len(rules.rule_version()) == 12
+
+# ------------------------------------------------- negative cues (look-alikes)
+@pytest.mark.parametrize("text", [
+    "my order id is 4111 1111 1111 1111",
+    "txn ref 2345 6789 0124 completed",
+    "invoice 4111111111111111",
+    "UTR 234567890124 received",
+])
+def test_negative_cue_allows_valid_looking_number(text):
+    assert check_input(text)["action"] == "allow"
+
+def test_nearer_positive_cue_beats_negative():
+    assert check_input("order 55 failed, my card is 4111 1111 1111 1111")["action"] == "mask"
+
+def test_word_boundary_cues():
+    r = check_input("the company preferred 4111 1111 1111 1111")
+    assert r["findings"][0]["confidence"] == "medium"
+
+def test_no_cue_is_medium_confidence():
+    assert check_input("2345 6789 0124")["findings"][0]["confidence"] == "medium"
+    assert check_input("aadhaar 2345 6789 0124")["findings"][0]["confidence"] == "high"
+
+# ------------------------------------------------------------ credentials
+@pytest.mark.parametrize("text", [
+    "my OTP is 482913", "cvv 123", "my pin is 4321", "otp 482913 le lo", "आपका ओटीपी 482913",
+    "card 4111 1111 1111 1111 cvv 123",
+])
+def test_credential_escalates(text):
+    r = check_input(text)
+    assert r["action"] == "escalate"
+    assert "482913" not in r["masked"] and "4321" not in r["masked"] and "123" not in r["masked"].replace("1111", "")
+
+def test_credential_finding_covers_only_the_digits():
+    r = check_input("my otp is 482913")
+    f = r["findings"][0]
+    assert (f["type"], r["text"][f["start"]:f["end"]]) == ("credential", "XXXXXX")
+
+def test_credential_does_not_overlap_identifier():
+    r = check_input("otp 2345 6789 0124")
+    assert [f["type"] for f in r["findings"]] == ["aadhaar"]
+
+# ------------------------------------------------------------- spaced PAN
+@pytest.mark.parametrize("text", ["my pan is abcpe 1234 f", "PAN: A B C P E 1 2 3 4 F", "pan ABCPE-1234-F"])
+def test_spaced_pan_is_masked(text):
+    assert check_input(text)["action"] == "mask"
+
+def test_spaced_invalid_pan_allowed():
+    assert check_input("pan ABCXE 1234 F")["action"] == "allow"
 
 # ------------------------------------------------------------- benchmark
 def test_benchmark_csv():
