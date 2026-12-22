@@ -2,7 +2,7 @@
 rules.py - deterministic identifier rules for the BFSI guardrail (Day-1, Member 1).
 
 Pipeline per the PDF: normalise -> regex candidate -> checksum -> context cue.
-Everything here is pure Python (standard library only) and fully deterministic.
+Pure Python, fully deterministic; checksums come from guard.detectors.checksums.
 
 Public API
     luhn_valid(digits)            -> bool   (payment cards)
@@ -12,6 +12,7 @@ Public API
     aadhaar_valid(number)         -> bool   (12 digits, first digit 2-9, Verhoeff)
     find_sensitive(text)          -> list[dict]
     check_input(text)             -> {action, masked, text, findings, rule_version, reason}
+                                     action: allow | mask | escalate (credential found)
 
 Use SYNTHETIC data only. Never put real Aadhaar / PAN / card numbers in tests or logs.
 """
@@ -22,13 +23,16 @@ import re
 import unicodedata
 from pathlib import Path
 
+from guard.detectors.checksums import luhn, verhoeff
+from guard.detectors.checksums import verhoeff_check_digit as _check_digit
+
 # ---------------------------------------------------------------- normalisation
 _ZERO_WIDTH = dict.fromkeys(map(ord, "\u200b\u200c\u200d\u2060\ufeff"), None)
 
 
 def normalise(text: str) -> str:
     """NFKC (full-width digits -> ASCII), drop zero-width chars, map Devanagari digits.
-    Length-preserving for the common cases, so finding offsets stay meaningful."""
+    Not length-preserving: offsets refer to the normalised text (see guard.detectors)."""
     text = unicodedata.normalize("NFKC", text).translate(_ZERO_WIDTH)
     out = []
     for ch in text:
@@ -39,54 +43,18 @@ def normalise(text: str) -> str:
     return "".join(out)
 
 
-# ---------------------------------------------------------------------- Luhn
+# ------------------------------------------------------------------ checksums
 def luhn_valid(digits: str) -> bool:
-    """Luhn mod-10 check. Accepts only 13-19 digits (card length range)."""
-    if not digits.isdigit() or not 13 <= len(digits) <= 19:
-        return False
-    total = 0
-    for i, ch in enumerate(reversed(digits)):
-        n = int(ch)
-        if i % 2 == 1:
-            n *= 2
-            if n > 9:
-                n -= 9
-        total += n
-    return total % 10 == 0
-
-
-# ------------------------------------------------------------------ Verhoeff
-_D = [
-    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [1, 2, 3, 4, 0, 6, 7, 8, 9, 5],
-    [2, 3, 4, 0, 1, 7, 8, 9, 5, 6], [3, 4, 0, 1, 2, 8, 9, 5, 6, 7],
-    [4, 0, 1, 2, 3, 9, 5, 6, 7, 8], [5, 9, 8, 7, 6, 0, 4, 3, 2, 1],
-    [6, 5, 9, 8, 7, 1, 0, 4, 3, 2], [7, 6, 5, 9, 8, 2, 1, 0, 4, 3],
-    [8, 7, 6, 5, 9, 3, 2, 1, 0, 4], [9, 8, 7, 6, 5, 4, 3, 2, 1, 0],
-]
-_P = [
-    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [1, 5, 7, 6, 2, 8, 3, 0, 9, 4],
-    [5, 8, 0, 3, 7, 9, 6, 1, 4, 2], [8, 9, 1, 6, 0, 4, 3, 5, 2, 7],
-    [9, 4, 5, 3, 1, 2, 6, 8, 7, 0], [4, 2, 8, 6, 5, 7, 3, 9, 0, 1],
-    [2, 7, 9, 3, 8, 0, 6, 4, 1, 5], [7, 0, 4, 6, 9, 1, 3, 2, 5, 8],
-]
-_INV = [0, 4, 3, 2, 1, 5, 6, 7, 8, 9]
+    """Luhn mod-10 check, 13-19 digits (card length range)."""
+    return 13 <= len(digits) <= 19 and luhn(digits)
 
 
 def verhoeff_valid(digits: str) -> bool:
-    if not digits.isdigit():
-        return False
-    c = 0
-    for i, ch in enumerate(reversed(digits)):
-        c = _D[c][_P[i % 8][int(ch)]]
-    return c == 0
+    return verhoeff(digits)
 
 
 def verhoeff_check_digit(digits: str) -> str:
-    """Check digit to append to `digits` so the result passes verhoeff_valid."""
-    c = 0
-    for i, ch in enumerate(reversed(digits)):
-        c = _D[c][_P[(i + 1) % 8][int(ch)]]
-    return str(_INV[c])
+    return _check_digit(digits)
 
 
 # ----------------------------------------------------------------- Aadhaar/PAN
@@ -110,20 +78,42 @@ def pan_valid(pan: str) -> bool:
 # --------------------------------------------------------------- candidates
 _CARD_RE = re.compile(r"(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)")
 _AADHAAR_RE = re.compile(r"(?<!\d)\d{4}[ -]?\d{4}[ -]?\d{4}(?!\d)")
-_PAN_RE = re.compile(r"(?<![A-Za-z0-9])[A-Za-z]{5}\d{4}[A-Za-z](?![A-Za-z0-9])")
+_PAN_RE = re.compile(r"(?<![A-Za-z0-9])(?:[A-Za-z][ -]?){5}(?:\d[ -]?){4}[A-Za-z](?![A-Za-z0-9])")
+_CRED_RE = re.compile(
+    r"(?:\b(?:otp|cvv2?|cvc|mpin|pin)\b(?!\s*-?\s*code)|ओटीपी)"
+    r"(?P<gap>[^\d\n]{0,25}?)(?<!\d)(?P<val>\d{3,8})(?!\d)",
+    re.IGNORECASE,
+)
+_CRED_SKIP_RE = re.compile(r"expire|valid|within|minute|second|digit|length|resend", re.IGNORECASE)
 
-# context cues (English + Hinglish + Devanagari); looked for near the candidate
-_CONTEXT = {
-    "card": ("card", "credit", "debit", "cc ", "visa", "mastercard", "rupay", "cvv", "कार्ड"),
-    "aadhaar": ("aadhaar", "aadhar", "adhar", "uidai", "uid", "आधार"),
-    "pan": ("pan", "permanent account", "पैन"),
+
+def _cue_re(words: tuple[str, ...]) -> re.Pattern:
+    ascii_words = [re.escape(w) for w in words if w.isascii()]
+    other = [re.escape(w) for w in words if not w.isascii()]
+    parts = ([r"\b(?:" + "|".join(ascii_words) + r")\b"] if ascii_words else []) + other
+    return re.compile("|".join(parts), re.IGNORECASE)
+
+
+_CUES = {
+    "card": _cue_re(("card", "credit", "debit", "cc", "visa", "mastercard", "rupay", "cvv", "कार्ड")),
+    "aadhaar": _cue_re(("aadhaar", "aadhar", "adhar", "uidai", "uid", "आधार")),
+    "pan": _cue_re(("pan", "permanent account", "पैन")),
 }
+_NEGATIVE = _cue_re((
+    "order", "ref", "reference", "txn", "transaction", "invoice", "tracking",
+    "awb", "utr", "receipt", "ticket", "booking", "complaint", "ऑर्डर",
+))
 _WINDOW_BEFORE, _WINDOW_AFTER = 40, 15
 
 
-def _has_context(text: str, start: int, end: int, kind: str) -> bool:
-    window = text[max(0, start - _WINDOW_BEFORE): end + _WINDOW_AFTER].lower()
-    return any(cue in window for cue in _CONTEXT[kind])
+def _nearest(rx: re.Pattern, text: str, start: int, end: int) -> tuple[int, str] | None:
+    """Closest cue to the candidate as (distance, cue); None if no cue in the window."""
+    best = None
+    for m in rx.finditer(text, max(0, start - _WINDOW_BEFORE), start):
+        best = min(best or (start, ""), (start - m.end(), m.group().lower()))
+    for m in rx.finditer(text, end, end + _WINDOW_AFTER):
+        best = min(best or (end + _WINDOW_AFTER, ""), (m.start() - end, m.group().lower()))
+    return best
 
 
 def _mask_keep_last(value: str, keep: int) -> str:
@@ -141,12 +131,14 @@ def _mask_keep_last(value: str, keep: int) -> str:
 
 # ------------------------------------------------------------------ detection
 def find_sensitive(text: str) -> list[dict]:
-    """Return findings sorted by position. Findings never hold the raw value.
+    """Findings sorted by position; they never hold the raw value.
 
-    Policy (false-positive aware):
-      checksum valid                   -> flag, confidence "high" (or "medium" w/o context for cards)
-      checksum invalid + context cue   -> flag, confidence "low"  (probably a typo of a real ID)
-      checksum invalid, no context     -> ignore (benign look-alike: order id, phone, etc.)
+    Policy (docs/contract.md):
+      checksum / PAN structure invalid          -> ignore
+      valid, nearest cue is negative (order/ref) -> ignore
+      valid, positive cue nearby                 -> flag "high"
+      valid, no cue                              -> flag "medium"
+      OTP/CVV/PIN keyword followed by digits     -> "credential" finding
     """
     text = normalise(text)
     findings: list[dict] = []
@@ -155,35 +147,39 @@ def find_sensitive(text: str) -> list[dict]:
     def overlaps(s: int, e: int) -> bool:
         return any(s < te and e > ts for ts, te in taken)
 
-    def add(kind, m, checksum_ok, ctx, keep):
-        if checksum_ok:
-            conf = "high" if (ctx or kind != "card") else "medium"
-        elif ctx:
-            conf = "low"
-        else:
+    def add(kind, m, valid, keep):
+        if not valid or overlaps(m.start(), m.end()):
+            return
+        pos = _nearest(_CUES[kind], text, m.start(), m.end())
+        neg = _nearest(_NEGATIVE, text, m.start(), m.end())
+        if neg and (not pos or neg[0] < pos[0]):
             return
         findings.append({
             "type": kind, "start": m.start(), "end": m.end(),
-            "checksum_ok": checksum_ok, "context": ctx, "confidence": conf,
+            "checksum_ok": None if kind == "pan" else True,
+            "context": bool(pos), "cue": pos[1] if pos else None,
+            "confidence": "high" if pos else "medium",
             "preview": _mask_keep_last(m.group(), keep),
         })
         taken.append((m.start(), m.end()))
 
     for m in _CARD_RE.finditer(text):
-        digits = re.sub(r"\D", "", m.group())
-        if 13 <= len(digits) <= 19:
-            add("card", m, luhn_valid(digits), _has_context(text, m.start(), m.end(), "card"), 4)
-
+        add("card", m, luhn_valid(re.sub(r"\D", "", m.group())), 4)
     for m in _AADHAAR_RE.finditer(text):
-        if overlaps(m.start(), m.end()):
-            continue
-        add("aadhaar", m, aadhaar_valid(m.group()),
-            _has_context(text, m.start(), m.end(), "aadhaar"), 4)
-
+        add("aadhaar", m, aadhaar_valid(m.group()), 4)
     for m in _PAN_RE.finditer(text):
-        if overlaps(m.start(), m.end()):
+        add("pan", m, pan_valid(re.sub(r"[ -]", "", m.group())), 4)
+
+    for m in _CRED_RE.finditer(text):
+        s, e = m.start("val"), m.end("val")
+        if _CRED_SKIP_RE.search(m.group("gap")) or overlaps(s, e):
             continue
-        add("pan", m, pan_valid(m.group()), _has_context(text, m.start(), m.end(), "pan"), 4)
+        findings.append({
+            "type": "credential", "start": s, "end": e, "checksum_ok": None,
+            "context": True, "cue": m.group().split()[0].lower(), "confidence": "high",
+            "preview": "X" * (e - s),
+        })
+        taken.append((s, e))
 
     return sorted(findings, key=lambda f: f["start"])
 
@@ -209,8 +205,9 @@ def check_input(text: str) -> dict:
     findings = find_sensitive(norm)
     masked = mask_text(norm, findings)
     kinds = sorted({f["type"] for f in findings})
+    action = "escalate" if "credential" in kinds else "mask" if findings else "allow"
     return {
-        "action": "mask" if findings else "allow",
+        "action": action,
         "masked": masked,
         "text": masked,
         "findings": findings,
@@ -221,5 +218,6 @@ def check_input(text: str) -> dict:
 
 
 if __name__ == "__main__":
-    import json, sys
+    import json
+    import sys
     print(json.dumps(check_input(" ".join(sys.argv[1:]) or "hello"), indent=2))

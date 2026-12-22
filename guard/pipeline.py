@@ -6,8 +6,8 @@ from guard.decision import decide
 from guard.detectors import detect
 from guard.masking import mask_text
 
-_CUES = Path(__file__).with_name("cues.yaml")
-RULE_VERSION = hashlib.sha256(_CUES.read_bytes()).hexdigest()[:12]
+_FILES = (Path(__file__).with_name("cues.yaml"), Path(__file__).parent.parent / "rules.py")
+RULE_VERSION = hashlib.sha256(b"".join(f.read_bytes() for f in _FILES)).hexdigest()[:12]
 
 
 def guard(session_id: str, text: str) -> dict:
