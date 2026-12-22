@@ -24,3 +24,7 @@ def test_overlap_and_bad_offsets_skipped():
     text = "abcdefghij"
     out = mask_text(text, [f("card", 0, 5), f("pan", 3, 8), f("pan", 6, 6), f("pan", 8, 99)])
     assert out == "<CARD_1>fghij"
+
+
+def test_custom_namer():
+    assert mask_text("a 1111 b", [f("card", 2, 6)], lambda x: "<X>") == "a <X> b"

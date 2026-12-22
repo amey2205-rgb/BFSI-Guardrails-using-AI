@@ -1,6 +1,9 @@
 import pytest
 
+from guard.pipeline import SESSIONS
+
 
 @pytest.fixture(autouse=True)
-def _log_to_tmp(tmp_path, monkeypatch):
+def _isolate(tmp_path, monkeypatch):
     monkeypatch.setenv("GUARD_LOG", str(tmp_path / "decisions.jsonl"))
+    SESSIONS.reset()

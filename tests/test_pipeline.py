@@ -1,6 +1,6 @@
 import json
 
-from guard import pipeline
+from guard import pipeline, session
 
 FINDING = {"type": "card", "start": 11, "end": 27, "checksum_ok": True, "cue": "card", "confidence": 1.0}
 TEXT = "my card is 4111111111111111"
@@ -13,7 +13,7 @@ def test_allow_keeps_text(tmp_path):
 
 
 def test_mask_replaces_and_logs(monkeypatch, tmp_path):
-    monkeypatch.setattr(pipeline, "detect", lambda text: [{**FINDING, "start": 11, "end": 27}])
+    monkeypatch.setattr(session, "detect", lambda text: [{**FINDING, "start": 11, "end": 27}])
     monkeypatch.setattr(pipeline, "decide", lambda findings: ("mask", "test"))
     out = pipeline.guard("s1", TEXT)
     assert out["masked"] == "my card is <CARD_1>"
@@ -22,6 +22,6 @@ def test_mask_replaces_and_logs(monkeypatch, tmp_path):
 
 
 def test_escalate_masks_credential(monkeypatch):
-    monkeypatch.setattr(pipeline, "detect", lambda text: [{**FINDING, "type": "credential", "start": 10, "end": 16}])
+    monkeypatch.setattr(session, "detect", lambda text: [{**FINDING, "type": "credential", "start": 10, "end": 16}])
     monkeypatch.setattr(pipeline, "decide", lambda findings: ("escalate", "otp"))
     assert pipeline.guard("s1", "my otp is 482913")["masked"] == "my otp is <CREDENTIAL_1>"
