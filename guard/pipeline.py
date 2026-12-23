@@ -1,4 +1,5 @@
 import hashlib
+import time
 from pathlib import Path
 
 from guard.audit import log_decision
@@ -12,6 +13,7 @@ RULE_VERSION = hashlib.sha256(b"".join(f.read_bytes() for f in _FILES)).hexdiges
 
 
 def guard(session_id: str, text: str) -> dict:
+    t0 = time.perf_counter()
     with SESSIONS.lock:
         findings = SESSIONS.add(session_id, text)
         action, reason = decide(findings)
@@ -20,7 +22,8 @@ def guard(session_id: str, text: str) -> dict:
             masked = mask_text(text, findings, SESSIONS.namer(session_id, text))
         SESSIONS.commit(session_id, text, masked, action, findings)
     result = {"action": action, "masked": masked, "findings": findings,
-              "rule_version": RULE_VERSION, "reason": reason}
+              "rule_version": RULE_VERSION, "reason": reason,
+              "latency_ms": round((time.perf_counter() - t0) * 1000, 3)}
     log_decision(session_id, result)
     return result
 

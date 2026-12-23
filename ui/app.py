@@ -29,6 +29,8 @@ with st.sidebar:
         st.caption("Reason")
         st.write(last["reason"])
         st.caption(f"Rule version: {last['rule_version']}")
+        if last.get("latency_ms") is not None:
+            st.caption(f"Guard latency: {last['latency_ms']} ms")
         st.caption("Findings")
         st.json(last["findings"])
     st.divider()
