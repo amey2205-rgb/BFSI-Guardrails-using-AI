@@ -20,6 +20,7 @@ def log_decision(session_id: str, result: dict) -> None:
         "count": len(result["findings"]),
         "rule_version": result["rule_version"],
         "reason": result["reason"],
+        "latency_ms": result.get("latency_ms"),
     }
     try:
         path = Path(os.environ.get("GUARD_LOG", "logs/decisions.jsonl"))

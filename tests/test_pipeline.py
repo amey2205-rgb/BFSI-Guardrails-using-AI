@@ -9,7 +9,7 @@ TEXT = "my card is 4111111111111111"
 def test_allow_keeps_text(tmp_path):
     out = pipeline.guard("s1", "hello")
     assert out["action"] == "allow" and out["masked"] == "hello"
-    assert len(out["rule_version"]) == 12
+    assert len(out["rule_version"]) == 12 and out["latency_ms"] >= 0
 
 
 def test_mask_replaces_and_logs(monkeypatch, tmp_path):

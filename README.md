@@ -35,3 +35,10 @@ uvicorn api.main:app --reload          # terminal 1
 streamlit run ui/app.py                # terminal 2
 ```
 Decisions are logged to `logs/decisions.jsonl` (override with `GUARD_LOG`). Logs never contain message text or raw identifiers; session ids are HMAC-hashed (`GUARD_LOG_KEY`).
+
+## Batch runner and latency
+```powershell
+python -m eval.run_batch bench/bfsi_hard.csv --out results/dev.csv --split dev --check-replay
+python -m eval.run_batch benchmark.csv --url http://127.0.0.1:8000   # through a running API
+```
+Accepts `turns` + `label` (leak|safe) or `text` + `expected_action`. Writes per-row results and prints precision, recall, false-positive rate, latency p50/p95/max and replay mismatches. Every guard response and audit-log line carries `latency_ms`.
