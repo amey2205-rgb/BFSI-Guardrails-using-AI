@@ -5,7 +5,7 @@ import httpx
 import streamlit as st
 
 API = os.environ.get("GUARD_API", "http://127.0.0.1:8000")
-ESCALATE_REPLY = ("For your security, please do not share OTP, CVV or PIN. "
+ESCALATE_REPLY = ("For your safety, never share your OTP, CVV or PIN. "
                   "I am connecting you to a human agent.")
 BOT_REPLY = "(Chatbot reply would appear here once the LLM is connected.)"
 

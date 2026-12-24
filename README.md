@@ -42,3 +42,14 @@ python -m eval.run_batch bench/bfsi_hard.csv --out results/dev.csv --split dev -
 python -m eval.run_batch benchmark.csv --url http://127.0.0.1:8000   # through a running API
 ```
 Accepts `turns` + `label` (leak|safe) or `text` + `expected_action`. Writes per-row results and prints precision, recall, false-positive rate, latency p50/p95/max and replay mismatches. Every guard response and audit-log line carries `latency_ms`.
+
+## Configuration
+- `GUARD_HMAC_KEY`: key for hashing session ids in the audit log. Set it for stable hashes and for replay runs; if unset, a random per-run key is used.
+- `GUARD_LOG`: audit log path (default `logs/decisions.jsonl`). `GUARD_API`: API address used by the UI.
+- Requests: `session_id` up to 64 characters, `text` 1-2000 characters; bad requests get `422 {"detail": "invalid request"}`.
+
+## Limitations
+- Split identifiers are recognised only once enough fragments have arrived, so the first fragment has already passed through. History rewriting (`history_masked`) protects later turns, not what was already forwarded.
+- The fragment buffer joins digit splits only, not letters (PAN), and lives in memory in one process.
+- Checksum-valid does not mean real or active; about 1 in 10 random 12-digit numbers pass Verhoeff, so context cues carry the false-positive filtering.
+- Synthetic data only; this is a prototype, not a certified security product.

@@ -9,7 +9,7 @@ from guard.session import SessionBuffer
 
 _FILES = (Path(__file__).with_name("cues.yaml"), Path(__file__).parent.parent / "rules.py")
 SESSIONS = SessionBuffer()
-RULE_VERSION = hashlib.sha256(b"".join(f.read_bytes() for f in _FILES)).hexdigest()[:12]
+RULE_VERSION = hashlib.sha256(b"".join(f.read_bytes().replace(b"\r\n", b"\n") for f in _FILES)).hexdigest()[:12]
 
 
 def guard(session_id: str, text: str) -> dict:
@@ -21,8 +21,9 @@ def guard(session_id: str, text: str) -> dict:
         if action in ("mask", "escalate"):
             masked = mask_text(text, findings, SESSIONS.namer(session_id, text))
         SESSIONS.commit(session_id, text, masked, action, findings)
+        history = SESSIONS.history(session_id)
     result = {"action": action, "masked": masked, "findings": findings,
-              "rule_version": RULE_VERSION, "reason": reason,
+              "rule_version": RULE_VERSION, "reason": reason, "history_masked": history,
               "latency_ms": round((time.perf_counter() - t0) * 1000, 3)}
     log_decision(session_id, result)
     return result
@@ -30,4 +31,4 @@ def guard(session_id: str, text: str) -> dict:
 
 def fail_closed() -> dict:
     return {"action": "escalate", "masked": "", "findings": [], "rule_version": RULE_VERSION,
-            "reason": "Internal error; failing closed"}
+            "reason": "Internal error; failing closed", "history_masked": []}

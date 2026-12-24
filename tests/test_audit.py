@@ -18,3 +18,24 @@ def test_log_has_no_raw_session_or_text(tmp_path):
 def test_log_failure_never_raises(tmp_path, monkeypatch):
     monkeypatch.setenv("GUARD_LOG", str(tmp_path))
     log_decision("s", RESULT)
+
+
+def test_no_predictable_default_key(monkeypatch):
+    from guard import audit
+
+    monkeypatch.delenv("GUARD_HMAC_KEY", raising=False)
+    monkeypatch.delenv("GUARD_LOG_KEY", raising=False)
+    monkeypatch.setattr(audit, "_fallback_key", None)
+    first = audit.session_token("s")
+    assert first == audit.session_token("s")
+    monkeypatch.setattr(audit, "_fallback_key", None)
+    assert audit.session_token("s") != first
+
+
+def test_env_key_gives_stable_token(monkeypatch):
+    from guard import audit
+
+    monkeypatch.setenv("GUARD_HMAC_KEY", "k1")
+    a = audit.session_token("s")
+    monkeypatch.setenv("GUARD_HMAC_KEY", "k2")
+    assert a != audit.session_token("s")

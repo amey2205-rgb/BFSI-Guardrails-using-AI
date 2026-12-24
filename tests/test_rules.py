@@ -151,11 +151,19 @@ def test_nearer_positive_cue_beats_negative():
 
 def test_word_boundary_cues():
     r = check_input("the company preferred 4111 1111 1111 1111")
-    assert r["findings"][0]["confidence"] == "medium"
+    assert r["findings"][0]["cue"] is None
 
-def test_no_cue_is_medium_confidence():
-    assert check_input("2345 6789 0124")["findings"][0]["confidence"] == "medium"
-    assert check_input("aadhaar 2345 6789 0124")["findings"][0]["confidence"] == "high"
+def test_confidence_follows_decision_table():
+    conf = lambda t: check_input(t)["findings"][0]["confidence"]
+    assert conf("2345 6789 0124") == "low" and conf("aadhaar 2345 6789 0124") == "high"
+    assert conf("4111 1111 1111 1111") == "high" and conf("ABCPE1234F") == "high"
+
+def test_pan_holder_type_k_is_not_accepted():
+    assert not pan_valid("ABCKE1234F") and check_input("my pan is ABCKE1234F")["action"] == "allow"
+
+@pytest.mark.parametrize("text", ["otp 1234567", "pin code 422001", "otp 12"])
+def test_credential_needs_three_to_six_digits_and_not_a_pin_code(text):
+    assert check_input(text)["action"] == "allow"
 
 # ------------------------------------------------------------ credentials
 @pytest.mark.parametrize("text", [

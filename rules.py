@@ -65,8 +65,8 @@ def aadhaar_valid(number: str) -> bool:
 
 
 # 4th char = holder type: P person, C company, H HUF, F firm, A AOP, T trust,
-# B BOI, L local authority, J artificial juridical person, G government, K (legacy)
-_PAN_HOLDER_TYPES = set("PCHFATBLJGK")
+# B BOI, L local authority, J artificial juridical person, G government (Income Tax Dept list)
+_PAN_HOLDER_TYPES = set("PCHFATBLJG")
 _PAN_STRUCT = re.compile(r"^[A-Z]{5}[0-9]{4}[A-Z]$")
 
 
@@ -81,7 +81,7 @@ _AADHAAR_RE = re.compile(r"(?<!\d)\d{4}[ -]?\d{4}[ -]?\d{4}(?!\d)")
 _PAN_RE = re.compile(r"(?<![A-Za-z0-9])(?:[A-Za-z][ -]?){5}(?:\d[ -]?){4}[A-Za-z](?![A-Za-z0-9])")
 _CRED_RE = re.compile(
     r"(?:\b(?:otp|cvv2?|cvc|mpin|pin)\b(?!\s*-?\s*code)|ओटीपी)"
-    r"(?P<gap>[^\d\n]{0,25}?)(?<!\d)(?P<val>\d{3,8})(?!\d)",
+    r"(?P<gap>[^\d\n]{0,25}?)(?<!\d)(?P<val>\d{3,6})(?!\d)",
     re.IGNORECASE,
 )
 _CRED_SKIP_RE = re.compile(r"expire|valid|within|minute|second|digit|length|resend", re.IGNORECASE)
@@ -137,7 +137,7 @@ def find_sensitive(text: str) -> list[dict]:
       checksum / PAN structure invalid          -> ignore
       valid, nearest cue is negative (order/ref) -> ignore
       valid, positive cue nearby                 -> flag "high"
-      valid, no cue                              -> flag "medium"
+      valid, no cue                              -> flag "high" (card, PAN) or "low" (Aadhaar)
       OTP/CVV/PIN keyword followed by digits     -> "credential" finding
     """
     text = normalise(text)
@@ -158,7 +158,7 @@ def find_sensitive(text: str) -> list[dict]:
             "type": kind, "start": m.start(), "end": m.end(),
             "checksum_ok": None if kind == "pan" else True,
             "context": bool(pos), "cue": pos[1] if pos else None,
-            "confidence": "high" if pos else "medium",
+            "confidence": "high" if pos or kind != "aadhaar" else "low",
             "preview": _mask_keep_last(m.group(), keep),
         })
         taken.append((m.start(), m.end()))
