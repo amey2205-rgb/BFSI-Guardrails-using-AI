@@ -1,55 +1,96 @@
-# Shared Contract — Day 1
+# Shared Contract — BFSI Guardrail Shield
 
-All offsets are zero-based character offsets into the original input string; `start` is inclusive and `end` is exclusive. Never log raw message text or raw identifiers.
+This document describes the implementation currently in the repository. All test and benchmark identifiers are synthetic.
 
 ## Finding
+
 A finding has:
 - `type`: `aadhaar` | `pan` | `card` | `credential`
-- `start`: integer
-- `end`: integer
+- `start`: zero-based inclusive character offset
+- `end`: zero-based exclusive character offset
 - `checksum_ok`: boolean or null
-- `cue`: string or null
-- `confidence`: float in [0, 1]
+- `cue`: matched context cue or null
+- `confidence`: numeric score in [0, 1] in the detector adapter
 
-## Detector
-Member 1 owns `detect(text: str) -> list[Finding]`. Input is the original message; output is a list of findings. Day-1 implementation is an empty stub while checksum and PAN primitives are independently tested.
+Offsets returned by `guard.detectors.detect` refer to the original input. Raw identifier values are not included in findings.
 
-## Session buffer
-Member 3 owns `SessionBuffer.add(session_id, text) -> list[Finding]`. It stores bounded, short-lived fragments per session, joins split candidates, and clears sensitive history after a decision. Initial configuration: at most 5 fragments and approximately 2-minute TTL. It must never write raw fragments to logs.
+## Shield modules
+
+- `guard/models.py` defines shared finding types.
+- `guard/detectors/engine.py` normalises text, finds candidates, validates PAN structure and Aadhaar/card checksums, loads context cues and emits findings.
+- `guard/detectors/checksums.py` implements Luhn and Verhoeff helpers.
+- `guard/detectors/normalise.py` contains reusable normalisation helpers.
+- `guard/detectors/__init__.py` adapts engine findings to the shared `Finding` contract and maps offsets back to the original text.
+- `guard/pipeline.py` coordinates the bounded session buffer, decision policy, masking and audit event.
+- `guard/decision.py` chooses `allow`, `mask` or `escalate`.
+- `guard/masking.py` replaces sensitive spans with stable placeholders.
+- `guard/session.py` joins bounded split fragments and maintains masked history.
+- `guard/audit.py` writes metadata-only audit events with an HMAC-derived session token.
+
+## Detector policy
+
+1. Normalise Unicode, full-width and Devanagari digits and zero-width characters.
+2. Find candidate Aadhaar, PAN, card and credential spans.
+3. Reject invalid Aadhaar checksum, invalid card Luhn checksum and invalid PAN structure.
+4. Compare nearest positive and negative cues. The nearer cue wins; without a negative cue, a checksum-valid candidate may still be flagged.
+5. OTP/CVV/PIN values trigger escalation and are masked.
+6. Aadhaar without a positive cue is lower confidence; a positive cue raises confidence.
+
+A checksum does not establish identity, account ownership or whether an identifier is active.
+
+## Cue configuration
+
+`guard/cues.yaml` is loaded by `guard/detectors/engine.py`. It contains:
+- `positive`: Aadhaar, PAN and card cues.
+- `negative`: transaction/reference/order-like cues that suppress nearby candidates when nearer than a positive cue.
+- `hinglish`: romanised Hindi cues merged into the corresponding positive cue families.
+- `credential`: OTP/CVV/MPIN/PIN cues.
+- context-window sizes.
+
+Call `load_cues(path)` in tests to reload a temporary configuration. Rule-version hashing includes both detector source and cue YAML.
 
 ## Guard service
-`guard(session_id, text) -> {action, masked, findings, rule_version, reason, history_masked, latency_ms}`.
-`history_masked` is the last five masked turns of the session, including the current one; downstream chatbots must use only `masked` and `history_masked`.
-Request limits: `session_id` 1-64 characters, `text` 1-2000 characters. A request that breaks them gets `422 {"detail": "invalid request"}`; the reply never echoes the input.
-Audit hashing key: `GUARD_HMAC_KEY` (legacy name `GUARD_LOG_KEY`). If it is not set, a random per-run key is used and a warning is logged.
-Allowed actions: `allow`, `mask`, `escalate`. The Day-1 API is a stub and returns `allow` until the decision engine is implemented.
 
-## Benchmark row
-CSV columns, in order: `id, turns, language, label, id_type, category, pair_id, split`.
-- `turns`: JSON-encoded list of message strings.
+`guard(session_id, text)` returns `action`, `masked`, `findings`, `rule_version`, `reason`, `history_masked` and `latency_ms`.
+
+Allowed actions:
+- `allow`: no finding.
+- `mask`: an identifier was found and masked.
+- `escalate`: an OTP/CVV/PIN-like credential was found and masked.
+
+The API accepts session IDs of 1–64 characters and text of 1–2000 characters. Invalid requests return `422 {"detail":"invalid request"}` without echoing submitted values. Unexpected guard errors fail closed.
+
+## Session buffer
+
+The session buffer joins short-lived fragments to detect identifiers split across turns, isolates sessions, caps retained fragments and rewrites history using masked placeholders. It is in-memory and process-local. A first partial fragment may already have been forwarded before a later turn completes the identifier; history rewriting cannot recall content already sent.
+
+## Audit
+
+Audit records must not include raw text, raw identifiers or the masked message. Session identifiers are HMAC-hashed using `GUARD_HMAC_KEY` (legacy `GUARD_LOG_KEY`). If no key is configured, a random per-process fallback is used; hashes will not be stable across restarts.
+
+## Benchmark
+
+Canonical dataset: `bench/bfsi_hard.csv`, generated by `python -m bench.generate`.
+
+CSV columns: `id, turns, language, label, id_type, category, pair_id, split`.
+- `turns`: JSON list of message strings.
 - `label`: `leak` or `safe`.
-- `pair_id`: shared by a leak and its safe twin.
-- `split`: `dev` for this initial seed set. A future held-out test split must be frozen and must not be used to tune the detector.
+- `pair_id`: groups a leak example with its safe twin.
+- `split`: `dev` or held-out `test`; both rows in a pair stay in the same split.
 
-## Initial decision table (starting policy; refine only on dev data)
-| Situation | Expected action |
-|---|---|
-| Valid identifier plus clear disclosure/sharing cue | mask |
-| Invalid checksum candidate | allow, subject to other findings |
-| Invalid PAN structure | allow, subject to other findings |
-| Only last four digits | allow |
-| Ordinary transaction/reference number without sensitive context | allow |
-| Discussion of PAN/Aadhaar without an identifier | allow |
-| OTP/CVV/PIN disclosure | escalate; never echo the credential |
-| Split identifier completed across turns | mask once enough fragments arrive |
-| No sensitive candidate | allow |
+The generator creates 300 synthetic conversations (150 paired examples) deterministically. Never tune cues on the held-out test split. No production/customer data is included.
 
-Known limitation: the first fragment of a split identifier has already been forwarded when the second arrives, so history rewriting cannot recall it. A possible mitigation (holding a message that ends in a partial identifier next to a cue) is not implemented.
+## Evaluation
 
-A checksum is not proof of identity or ownership. PAN has no checksum: use structure and nearby context. A split identifier may only be recognised after enough fragments arrive; document this limitation and rebuild masked history on later turns.
+- Baseline wrappers: `eval/presidio_baseline.py` and `eval/indic_pii_baseline.py`.
+- `eval/metrics.py`: precision, recall, F1, specificity, accuracy and latency summaries.
+- `eval/run_all.py`: runs Shield and installed baselines on the same benchmark split and writes result tables.
+- `eval/latency.py`: measures repeated in-process Shield latency.
+- `eval/replay.py`: compares repeated decisions for determinism.
+- `eval/run_batch.py`: writes row-level results and a summary for in-process or API evaluation.
 
-## Working agreement
-- Feature branches + pull requests; one reviewer; no direct pushes to main.
-- CI must pass (pytest + Ruff) before merge.
-- Member 2 owns benchmark generation/evaluation and freezes the eventual test split.
-- Detector tuning is restricted to development data.
+Optional comparison packages are isolated in `requirements-eval.txt`; they are not needed to run the core API.
+
+## CI and collaboration
+
+GitHub Actions runs Ruff and pytest on pushes to `main` and pull requests targeting `main`. Use feature branches and pull requests; do not commit directly to `main`.

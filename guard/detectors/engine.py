@@ -1,5 +1,5 @@
 """
-guard/detectors/rules.py - deterministic identifier rules for the BFSI guardrail (Member 1).
+guard/detectors/engine.py - deterministic identifier rules for the BFSI guardrail (Member 1).
 
 Pipeline per the PDF: normalise -> regex candidate -> checksum -> context cue.
 Deterministic; checksums come from guard.detectors.checksums, cue lists from guard/cues.yaml.
@@ -107,9 +107,10 @@ def load_cues(path: Path | str = CUES_PATH) -> None:
     global _CUES, _NEGATIVE, _CRED_RE, _WINDOW_BEFORE, _WINDOW_AFTER
     with open(path, encoding="utf-8") as fh:
         cfg = yaml.safe_load(fh)
-    _CUES = {kind: _cue_re(cfg["positive"][kind]) for kind in ("card", "aadhaar", "pan")}
+    hinglish = cfg.get("hinglish", {})
+    _CUES = {kind: _cue_re(cfg["positive"][kind] + hinglish.get(kind, [])) for kind in ("card", "aadhaar", "pan")}
     _NEGATIVE = _cue_re(cfg["negative"])
-    _CRED_RE = _cred_re(cfg["credential"])
+    _CRED_RE = _cred_re(cfg["credential"] + hinglish.get("credential", []))
     _WINDOW_BEFORE = int(cfg.get("window_chars", 40))
     _WINDOW_AFTER = int(cfg.get("window_after_chars", 15))
 
@@ -229,7 +230,7 @@ def check_input(text: str) -> dict:
     }
 
 
-if __name__ == "__main__":  # python -m guard.detectors.rules "text"
+if __name__ == "__main__":  # python -m guard.detectors.engine "text"
     import json
     import sys
     print(json.dumps(check_input(" ".join(sys.argv[1:]) or "hello"), indent=2))

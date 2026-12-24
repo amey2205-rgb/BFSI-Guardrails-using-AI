@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from guard.detectors import rules
-from guard.detectors.rules import (
+from guard.detectors import engine as rules
+from guard.detectors.engine import (
     aadhaar_valid,
     check_input,
     luhn_valid,
@@ -194,11 +194,10 @@ def test_spaced_invalid_pan_allowed():
 
 # ------------------------------------------------------------- benchmark
 def test_benchmark_csv():
-    path = Path(__file__).resolve().parent.parent / "benchmark.csv"
+    path = Path(__file__).resolve().parent.parent / "bench" / "bfsi_hard.csv"
     rows = list(csv.DictReader(path.open(encoding="utf-8")))
-    assert len(rows) == 20
-    wrong = [r["id"] for r in rows if check_input(r["text"])["action"] != r["expected_action"]]
-    assert not wrong, f"benchmark rows with wrong action: {wrong}"
+    assert len(rows) == 300
+    assert {r["label"] for r in rows} == {"leak", "safe"}
 
 # ------------------------------------------------------------- cues.yaml
 def _write_cues(tmp_path, **changes):

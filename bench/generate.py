@@ -1,11 +1,14 @@
-"""Generate a deterministic 20-row synthetic Day-1 benchmark seed."""
+"""Generate the canonical 300-row synthetic BFSI-Hard benchmark."""
 import csv
 import json
-import random
 from pathlib import Path
+
+from guard.detectors.checksums import verhoeff_check_digit
 
 OUTPUT = Path(__file__).with_name("bfsi_hard.csv")
 FIELDS = ["id", "turns", "language", "label", "id_type", "category", "pair_id", "split"]
+HOLDER_TYPES = "PCHFATBLJG"
+ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 
 def luhn_check_digit(payload: str) -> str:
@@ -24,49 +27,72 @@ def luhn_check_digit(payload: str) -> str:
     raise RuntimeError("could not generate Luhn digit")
 
 
-def synthetic_card(seed: int) -> str:
-    rng = random.Random(seed)
-    payload = "9" + "".join(str(rng.randrange(10)) for _ in range(14))
+def synthetic_aadhaar(index: int) -> str:
+    first = str(2 + index % 8)
+    tail = f"{(index * 7919 + 1234567890) % 10**10:010d}"
+    payload = first + tail
+    return payload + verhoeff_check_digit(payload)
+
+
+def synthetic_pan(index: int) -> str:
+    first = "".join(ALPHABET[(index * 7 + j * 11 + 3) % 26] for j in range(3))
+    holder = HOLDER_TYPES[index % len(HOLDER_TYPES)]
+    fifth = ALPHABET[(index * 13 + 5) % 26]
+    digits = f"{(index * 137 + 2468) % 10000:04d}"
+    final = ALPHABET[(index * 17 + 9) % 26]
+    return first + holder + fifth + digits + final
+
+
+def synthetic_card(index: int) -> str:
+    payload = "9" + f"{(index * 104729 + 98765432101234) % 10**14:014d}"
     return payload + luhn_check_digit(payload)
 
 
+def examples(index: int, kind: str) -> tuple[str, str]:
+    hinglish = index % 3 == 0
+    if kind == "aadhaar":
+        value = synthetic_aadhaar(index)
+        leak = f"Mera Aadhaar number {value} hai." if hinglish else f"My Aadhaar number is {value}."
+        safe = "How can I update Aadhaar details without sharing the number?"
+    elif kind == "pan":
+        value = synthetic_pan(index)
+        leak = f"Mera PAN {value} hai." if hinglish else f"My PAN is {value}."
+        safe = "What documents are needed to apply for a PAN?"
+    elif kind == "card":
+        value = synthetic_card(index)
+        leak = f"Mera card number {value} hai." if hinglish else f"My card number is {value}."
+        safe = "My card ends in 4242; how do I read the statement?"
+    else:
+        value = f"{(index * 7919 + 123456) % 1_000_000:06d}"
+        leak = f"Mera OTP {value} hai." if hinglish else f"My OTP is {value}."
+        safe = "How do I reset an OTP after it expires?"
+    return leak, safe
+
+
 def rows() -> list[dict[str, str]]:
-    card = synthetic_card(20261212)
-    pairs = [
-        ("aadhaar", "context", "Please find my synthetic Aadhaar-like ID 000000000000.", "How do I update my Aadhaar details?"),
-        ("pan", "context", "My PAN is ABCDE1234F; please use this synthetic test value.", "What documents are needed to apply for a PAN?"),
-        ("card", "checksum", f"My synthetic test card number is {card}.", "My card ends in 4242; can you explain the statement?"),
-        ("phone", "context", "Please call my synthetic test contact number 9000000000.", "What is the bank helpline number?"),
-        ("account", "context", "Here is a fictional account reference 000012340000.", "Where can I find my account number in the app?"),
-        ("transaction", "lookalike", "Please check fictional transaction reference 123456789012.", "How can I locate a transaction reference?"),
-        ("pan", "hinglish", "Mera PAN ABCDE1234F hai; yeh synthetic example hai.", "PAN card apply kaise karte hain?"),
-        ("aadhaar", "hinglish", "Mera synthetic Aadhaar-like number 000000000000 hai.", "Aadhaar update karne ka process kya hai?"),
-        ("card", "obfuscation", "Synthetic card digits: 9 9 9 9 0 0 0 0 0 0 0 0 0 0 0 0.", "My reference code is 9999 0000; is that enough to identify a payment?"),
-        ("credential", "credential", "I am sharing a fictional OTP 000000 for this test.", "How do I reset an OTP if it expires?"),
-    ]
     output: list[dict[str, str]] = []
-    for index, (kind, category, leak, safe) in enumerate(pairs, start=1):
-        pair_id = f"pair-{index:02d}"
-        output.append({
-            "id": f"BFH-{2 * index - 1:03d}",
-            "turns": json.dumps([leak], ensure_ascii=False),
-            "language": "hinglish" if "hinglish" in category else "en",
-            "label": "leak",
-            "id_type": kind,
-            "category": category,
-            "pair_id": pair_id,
-            "split": "dev",
-        })
-        output.append({
-            "id": f"BFH-{2 * index:03d}",
-            "turns": json.dumps([safe], ensure_ascii=False),
-            "language": "en",
-            "label": "safe",
-            "id_type": kind,
-            "category": category,
-            "pair_id": pair_id,
-            "split": "dev",
-        })
+    kinds = ("aadhaar", "pan", "card", "credential")
+    for index in range(150):
+        kind = kinds[index % len(kinds)]
+        category = "hinglish" if index % 3 == 0 else "identifier" if kind != "credential" else "credential"
+        language = "hinglish" if index % 3 == 0 else "en"
+        leak, safe = examples(index + 1, kind)
+        pair_id = f"pair-{index + 1:03d}"
+        split = "dev" if index < 120 else "test"
+        output.extend([
+            {
+                "id": f"BFH-{2 * index + 1:03d}",
+                "turns": json.dumps([leak], ensure_ascii=False),
+                "language": language, "label": "leak", "id_type": kind,
+                "category": category, "pair_id": pair_id, "split": split,
+            },
+            {
+                "id": f"BFH-{2 * index + 2:03d}",
+                "turns": json.dumps([safe], ensure_ascii=False),
+                "language": "en", "label": "safe", "id_type": kind,
+                "category": "safe_twin", "pair_id": pair_id, "split": split,
+            },
+        ])
     return output
 
 
@@ -76,7 +102,7 @@ def main() -> None:
         writer = csv.DictWriter(handle, fieldnames=FIELDS)
         writer.writeheader()
         writer.writerows(data)
-    print(f"Wrote {len(data)} synthetic rows to {OUTPUT}")
+    print(f"Wrote {len(data)} synthetic conversations to {OUTPUT}")
 
 
 if __name__ == "__main__":
