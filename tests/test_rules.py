@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-import rules
-from rules import (
+from guard.detectors import rules
+from guard.detectors.rules import (
     aadhaar_valid,
     check_input,
     luhn_valid,
@@ -151,11 +151,19 @@ def test_nearer_positive_cue_beats_negative():
 
 def test_word_boundary_cues():
     r = check_input("the company preferred 4111 1111 1111 1111")
-    assert r["findings"][0]["confidence"] == "medium"
+    assert r["findings"][0]["cue"] is None
 
-def test_no_cue_is_medium_confidence():
-    assert check_input("2345 6789 0124")["findings"][0]["confidence"] == "medium"
-    assert check_input("aadhaar 2345 6789 0124")["findings"][0]["confidence"] == "high"
+def test_confidence_follows_decision_table():
+    conf = lambda t: check_input(t)["findings"][0]["confidence"]
+    assert conf("2345 6789 0124") == "low" and conf("aadhaar 2345 6789 0124") == "high"
+    assert conf("4111 1111 1111 1111") == "high" and conf("ABCPE1234F") == "high"
+
+def test_pan_holder_type_k_is_not_accepted():
+    assert not pan_valid("ABCKE1234F") and check_input("my pan is ABCKE1234F")["action"] == "allow"
+
+@pytest.mark.parametrize("text", ["otp 1234567", "pin code 422001", "otp 12"])
+def test_credential_needs_three_to_six_digits_and_not_a_pin_code(text):
+    assert check_input(text)["action"] == "allow"
 
 # ------------------------------------------------------------ credentials
 @pytest.mark.parametrize("text", [
@@ -191,3 +199,38 @@ def test_benchmark_csv():
     assert len(rows) == 20
     wrong = [r["id"] for r in rows if check_input(r["text"])["action"] != r["expected_action"]]
     assert not wrong, f"benchmark rows with wrong action: {wrong}"
+
+# ------------------------------------------------------------- cues.yaml
+def _write_cues(tmp_path, **changes):
+    import yaml
+    cfg = yaml.safe_load(rules.CUES_PATH.read_text(encoding="utf-8"))
+    cfg.update(changes)
+    path = tmp_path / "cues.yaml"
+    path.write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+    return path
+
+
+def test_negative_cues_come_from_yaml(tmp_path):
+    text = "zzz 4111 1111 1111 1111"
+    assert check_input(text)["action"] == "mask"
+    try:
+        rules.load_cues(_write_cues(tmp_path, negative=["zzz"]))
+        assert check_input(text)["action"] == "allow"
+    finally:
+        rules.load_cues()
+    assert check_input(text)["action"] == "mask"
+
+
+def test_credential_keywords_come_from_yaml(tmp_path):
+    try:
+        rules.load_cues(_write_cues(tmp_path, credential=["passcode"]))
+        assert check_input("my passcode is 4821")["action"] == "escalate"
+        assert check_input("my otp is 482913")["action"] == "allow"
+    finally:
+        rules.load_cues()
+
+
+def test_rule_version_changes_with_cues(tmp_path, monkeypatch):
+    before = rules.rule_version()
+    monkeypatch.setattr(rules, "CUES_PATH", _write_cues(tmp_path, negative=["zzz"]))
+    assert rules.rule_version() != before

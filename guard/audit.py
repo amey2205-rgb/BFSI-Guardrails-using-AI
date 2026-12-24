@@ -1,13 +1,29 @@
 import hashlib
 import hmac
 import json
+import logging
 import os
+import secrets
 from datetime import UTC, datetime
 from pathlib import Path
 
+log = logging.getLogger("guard.audit")
+_fallback_key: bytes | None = None
+
+
+def _key() -> bytes:
+    global _fallback_key
+    env = os.environ.get("GUARD_HMAC_KEY") or os.environ.get("GUARD_LOG_KEY")
+    if env:
+        return env.encode()
+    if _fallback_key is None:
+        _fallback_key = secrets.token_bytes(32)
+        log.warning("GUARD_HMAC_KEY not set: using a random key for this run; session hashes will differ between runs")
+    return _fallback_key
+
 
 def session_token(session_id: str) -> str:
-    key = os.environ.get("GUARD_LOG_KEY", "dev-only-key").encode()
+    key = _key()
     return hmac.new(key, session_id.encode(), hashlib.sha256).hexdigest()[:16]
 
 

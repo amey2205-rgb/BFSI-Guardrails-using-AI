@@ -1,8 +1,8 @@
 """
-rules.py - deterministic identifier rules for the BFSI guardrail (Day-1, Member 1).
+guard/detectors/rules.py - deterministic identifier rules for the BFSI guardrail (Member 1).
 
 Pipeline per the PDF: normalise -> regex candidate -> checksum -> context cue.
-Pure Python, fully deterministic; checksums come from guard.detectors.checksums.
+Deterministic; checksums come from guard.detectors.checksums, cue lists from guard/cues.yaml.
 
 Public API
     luhn_valid(digits)            -> bool   (payment cards)
@@ -22,6 +22,8 @@ import hashlib
 import re
 import unicodedata
 from pathlib import Path
+
+import yaml
 
 from guard.detectors.checksums import luhn, verhoeff
 from guard.detectors.checksums import verhoeff_check_digit as _check_digit
@@ -65,8 +67,8 @@ def aadhaar_valid(number: str) -> bool:
 
 
 # 4th char = holder type: P person, C company, H HUF, F firm, A AOP, T trust,
-# B BOI, L local authority, J artificial juridical person, G government, K (legacy)
-_PAN_HOLDER_TYPES = set("PCHFATBLJGK")
+# B BOI, L local authority, J artificial juridical person, G government (Income Tax Dept list)
+_PAN_HOLDER_TYPES = set("PCHFATBLJG")
 _PAN_STRUCT = re.compile(r"^[A-Z]{5}[0-9]{4}[A-Z]$")
 
 
@@ -79,31 +81,40 @@ def pan_valid(pan: str) -> bool:
 _CARD_RE = re.compile(r"(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)")
 _AADHAAR_RE = re.compile(r"(?<!\d)\d{4}[ -]?\d{4}[ -]?\d{4}(?!\d)")
 _PAN_RE = re.compile(r"(?<![A-Za-z0-9])(?:[A-Za-z][ -]?){5}(?:\d[ -]?){4}[A-Za-z](?![A-Za-z0-9])")
-_CRED_RE = re.compile(
-    r"(?:\b(?:otp|cvv2?|cvc|mpin|pin)\b(?!\s*-?\s*code)|ओटीपी)"
-    r"(?P<gap>[^\d\n]{0,25}?)(?<!\d)(?P<val>\d{3,8})(?!\d)",
-    re.IGNORECASE,
-)
 _CRED_SKIP_RE = re.compile(r"expire|valid|within|minute|second|digit|length|resend", re.IGNORECASE)
+CUES_PATH = Path(__file__).resolve().parent.parent / "cues.yaml"
 
 
-def _cue_re(words: tuple[str, ...]) -> re.Pattern:
+def _cue_re(words: list[str]) -> re.Pattern:
     ascii_words = [re.escape(w) for w in words if w.isascii()]
     other = [re.escape(w) for w in words if not w.isascii()]
     parts = ([r"\b(?:" + "|".join(ascii_words) + r")\b"] if ascii_words else []) + other
     return re.compile("|".join(parts), re.IGNORECASE)
 
 
-_CUES = {
-    "card": _cue_re(("card", "credit", "debit", "cc", "visa", "mastercard", "rupay", "cvv", "कार्ड")),
-    "aadhaar": _cue_re(("aadhaar", "aadhar", "adhar", "uidai", "uid", "आधार")),
-    "pan": _cue_re(("pan", "permanent account", "पैन")),
-}
-_NEGATIVE = _cue_re((
-    "order", "ref", "reference", "txn", "transaction", "invoice", "tracking",
-    "awb", "utr", "receipt", "ticket", "booking", "complaint", "ऑर्डर",
-))
-_WINDOW_BEFORE, _WINDOW_AFTER = 40, 15
+def _cred_re(words: list[str]) -> re.Pattern:
+    ascii_words = [re.escape(w) for w in words if w.isascii()]
+    other = [re.escape(w) for w in words if not w.isascii()]
+    keyword = ([r"\b(?:" + "|".join(ascii_words) + r")\b(?!\s*-?\s*code)"] if ascii_words else []) + other
+    return re.compile(
+        "(?:" + "|".join(keyword) + r")(?P<gap>[^\d\n]{0,25}?)(?<!\d)(?P<val>\d{3,6})(?!\d)",
+        re.IGNORECASE,
+    )
+
+
+def load_cues(path: Path | str = CUES_PATH) -> None:
+    """(Re)load the cue lists from YAML; called once at import and by tests."""
+    global _CUES, _NEGATIVE, _CRED_RE, _WINDOW_BEFORE, _WINDOW_AFTER
+    with open(path, encoding="utf-8") as fh:
+        cfg = yaml.safe_load(fh)
+    _CUES = {kind: _cue_re(cfg["positive"][kind]) for kind in ("card", "aadhaar", "pan")}
+    _NEGATIVE = _cue_re(cfg["negative"])
+    _CRED_RE = _cred_re(cfg["credential"])
+    _WINDOW_BEFORE = int(cfg.get("window_chars", 40))
+    _WINDOW_AFTER = int(cfg.get("window_after_chars", 15))
+
+
+load_cues()
 
 
 def _nearest(rx: re.Pattern, text: str, start: int, end: int) -> tuple[int, str] | None:
@@ -137,7 +148,7 @@ def find_sensitive(text: str) -> list[dict]:
       checksum / PAN structure invalid          -> ignore
       valid, nearest cue is negative (order/ref) -> ignore
       valid, positive cue nearby                 -> flag "high"
-      valid, no cue                              -> flag "medium"
+      valid, no cue                              -> flag "high" (card, PAN) or "low" (Aadhaar)
       OTP/CVV/PIN keyword followed by digits     -> "credential" finding
     """
     text = normalise(text)
@@ -158,7 +169,7 @@ def find_sensitive(text: str) -> list[dict]:
             "type": kind, "start": m.start(), "end": m.end(),
             "checksum_ok": None if kind == "pan" else True,
             "context": bool(pos), "cue": pos[1] if pos else None,
-            "confidence": "high" if pos else "medium",
+            "confidence": "high" if pos or kind != "aadhaar" else "low",
             "preview": _mask_keep_last(m.group(), keep),
         })
         taken.append((m.start(), m.end()))
@@ -194,7 +205,8 @@ def mask_text(text: str, findings: list[dict]) -> str:
 # ------------------------------------------------------------- rule version
 def rule_version() -> str:
     """12-hex SHA-256 of this file: any rule change gives a new version (for replay)."""
-    return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]
+    data = b"".join(f.read_bytes().replace(b"\r\n", b"\n") for f in (Path(__file__), CUES_PATH))
+    return hashlib.sha256(data).hexdigest()[:12]
 
 
 # ----------------------------------------------------------------- interface
@@ -217,7 +229,7 @@ def check_input(text: str) -> dict:
     }
 
 
-if __name__ == "__main__":
+if __name__ == "__main__":  # python -m guard.detectors.rules "text"
     import json
     import sys
     print(json.dumps(check_input(" ".join(sys.argv[1:]) or "hello"), indent=2))
