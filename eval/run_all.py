@@ -25,7 +25,7 @@ def main() -> int:
         try:
             imported = __import__(module, fromlist=["detect"])
             systems[name] = imported.detect
-        except Exception as exc:
+        except (ImportError, RuntimeError, AttributeError, TypeError) as exc:
             optional.append(f"{name}: unavailable ({type(exc).__name__}: {exc})")
 
     output = []
@@ -37,7 +37,7 @@ def main() -> int:
                 flagged = any(bool(detect(message)) for message in messages)
                 expected.append(row["label"] == "leak")
                 predicted.append(flagged)
-        except Exception as exc:
+        except (ImportError, RuntimeError, AttributeError, TypeError) as exc:
             optional.append(f"{name}: skipped ({type(exc).__name__}: {exc})")
             continue
         metrics = classification_metrics(expected, predicted)

@@ -15,7 +15,7 @@ def main() -> int:
     parser.add_argument("--csv", default="bench/bfsi_hard.csv")
     parser.add_argument("--split", default="test", choices=("dev", "test"))
     args = parser.parse_args()
-    from guard.pipeline import SESSIONS, guard
+    from guard.pipeline import guard
     with open(args.csv, encoding="utf-8", newline="") as handle:
         rows = [row for row in csv.DictReader(handle) if row["split"] == args.split]
     mismatches = []
