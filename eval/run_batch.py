@@ -1,7 +1,7 @@
 """Run a benchmark CSV through the guard and write per-row results plus a summary.
 
 python -m eval.run_batch bench/bfsi_hard.csv --out results/dev.csv
-python -m eval.run_batch benchmark.csv --url http://127.0.0.1:8000 --check-replay
+python -m eval.run_batch bench/bfsi_hard.csv --url http://127.0.0.1:8000 --check-replay
 
 Input: either `turns` (JSON list) + `label` (leak|safe), or `text` + `expected_action`.
 A row is "flagged" when any turn returns mask or escalate.
