@@ -1,4 +1,4 @@
-import rules
+from guard.detectors import rules
 from guard.models import Finding
 
 _CONFIDENCE = {"high": 0.95, "medium": 0.6, "low": 0.3}

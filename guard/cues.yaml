@@ -1,15 +1,11 @@
-# Initial context cue vocabulary. Expand and test during detector v1.
-positive_sharing:
-  - "my pan is"
-  - "my aadhaar is"
-  - "account number is"
-  - "here is my card"
-  - "please find my"
-hindi_hinglish:
-  - "mera pan"
-  - "mera aadhaar"
-  - "yeh raha"
-credential_escalation:
-  - "otp"
-  - "cvv"
-  - "pin"
+# Context cues used by guard/detectors/rules.py. Tune on development data only.
+# Cues match whole words, case-insensitively (Devanagari entries match as plain text).
+# When a positive and a negative cue are both near a number, the nearer one wins.
+window_chars: 40          # how far before a candidate to look
+window_after_chars: 15    # how far after a candidate to look
+positive:
+  aadhaar: [aadhaar, aadhar, adhar, adhaar, uidai, uid, आधार]
+  pan: [pan, permanent account number, permanent account, income tax, पैन]
+  card: [card, credit, debit, cc, visa, mastercard, rupay, cvv, expiry, कार्ड]
+negative: [order, ref, reference, tracking, txn, transaction, utr, invoice, mobile, phone, awb, receipt, ticket, booking, complaint, ऑर्डर]
+credential: [otp, cvv, cvv2, cvc, mpin, pin, ओटीपी]

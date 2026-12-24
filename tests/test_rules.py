@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-import rules
-from rules import (
+from guard.detectors import rules
+from guard.detectors.rules import (
     aadhaar_valid,
     check_input,
     luhn_valid,
@@ -199,3 +199,38 @@ def test_benchmark_csv():
     assert len(rows) == 20
     wrong = [r["id"] for r in rows if check_input(r["text"])["action"] != r["expected_action"]]
     assert not wrong, f"benchmark rows with wrong action: {wrong}"
+
+# ------------------------------------------------------------- cues.yaml
+def _write_cues(tmp_path, **changes):
+    import yaml
+    cfg = yaml.safe_load(rules.CUES_PATH.read_text(encoding="utf-8"))
+    cfg.update(changes)
+    path = tmp_path / "cues.yaml"
+    path.write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+    return path
+
+
+def test_negative_cues_come_from_yaml(tmp_path):
+    text = "zzz 4111 1111 1111 1111"
+    assert check_input(text)["action"] == "mask"
+    try:
+        rules.load_cues(_write_cues(tmp_path, negative=["zzz"]))
+        assert check_input(text)["action"] == "allow"
+    finally:
+        rules.load_cues()
+    assert check_input(text)["action"] == "mask"
+
+
+def test_credential_keywords_come_from_yaml(tmp_path):
+    try:
+        rules.load_cues(_write_cues(tmp_path, credential=["passcode"]))
+        assert check_input("my passcode is 4821")["action"] == "escalate"
+        assert check_input("my otp is 482913")["action"] == "allow"
+    finally:
+        rules.load_cues()
+
+
+def test_rule_version_changes_with_cues(tmp_path, monkeypatch):
+    before = rules.rule_version()
+    monkeypatch.setattr(rules, "CUES_PATH", _write_cues(tmp_path, negative=["zzz"]))
+    assert rules.rule_version() != before

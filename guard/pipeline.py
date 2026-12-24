@@ -7,7 +7,7 @@ from guard.decision import decide
 from guard.masking import mask_text
 from guard.session import SessionBuffer
 
-_FILES = (Path(__file__).with_name("cues.yaml"), Path(__file__).parent.parent / "rules.py")
+_FILES = (Path(__file__).with_name("cues.yaml"), Path(__file__).with_name("detectors") / "rules.py")
 SESSIONS = SessionBuffer()
 RULE_VERSION = hashlib.sha256(b"".join(f.read_bytes().replace(b"\r\n", b"\n") for f in _FILES)).hexdigest()[:12]
 

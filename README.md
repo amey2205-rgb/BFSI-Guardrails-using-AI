@@ -48,6 +48,9 @@ Accepts `turns` + `label` (leak|safe) or `text` + `expected_action`. Writes per-
 - `GUARD_LOG`: audit log path (default `logs/decisions.jsonl`). `GUARD_API`: API address used by the UI.
 - Requests: `session_id` up to 64 characters, `text` 1-2000 characters; bad requests get `422 {"detail": "invalid request"}`.
 
+## Cues
+Context cue lists (positive, negative, credential keywords, window sizes) live in `guard/cues.yaml` and are loaded by `guard/detectors/rules.py`; editing the file changes detection and the rule version. Tune on development data only.
+
 ## Limitations
 - Split identifiers are recognised only once enough fragments have arrived, so the first fragment has already passed through. History rewriting (`history_masked`) protects later turns, not what was already forwarded.
 - The fragment buffer joins digit splits only, not letters (PAN), and lives in memory in one process.
