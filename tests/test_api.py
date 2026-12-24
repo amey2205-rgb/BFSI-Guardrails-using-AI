@@ -37,3 +37,12 @@ def test_guard_fails_closed(monkeypatch):
 
 def test_guard_rejects_bad_request():
     assert client.post("/guard", json={"text": "x"}).status_code == 422
+
+
+def test_failure_is_logged_without_message_text(monkeypatch, caplog):
+    def boom(session_id, text):
+        raise ValueError(f"bad input {text}")
+
+    monkeypatch.setattr(api.main, "guard", boom)
+    client.post("/guard", json={"session_id": "s", "text": "4111111111111111"})
+    assert "ValueError" in caplog.text and "4111111111111111" not in caplog.text
