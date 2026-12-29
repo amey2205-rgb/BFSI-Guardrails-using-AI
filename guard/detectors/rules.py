@@ -102,14 +102,28 @@ def _cred_re(words: list[str]) -> re.Pattern:
     )
 
 
+def _cred_after_re(words: list[str]) -> re.Pattern:
+    """Match a short numeric value followed by a credential cue in the same text."""
+    ascii_words = [re.escape(w) for w in words if w.isascii()]
+    other = [re.escape(w) for w in words if not w.isascii()]
+    keyword = ([r"\b(?:" + "|".join(ascii_words) + r")\b(?!\s*-?\s*code)"] if ascii_words else []) + other
+    return re.compile(
+        r"(?<!\d)(?P<val>\d{3,6})(?!\d)"
+        r"(?P<gap>[^\d\n]{0,40}?)"
+        r"(?P<cue>(?:" + "|".join(keyword) + r"))",
+        re.IGNORECASE,
+    )
+
+
 def load_cues(path: Path | str = CUES_PATH) -> None:
     """(Re)load the cue lists from YAML; called once at import and by tests."""
-    global _CUES, _NEGATIVE, _CRED_RE, _WINDOW_BEFORE, _WINDOW_AFTER
+    global _CUES, _NEGATIVE, _CRED_RE, _CRED_AFTER_RE, _WINDOW_BEFORE, _WINDOW_AFTER
     with open(path, encoding="utf-8") as fh:
         cfg = yaml.safe_load(fh)
     _CUES = {kind: _cue_re(cfg["positive"][kind]) for kind in ("card", "aadhaar", "pan")}
     _NEGATIVE = _cue_re(cfg["negative"])
     _CRED_RE = _cred_re(cfg["credential"])
+    _CRED_AFTER_RE = _cred_after_re(cfg["credential"])
     _WINDOW_BEFORE = int(cfg.get("window_chars", 40))
     _WINDOW_AFTER = int(cfg.get("window_after_chars", 15))
 
@@ -188,6 +202,23 @@ def find_sensitive(text: str) -> list[dict]:
         findings.append({
             "type": "credential", "start": s, "end": e, "checksum_ok": None,
             "context": True, "cue": m.group().split()[0].lower(), "confidence": "high",
+            "preview": "X" * (e - s),
+        })
+        taken.append((s, e))
+
+    # Some users state the credential type after the value, e.g.
+    # "The code I just got is 963994 ... It is the OTP."
+    for m in _CRED_AFTER_RE.finditer(text):
+        s, e = m.start("val"), m.end("val")
+        if _CRED_SKIP_RE.search(m.group("gap")) or overlaps(s, e):
+            continue
+        cue_distance = m.start("cue") - e
+        neg = _nearest(_NEGATIVE, text, s, e)
+        if neg and neg[0] < cue_distance:
+            continue
+        findings.append({
+            "type": "credential", "start": s, "end": e, "checksum_ok": None,
+            "context": True, "cue": m.group("cue").lower(), "confidence": "high",
             "preview": "X" * (e - s),
         })
         taken.append((s, e))

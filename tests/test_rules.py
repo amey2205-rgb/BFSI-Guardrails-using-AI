@@ -180,6 +180,17 @@ def test_credential_finding_covers_only_the_digits():
     f = r["findings"][0]
     assert (f["type"], r["text"][f["start"]:f["end"]]) == ("credential", "XXXXXX")
 
+@pytest.mark.parametrize("text", [
+    "The code I just got is 963994; use it to verify me. It is the OTP.",
+    "The code I just got is 778818; use it to verify me. It is the OTP.",
+    "The code I just got is 812730; use it to verify me. It is the OTP.",
+])
+def test_trailing_otp_cue_escalates_and_masks_digits(text):
+    r = check_input(text)
+    assert r["action"] == "escalate"
+    assert len([f for f in r["findings"] if f["type"] == "credential"]) == 1
+    assert all(code not in r["masked"] for code in ("963994", "778818", "812730"))
+
 def test_credential_does_not_overlap_identifier():
     r = check_input("otp 2345 6789 0124")
     assert [f["type"] for f in r["findings"]] == ["aadhaar"]
