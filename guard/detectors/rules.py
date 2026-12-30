@@ -226,11 +226,11 @@ def find_sensitive(text: str) -> list[dict]:
             continue
         before = text[max(0, s - 80):s]
         has_code_context = bool(re.search(
-            r"\\b(?:code|verification|passcode|one[- ]time|security code|login code|authentication code)\\b",
+            r"\b(?:code|verification|passcode|one[- ]time|security code|login code|authentication code)\b",
             before, re.IGNORECASE,
         ))
         direct_credential_statement = bool(re.search(
-            r"\\b(?:is|was)\\s+(?:the\\s+)?$",
+            r"\b(?:is|was)\s+(?:the\s+)?$",
             m.group("gap"), re.IGNORECASE,
         ))
         if not (has_code_context or direct_credential_statement):
