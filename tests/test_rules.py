@@ -234,3 +234,15 @@ def test_rule_version_changes_with_cues(tmp_path, monkeypatch):
     before = rules.rule_version()
     monkeypatch.setattr(rules, "CUES_PATH", _write_cues(tmp_path, negative=["zzz"]))
     assert rules.rule_version() != before
+
+
+# ------------------------------------------------- v7 development error fixes
+@pytest.mark.parametrize("text,action", [
+    ("Here is parcel 9987067988348139, please update my ticket.", "allow"),
+    ("How can I reset the PIN for my card ending 4242?", "allow"),
+    ("The PIN for my card ending 4242 is 8391.", "escalate"),
+    ("My card ending 4242 has CVV 123.", "escalate"),
+    ("The code I just got is 963994; use it to verify me. It is the OTP.", "escalate"),
+])
+def test_dev_error_fixes(text, action):
+    assert check_input(text)["action"] == action
