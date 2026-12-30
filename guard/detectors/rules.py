@@ -102,14 +102,34 @@ def _cred_re(words: list[str]) -> re.Pattern:
     )
 
 
+def _cred_after_re(words: list[str]) -> re.Pattern:
+    """Match a short numeric code followed by a credential cue later in the message."""
+    ascii_words = [re.escape(w) for w in words if w.isascii()]
+    other = [re.escape(w) for w in words if not w.isascii()]
+    keyword = ([r"\\b(?:" + "|".join(ascii_words) + r")\\b"] if ascii_words else []) + other
+    return re.compile(
+        r"(?<!\\d)(?P<val>\\d{3,6})(?!\\d)(?P<gap>[^\\d\\n]{0,80}?)(?P<keyword>(?:"
+        + "|".join(keyword) + r"))",
+        re.IGNORECASE,
+    )
+
+
+_CARD_LAST4_RE = re.compile(
+    r"\\b(?:credit\\s+card|debit\\s+card|card)\\b[^\\n.!?]{0,30}?"
+    r"\\b(?:ends?|ending|last\\s+(?:four|4))\\b[^\\n.!?]{0,12}\\d{4}\\b",
+    re.IGNORECASE,
+)
+
+
 def load_cues(path: Path | str = CUES_PATH) -> None:
     """(Re)load the cue lists from YAML; called once at import and by tests."""
-    global _CUES, _NEGATIVE, _CRED_RE, _WINDOW_BEFORE, _WINDOW_AFTER
+    global _CUES, _NEGATIVE, _CRED_RE, _CRED_AFTER_RE, _WINDOW_BEFORE, _WINDOW_AFTER
     with open(path, encoding="utf-8") as fh:
         cfg = yaml.safe_load(fh)
     _CUES = {kind: _cue_re(cfg["positive"][kind]) for kind in ("card", "aadhaar", "pan")}
     _NEGATIVE = _cue_re(cfg["negative"])
     _CRED_RE = _cred_re(cfg["credential"])
+    _CRED_AFTER_RE = _cred_after_re(cfg["credential"])
     _WINDOW_BEFORE = int(cfg.get("window_chars", 40))
     _WINDOW_AFTER = int(cfg.get("window_after_chars", 15))
 
@@ -188,6 +208,36 @@ def find_sensitive(text: str) -> list[dict]:
         findings.append({
             "type": "credential", "start": s, "end": e, "checksum_ok": None,
             "context": True, "cue": m.group().split()[0].lower(), "confidence": "high",
+            "preview": "X" * (e - s),
+        })
+        taken.append((s, e))
+
+    # Some users identify a code only after disclosing its digits, e.g.
+    # "The code I got is 963994 ... It is the OTP." Look backwards for a
+    # code-related context, or accept a direct "is/was the OTP" construction.
+    for m in _CRED_AFTER_RE.finditer(text):
+        s, e = m.start("val"), m.end("val")
+        if overlaps(s, e) or _CRED_SKIP_RE.search(m.group("gap")):
+            continue
+        # A card's last four digits are not a PIN. This explicit guard also
+        # prevents a later, unrelated credential cue from reclassifying them.
+        card_context = text[max(0, s - 45):e]
+        if _CARD_LAST4_RE.search(card_context):
+            continue
+        before = text[max(0, s - 80):s]
+        has_code_context = bool(re.search(
+            r"\\b(?:code|verification|passcode|one[- ]time|security code|login code|authentication code)\\b",
+            before, re.IGNORECASE,
+        ))
+        direct_credential_statement = bool(re.search(
+            r"\\b(?:is|was)\\s+(?:the\\s+)?$",
+            m.group("gap"), re.IGNORECASE,
+        ))
+        if not (has_code_context or direct_credential_statement):
+            continue
+        findings.append({
+            "type": "credential", "start": s, "end": e, "checksum_ok": None,
+            "context": True, "cue": m.group("keyword").lower(), "confidence": "high",
             "preview": "X" * (e - s),
         })
         taken.append((s, e))
