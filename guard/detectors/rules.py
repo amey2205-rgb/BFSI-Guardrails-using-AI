@@ -106,17 +106,17 @@ def _cred_after_re(words: list[str]) -> re.Pattern:
     """Match a short numeric code followed by a credential cue later in the message."""
     ascii_words = [re.escape(w) for w in words if w.isascii()]
     other = [re.escape(w) for w in words if not w.isascii()]
-    keyword = ([r"\\b(?:" + "|".join(ascii_words) + r")\\b"] if ascii_words else []) + other
+    keyword = ([r"\b(?:" + "|".join(ascii_words) + r")\b"] if ascii_words else []) + other
     return re.compile(
-        r"(?<!\\d)(?P<val>\\d{3,6})(?!\\d)(?P<gap>[^\\d\\n]{0,80}?)(?P<keyword>(?:"
+        r"(?<!\d)(?P<val>\d{3,6})(?!\d)(?P<gap>[^\d\n]{0,80}?)(?P<keyword>(?:"
         + "|".join(keyword) + r"))",
         re.IGNORECASE,
     )
 
 
 _CARD_LAST4_RE = re.compile(
-    r"\\b(?:credit\\s+card|debit\\s+card|card)\\b[^\\n.!?]{0,30}?"
-    r"\\b(?:ends?|ending|last\\s+(?:four|4))\\b[^\\n.!?]{0,12}\\d{4}\\b",
+    r"\b(?:credit\s+card|debit\s+card|card)\b[^\n.!?]{0,30}?"
+    r"\b(?:ends?|ending|last\s+(?:four|4))\b[^\n.!?]{0,12}\d{4}\b",
     re.IGNORECASE,
 )
 
