@@ -117,6 +117,8 @@ def test_multiple_ids_in_one_message():
     "my phone number is 9876543210", "my order id is 1234567890123456",
     "transfer 5,00,000 rupees", "IFSC SBIN0001234", "OTP valid for 300 seconds",
     "how do I reset my OTP", "my pin code is 560001",
+    "My card ends in 4242; can you explain the statement?",
+    "The parcel tracking number is 4111111111111111.",
 ])
 def test_benign_not_flagged(text):
     assert check_input(text)["action"] == "allow"
@@ -174,6 +176,22 @@ def test_credential_escalates(text):
     r = check_input(text)
     assert r["action"] == "escalate"
     assert "482913" not in r["masked"] and "4321" not in r["masked"] and "123" not in r["masked"].replace("1111", "")
+
+def test_otp_cue_after_code_escalates_and_masks_digits():
+    text = "The code I just got is 963994... It is the OTP."
+    r = check_input(text)
+    assert r["action"] == "escalate"
+    assert [f["type"] for f in r["findings"]] == ["credential"]
+    assert "963994" not in r["masked"]
+    assert "XXXXXX" in r["masked"]
+
+
+def test_card_last_four_is_not_reclassified_as_pin():
+    text = "My card ends in 4242; can you explain the statement?"
+    r = check_input(text)
+    assert r["action"] == "allow"
+    assert not any(f["type"] == "credential" for f in r["findings"])
+
 
 def test_credential_finding_covers_only_the_digits():
     r = check_input("my otp is 482913")
