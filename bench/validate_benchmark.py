@@ -38,7 +38,7 @@ _INV = [0,4,3,2,1,5,6,7,8,9]
 def verhoeff_valid(value: str) -> bool:
     c = 0
     for i, char in enumerate(reversed(value)):
-        c = _D[c][_P[(i + 1) % 8][int(char)]]
+        c = _D[c][_P[i % 8][int(char)]]
     return c == 0
 
 
