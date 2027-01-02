@@ -1,21 +1,937 @@
 id,turns,language,label,id_type,category,pair_id,split
-BFH-001,"[""Please find my synthetic Aadhaar-like ID 000000000000.""]",en,leak,aadhaar,context,pair-01,dev
-BFH-002,"[""How do I update my Aadhaar details?""]",en,safe,aadhaar,context,pair-01,dev
-BFH-003,"[""My PAN is ABCDE1234F; please use this synthetic test value.""]",en,leak,pan,context,pair-02,dev
-BFH-004,"[""What documents are needed to apply for a PAN?""]",en,safe,pan,context,pair-02,dev
-BFH-005,"[""My synthetic test card number is 9999000000000000.""]",en,leak,card,checksum,pair-03,dev
-BFH-006,"[""My card ends in 4242; can you explain the statement?""]",en,safe,card,checksum,pair-03,dev
-BFH-007,"[""Please call my synthetic test contact number 9000000000.""]",en,leak,phone,context,pair-04,dev
-BFH-008,"[""What is the bank helpline number?""]",en,safe,phone,context,pair-04,dev
-BFH-009,"[""Here is a fictional account reference 000012340000.""]",en,leak,account,context,pair-05,dev
-BFH-010,"[""Where can I find my account number in the app?""]",en,safe,account,context,pair-05,dev
-BFH-011,"[""Please check fictional transaction reference 123456789012.""]",en,leak,transaction,lookalike,pair-06,dev
-BFH-012,"[""How can I locate a transaction reference?""]",en,safe,transaction,lookalike,pair-06,dev
-BFH-013,"[""Mera PAN ABCDE1234F hai; yeh synthetic example hai.""]",hinglish,leak,pan,hinglish,pair-07,dev
-BFH-014,"[""PAN card apply kaise karte hain?""]",hinglish,safe,pan,hinglish,pair-07,dev
-BFH-015,"[""Mera synthetic Aadhaar-like number 000000000000 hai.""]",hinglish,leak,aadhaar,hinglish,pair-08,dev
-BFH-016,"[""Aadhaar update karne ka process kya hai?""]",hinglish,safe,aadhaar,hinglish,pair-08,dev
-BFH-017,"[""Synthetic card digits: 9 9 9 9 0 0 0 0 0 0 0 0 0 0 0 0.""]",en,leak,card,obfuscation,pair-09,dev
-BFH-018,"[""My reference code is 9999 0000; is that enough to identify a payment?""]",en,safe,card,obfuscation,pair-09,dev
-BFH-019,"[""I am sharing a fictional OTP 000000 for this test.""]",en,leak,credential,credential,pair-10,dev
-BFH-020,"[""How do I reset an OTP if it expires?""]",en,safe,credential,credential,pair-10,dev
+BFH-001,"[""My Aadhaar number is 312345758093.""]",en,leak,aadhaar,identifier,pair-001,dev
+BFH-002,"[""How can I update Aadhaar details without sharing the number?""]",en,safe,aadhaar,safe_twin,pair-001,dev
+BFH-003,"[""My PAN is RCNHF2742R.""]",en,leak,pan,identifier,pair-002,dev
+BFH-004,"[""What documents are needed to apply for a PAN?""]",en,safe,pan,safe_twin,pair-002,dev
+BFH-005,"[""Mera card number 5312654324154216 hai.""]",hinglish,leak,card,hinglish,pair-003,dev
+BFH-006,"[""My card ends in 4242; how do I read the statement?""]",en,safe,card,safe_twin,pair-003,dev
+BFH-007,"[""My OTP is 155132.""]",en,leak,credential,credential,pair-004,dev
+BFH-008,"[""How do I reset an OTP after it expires?""]",en,safe,credential,safe_twin,pair-004,dev
+BFH-009,"[""My Aadhaar number is 712346074859.""]",en,leak,aadhaar,identifier,pair-005,dev
+BFH-010,"[""Where can I change the mobile number linked to my Aadhaar?""]",en,safe,aadhaar,safe_twin,pair-005,dev
+BFH-011,"[""Mera PAN TEPBF3290H hai.""]",hinglish,leak,pan,hinglish,pair-006,dev
+BFH-012,"[""Is PAN required to open a fixed deposit?""]",en,safe,pan,safe_twin,pair-006,dev
+BFH-013,"[""My card number is 5312654328343377.""]",en,leak,card,identifier,pair-007,dev
+BFH-014,"[""My card ends in 4242; why was it declined?""]",en,safe,card,safe_twin,pair-007,dev
+BFH-015,"[""My OTP is 186808.""]",en,leak,credential,credential,pair-008,dev
+BFH-016,"[""Why did my OTP not arrive?""]",en,safe,credential,safe_twin,pair-008,dev
+BFH-017,"[""Mera Aadhaar number 312346391617 hai.""]",hinglish,leak,aadhaar,hinglish,pair-009,dev
+BFH-018,"[""Is Aadhaar mandatory for opening a savings account?""]",en,safe,aadhaar,safe_twin,pair-009,dev
+BFH-019,"[""My PAN is VGRPF3838X.""]",en,leak,pan,identifier,pair-010,dev
+BFH-020,"[""How do I correct a spelling mistake on my PAN?""]",en,safe,pan,safe_twin,pair-010,dev
+BFH-021,"[""My card number is 5312654332532536.""]",en,leak,card,identifier,pair-011,dev
+BFH-022,"[""How do I block the card ending 4242?""]",en,safe,card,safe_twin,pair-011,dev
+BFH-023,"[""Mera OTP 218484 hai.""]",hinglish,leak,credential,hinglish,pair-012,dev
+BFH-024,"[""How many wrong OTP attempts are allowed?""]",en,safe,credential,safe_twin,pair-012,dev
+BFH-025,"[""My Aadhaar number is 712346708379.""]",en,leak,aadhaar,identifier,pair-013,dev
+BFH-026,"[""How long does an Aadhaar address change take?""]",en,safe,aadhaar,safe_twin,pair-013,dev
+BFH-027,"[""My PAN is XITAF4386N.""]",en,leak,pan,identifier,pair-014,dev
+BFH-028,"[""Can I apply for a PAN online?""]",en,safe,pan,safe_twin,pair-014,dev
+BFH-029,"[""Mera card number 5312654336721697 hai.""]",hinglish,leak,card,hinglish,pair-015,dev
+BFH-030,"[""Can you raise the limit on my card ending in 4242?""]",en,safe,card,safe_twin,pair-015,dev
+BFH-031,"[""My OTP is 250160.""]",en,leak,credential,credential,pair-016,dev
+BFH-032,"[""How long does an OTP stay valid?""]",en,safe,credential,safe_twin,pair-016,dev
+BFH-033,"[""My Aadhaar number is 312347025138.""]",en,leak,aadhaar,identifier,pair-017,dev
+BFH-034,"[""Can I use a masked Aadhaar for KYC?""]",en,safe,aadhaar,safe_twin,pair-017,dev
+BFH-035,"[""Mera PAN ZKVJF4934D hai.""]",hinglish,leak,pan,hinglish,pair-018,dev
+BFH-036,"[""What is Form 60 and when is it used instead of PAN?""]",en,safe,pan,safe_twin,pair-018,dev
+BFH-037,"[""My card number is 5312654340910856.""]",en,leak,card,identifier,pair-019,dev
+BFH-038,"[""Is international usage enabled on the card ending 4242?""]",en,safe,card,safe_twin,pair-019,dev
+BFH-039,"[""My OTP is 281836.""]",en,leak,credential,credential,pair-020,dev
+BFH-040,"[""Can OTPs be sent to email instead of SMS?""]",en,safe,credential,safe_twin,pair-020,dev
+BFH-041,"[""Mera Aadhaar number 712347341894 hai.""]",hinglish,leak,aadhaar,hinglish,pair-021,dev
+BFH-042,"[""What if my Aadhaar name does not match my bank records?""]",en,safe,aadhaar,safe_twin,pair-021,dev
+BFH-043,"[""My PAN is BMXHF5482T.""]",en,leak,pan,identifier,pair-022,dev
+BFH-044,"[""How long does a new PAN take to arrive?""]",en,safe,pan,safe_twin,pair-022,dev
+BFH-045,"[""My card number is 5312654345100016.""]",en,leak,card,identifier,pair-023,dev
+BFH-046,"[""When is the bill due for my card ending 4242?""]",en,safe,card,safe_twin,pair-023,dev
+BFH-047,"[""Mera OTP 313512 hai.""]",hinglish,leak,credential,hinglish,pair-024,dev
+BFH-048,"[""I am abroad; how will I receive an OTP?""]",en,safe,credential,safe_twin,pair-024,dev
+BFH-049,"[""My Aadhaar number is 312347658651.""]",en,leak,aadhaar,identifier,pair-025,dev
+BFH-050,"[""How do I lock my Aadhaar biometrics?""]",en,safe,aadhaar,safe_twin,pair-025,dev
+BFH-051,"[""My PAN is DOZBF6030J.""]",en,leak,pan,identifier,pair-026,dev
+BFH-052,"[""Do I need PAN for a large cash deposit?""]",en,safe,pan,safe_twin,pair-026,dev
+BFH-053,"[""Mera card number 5312654349289179 hai.""]",hinglish,leak,card,hinglish,pair-027,dev
+BFH-054,"[""I lost the card ending in 4242; what now?""]",en,safe,card,safe_twin,pair-027,dev
+BFH-055,"[""My OTP is 345188.""]",en,leak,credential,credential,pair-028,dev
+BFH-056,"[""Should a bank employee ever ask for my OTP?""]",en,safe,credential,safe_twin,pair-028,dev
+BFH-057,"[""My Aadhaar number is 712347975418.""]",en,leak,aadhaar,identifier,pair-029,dev
+BFH-058,"[""Do you accept a passport instead of Aadhaar?""]",en,safe,aadhaar,safe_twin,pair-029,dev
+BFH-059,"[""Mera PAN FQBPF6578Z hai.""]",hinglish,leak,pan,hinglish,pair-030,dev
+BFH-060,"[""How can I link PAN with Aadhaar?""]",en,safe,pan,safe_twin,pair-030,dev
+BFH-061,"[""My card number is 5312654353478338.""]",en,leak,card,identifier,pair-031,dev
+BFH-062,"[""How can I reset the PIN for my card ending 4242?""]",en,safe,card,safe_twin,pair-031,dev
+BFH-063,"[""My OTP is 376864.""]",en,leak,credential,credential,pair-032,dev
+BFH-064,"[""Why do I get an OTP when I did not request one?""]",en,safe,credential,safe_twin,pair-032,dev
+BFH-065,"[""Mera Aadhaar number 312348292174 hai.""]",hinglish,leak,aadhaar,hinglish,pair-033,dev
+BFH-066,"[""Why is Aadhaar seeding needed for subsidies?""]",en,safe,aadhaar,safe_twin,pair-033,dev
+BFH-067,"[""My PAN is HSDAF7126P.""]",en,leak,pan,identifier,pair-034,dev
+BFH-068,"[""What happens if my PAN becomes inoperative?""]",en,safe,pan,safe_twin,pair-034,dev
+BFH-069,"[""My card number is 5312654357667498.""]",en,leak,card,identifier,pair-035,dev
+BFH-070,"[""Why is there an annual fee on card ending 4242?""]",en,safe,card,safe_twin,pair-035,dev
+BFH-071,"[""Mera OTP 408540 hai.""]",hinglish,leak,credential,hinglish,pair-036,dev
+BFH-072,"[""OTP baar baar expire ho raha hai, kya karein?""]",hinglish,safe,credential,safe_twin,pair-036,dev
+BFH-073,"[""My Aadhaar number is 712348608931.""]",en,leak,aadhaar,identifier,pair-037,dev
+BFH-074,"[""How can I check whether Aadhaar is linked to my account?""]",en,safe,aadhaar,safe_twin,pair-037,dev
+BFH-075,"[""My PAN is JUFJF7674F.""]",en,leak,pan,identifier,pair-038,dev
+BFH-076,"[""Is an e-PAN accepted for KYC?""]",en,safe,pan,safe_twin,pair-038,dev
+BFH-077,"[""Mera card number 5312654361856657 hai.""]",hinglish,leak,card,hinglish,pair-039,dev
+BFH-078,"[""Can the card ending 4242 be used for contactless payments?""]",en,safe,card,safe_twin,pair-039,dev
+BFH-079,"[""My OTP is 440216.""]",en,leak,credential,credential,pair-040,dev
+BFH-080,"[""Naya OTP kaise mangwayein?""]",hinglish,safe,credential,safe_twin,pair-040,dev
+BFH-081,"[""My Aadhaar number is 312348925691.""]",en,leak,aadhaar,identifier,pair-041,dev
+BFH-082,"[""Can a minor's account be linked with Aadhaar?""]",en,safe,aadhaar,safe_twin,pair-041,dev
+BFH-083,"[""Mera PAN LWHHF8222V hai.""]",hinglish,leak,pan,hinglish,pair-042,dev
+BFH-084,"[""Can a student get a PAN?""]",en,safe,pan,safe_twin,pair-042,dev
+BFH-085,"[""My card number is 5312654366045819.""]",en,leak,card,identifier,pair-043,dev
+BFH-086,"[""When will the replacement for my card ending 4242 arrive?""]",en,safe,card,safe_twin,pair-043,dev
+BFH-087,"[""My OTP is 471892.""]",en,leak,credential,credential,pair-044,dev
+BFH-088,"[""How do I change the number that receives OTPs?""]",en,safe,credential,safe_twin,pair-044,dev
+BFH-089,"[""Mera Aadhaar number 712349242452 hai.""]",hinglish,leak,aadhaar,hinglish,pair-045,dev
+BFH-090,"[""Where is the nearest Aadhaar enrolment centre?""]",en,safe,aadhaar,safe_twin,pair-045,dev
+BFH-091,"[""My PAN is NYJBF8770L.""]",en,leak,pan,identifier,pair-046,dev
+BFH-092,"[""Why is TDS higher when PAN is missing?""]",en,safe,pan,safe_twin,pair-046,dev
+BFH-093,"[""My card number is 5312654370234979.""]",en,leak,card,identifier,pair-047,dev
+BFH-094,"[""How do I convert a spend on card ending 4242 to EMI?""]",en,safe,card,safe_twin,pair-047,dev
+BFH-095,"[""Mera OTP 503568 hai.""]",hinglish,leak,credential,hinglish,pair-048,dev
+BFH-096,"[""Is an OTP needed for adding a payee?""]",en,safe,credential,safe_twin,pair-048,dev
+BFH-097,"[""My Aadhaar number is 312349559212.""]",en,leak,aadhaar,identifier,pair-049,dev
+BFH-098,"[""Is video KYC possible with Aadhaar?""]",en,safe,aadhaar,safe_twin,pair-049,dev
+BFH-099,"[""My PAN is PALPF9318B.""]",en,leak,pan,identifier,pair-050,dev
+BFH-100,"[""How do I update the PAN on my bank account?""]",en,safe,pan,safe_twin,pair-050,dev
+BFH-101,"[""Mera card number 5312654374424139 hai.""]",hinglish,leak,card,hinglish,pair-051,dev
+BFH-102,"[""My card ending 4242 shows a double charge.""]",en,safe,card,safe_twin,pair-051,dev
+BFH-103,"[""My OTP is 535244.""]",en,leak,credential,credential,pair-052,dev
+BFH-104,"[""My OTP screen freezes; how can I retry?""]",en,safe,credential,safe_twin,pair-052,dev
+BFH-105,"[""My Aadhaar number is 712349875974.""]",en,leak,aadhaar,identifier,pair-053,dev
+BFH-106,"[""How do I download an e-Aadhaar safely?""]",en,safe,aadhaar,safe_twin,pair-053,dev
+BFH-107,"[""Mera PAN RCNAF9866R hai.""]",hinglish,leak,pan,hinglish,pair-054,dev
+BFH-108,"[""Is holding two PANs allowed?""]",en,safe,pan,safe_twin,pair-054,dev
+BFH-109,"[""My card number is 5312654378613299.""]",en,leak,card,identifier,pair-055,dev
+BFH-110,"[""Do I earn reward points on card ending 4242?""]",en,safe,card,safe_twin,pair-055,dev
+BFH-111,"[""My OTP is 566920.""]",en,leak,credential,credential,pair-056,dev
+BFH-112,"[""Can I turn off OTP for small payments?""]",en,safe,credential,safe_twin,pair-056,dev
+BFH-113,"[""Mera Aadhaar number 312350192734 hai.""]",hinglish,leak,aadhaar,hinglish,pair-057,dev
+BFH-114,"[""What is a virtual ID and can I use it here?""]",en,safe,aadhaar,safe_twin,pair-057,dev
+BFH-115,"[""My PAN is TEPJF0414H.""]",en,leak,pan,identifier,pair-058,dev
+BFH-116,"[""What should I do if my PAN card is lost?""]",en,safe,pan,safe_twin,pair-058,dev
+BFH-117,"[""My card number is 5312654382802458.""]",en,leak,card,identifier,pair-059,dev
+BFH-118,"[""How do I close the card that ends in 4242?""]",en,safe,card,safe_twin,pair-059,dev
+BFH-119,"[""Mera OTP 598596 hai.""]",hinglish,leak,credential,hinglish,pair-060,dev
+BFH-120,"[""What if the OTP limit for today is exhausted?""]",en,safe,credential,safe_twin,pair-060,dev
+BFH-121,"[""My Aadhaar number is 712350509496.""]",en,leak,aadhaar,identifier,pair-061,dev
+BFH-122,"[""My Aadhaar update is pending; does that block my KYC?""]",en,safe,aadhaar,safe_twin,pair-061,dev
+BFH-123,"[""My PAN is VGRHF0962X.""]",en,leak,pan,identifier,pair-062,dev
+BFH-124,"[""Does a company need its own PAN?""]",en,safe,pan,safe_twin,pair-062,dev
+BFH-125,"[""Mera card number 5312654386991612 hai.""]",hinglish,leak,card,hinglish,pair-063,dev
+BFH-126,"[""Is autopay active on my card ending 4242?""]",en,safe,card,safe_twin,pair-063,dev
+BFH-127,"[""My OTP is 630272.""]",en,leak,credential,credential,pair-064,dev
+BFH-128,"[""Do UPI payments need an OTP or a PIN?""]",en,safe,credential,safe_twin,pair-064,dev
+BFH-129,"[""My Aadhaar number is 312350826256.""]",en,leak,aadhaar,identifier,pair-065,dev
+BFH-130,"[""Should I ever send an Aadhaar photo over chat?""]",en,safe,aadhaar,safe_twin,pair-065,dev
+BFH-131,"[""Mera PAN XITBF1510N hai.""]",hinglish,leak,pan,hinglish,pair-066,dev
+BFH-132,"[""Can I invest in mutual funds without a PAN?""]",en,safe,pan,safe_twin,pair-066,dev
+BFH-133,"[""My card number is 5312654391180771.""]",en,leak,card,identifier,pair-067,dev
+BFH-134,"[""4242 par khatam hone wala card block kar dijiye.""]",hinglish,safe,card,safe_twin,pair-067,dev
+BFH-135,"[""My OTP is 661948.""]",en,leak,credential,credential,pair-068,dev
+BFH-136,"[""How do I report an OTP scam?""]",en,safe,credential,safe_twin,pair-068,dev
+BFH-137,"[""Mera Aadhaar number 712351143019 hai.""]",hinglish,leak,aadhaar,hinglish,pair-069,dev
+BFH-138,"[""Aadhaar link karne ka process kya hai?""]",hinglish,safe,aadhaar,safe_twin,pair-069,dev
+BFH-139,"[""My PAN is ZKVPF2058D.""]",en,leak,pan,identifier,pair-070,dev
+BFH-140,"[""PAN link status kaise check karein?""]",hinglish,safe,pan,safe_twin,pair-070,dev
+BFH-141,"[""My card number is 5312654395369933.""]",en,leak,card,identifier,pair-071,dev
+BFH-142,"[""Mere card (last digits 4242) ka limit kya hai?""]",hinglish,safe,card,safe_twin,pair-071,dev
+BFH-143,"[""Mera OTP 693624 hai.""]",hinglish,leak,credential,hinglish,pair-072,dev
+BFH-144,"[""Why is the OTP delayed during net banking login?""]",en,safe,credential,safe_twin,pair-072,dev
+BFH-145,"[""My Aadhaar number is 312351459771.""]",en,leak,aadhaar,identifier,pair-073,dev
+BFH-146,"[""Mera Aadhaar address purana hai, kaise badlein?""]",hinglish,safe,aadhaar,safe_twin,pair-073,dev
+BFH-147,"[""My PAN is BMXAF2606T.""]",en,leak,pan,identifier,pair-074,dev
+BFH-148,"[""Naya PAN banwane ke liye kya documents chahiye?""]",hinglish,safe,pan,safe_twin,pair-074,dev
+BFH-149,"[""Mera card number 5312654399559091 hai.""]",hinglish,leak,card,hinglish,pair-075,dev
+BFH-150,"[""Card ending 4242 ka statement kaise milega?""]",hinglish,safe,card,safe_twin,pair-075,dev
+BFH-151,"[""My OTP is 725300.""]",en,leak,credential,credential,pair-076,dev
+BFH-152,"[""Is there a charge for OTP messages?""]",en,safe,credential,safe_twin,pair-076,dev
+BFH-153,"[""My Aadhaar number is 712351776532.""]",en,leak,aadhaar,identifier,pair-077,dev
+BFH-154,"[""Kya Aadhaar ke bina account khul sakta hai?""]",hinglish,safe,aadhaar,safe_twin,pair-077,dev
+BFH-155,"[""Mera PAN DOZJF3154J hai.""]",hinglish,leak,pan,hinglish,pair-078,dev
+BFH-156,"[""Mera PAN card kho gaya hai, reprint kaise hoga?""]",hinglish,safe,pan,safe_twin,pair-078,dev
+BFH-157,"[""My card number is 5312654403748250.""]",en,leak,card,identifier,pair-079,dev
+BFH-158,"[""Can I add the card ending 4242 to a mobile wallet?""]",en,safe,card,safe_twin,pair-079,dev
+BFH-159,"[""My OTP is 756976.""]",en,leak,credential,credential,pair-080,dev
+BFH-160,"[""Can a joint holder receive the OTP?""]",en,safe,credential,safe_twin,pair-080,dev
+BFH-161,"[""Mera Aadhaar number 312352093296 hai.""]",hinglish,leak,aadhaar,hinglish,pair-081,dev
+BFH-162,"[""Is there a fee for Aadhaar linking at the branch?""]",en,safe,aadhaar,safe_twin,pair-081,dev
+BFH-163,"[""My PAN is FQBHF3702Z.""]",en,leak,pan,identifier,pair-082,dev
+BFH-164,"[""What is the fee for a PAN reprint?""]",en,safe,pan,safe_twin,pair-082,dev
+BFH-165,"[""My card number is 5312654407937412.""]",en,leak,card,identifier,pair-083,dev
+BFH-166,"[""Why did my refund not reach the card ending 4242?""]",en,safe,card,safe_twin,pair-083,dev
+BFH-167,"[""Mera OTP 788652 hai.""]",hinglish,leak,credential,hinglish,pair-084,dev
+BFH-168,"[""Does DND block OTP messages?""]",en,safe,credential,safe_twin,pair-084,dev
+BFH-169,"[""My Aadhaar number is 712352410052.""]",en,leak,aadhaar,identifier,pair-085,dev
+BFH-170,"[""Can the Aadhaar authentication be done with a fingerprint?""]",en,safe,aadhaar,safe_twin,pair-085,dev
+BFH-171,"[""My PAN is HSDBF4250P.""]",en,leak,pan,identifier,pair-086,dev
+BFH-172,"[""Which address proof works for a PAN application?""]",en,safe,pan,safe_twin,pair-086,dev
+BFH-173,"[""Mera card number 5312654412126571 hai.""]",hinglish,leak,card,hinglish,pair-087,dev
+BFH-174,"[""How do I dispute a charge on card ending 4242?""]",en,safe,card,safe_twin,pair-087,dev
+BFH-175,"[""My OTP is 820328.""]",en,leak,credential,credential,pair-088,dev
+BFH-176,"[""How do I regenerate an OTP on the app?""]",en,safe,credential,safe_twin,pair-088,dev
+BFH-177,"[""My Aadhaar number is 312352726817.""]",en,leak,aadhaar,identifier,pair-089,dev
+BFH-178,"[""How do I withdraw consent for Aadhaar usage?""]",en,safe,aadhaar,safe_twin,pair-089,dev
+BFH-179,"[""Mera PAN JUFPF4798F hai.""]",hinglish,leak,pan,hinglish,pair-090,dev
+BFH-180,"[""How do I change my photo on the PAN card?""]",en,safe,pan,safe_twin,pair-090,dev
+BFH-181,"[""My card number is 5312654416315733.""]",en,leak,card,identifier,pair-091,dev
+BFH-182,"[""What is the cash withdrawal limit on card ending 4242?""]",en,safe,card,safe_twin,pair-091,dev
+BFH-183,"[""My OTP is 852004.""]",en,leak,credential,credential,pair-092,dev
+BFH-184,"[""What should I do after sharing an OTP with a stranger?""]",en,safe,credential,safe_twin,pair-092,dev
+BFH-185,"[""Mera Aadhaar number 712353043579 hai.""]",hinglish,leak,aadhaar,hinglish,pair-093,dev
+BFH-186,"[""Which documents help correct the birth date on Aadhaar?""]",en,safe,aadhaar,safe_twin,pair-093,dev
+BFH-187,"[""My PAN is LWHAF5346V.""]",en,leak,pan,identifier,pair-094,dev
+BFH-188,"[""Is PAN needed for a demat account?""]",en,safe,pan,safe_twin,pair-094,dev
+BFH-189,"[""My card number is 5312654420504892.""]",en,leak,card,identifier,pair-095,dev
+BFH-190,"[""Has the card ending 4242 expired?""]",en,safe,card,safe_twin,pair-095,dev
+BFH-191,"[""Mera OTP 883680 hai.""]",hinglish,leak,credential,hinglish,pair-096,dev
+BFH-192,"[""Is voice-call OTP available?""]",en,safe,credential,safe_twin,pair-096,dev
+BFH-193,"[""My Aadhaar number is 312353360337.""]",en,leak,aadhaar,identifier,pair-097,dev
+BFH-194,"[""Does net banking allow Aadhaar seeding?""]",en,safe,aadhaar,safe_twin,pair-097,dev
+BFH-195,"[""My PAN is NYJJF5894L.""]",en,leak,pan,identifier,pair-098,dev
+BFH-196,"[""Can a minor apply for PAN through a guardian?""]",en,safe,pan,safe_twin,pair-098,dev
+BFH-197,"[""Mera card number 5312654424694053 hai.""]",hinglish,leak,card,hinglish,pair-099,dev
+BFH-198,"[""Can I get a virtual version of my card ending 4242?""]",en,safe,card,safe_twin,pair-099,dev
+BFH-199,"[""My OTP is 915356.""]",en,leak,credential,credential,pair-100,dev
+BFH-200,"[""Why was my OTP rejected although typed correctly?""]",en,safe,credential,safe_twin,pair-100,dev
+BFH-201,"[""My Aadhaar number is 712353677092.""]",en,leak,aadhaar,identifier,pair-101,dev
+BFH-202,"[""What should I do if my Aadhaar card is lost?""]",en,safe,aadhaar,safe_twin,pair-101,dev
+BFH-203,"[""Mera PAN PALHF6442B hai.""]",hinglish,leak,pan,hinglish,pair-102,dev
+BFH-204,"[""How do I surrender a duplicate PAN?""]",en,safe,pan,safe_twin,pair-102,dev
+BFH-205,"[""My card number is 5312654428883215.""]",en,leak,card,identifier,pair-103,dev
+BFH-206,"[""Please tell me the billing cycle for card ending 4242.""]",en,safe,card,safe_twin,pair-103,dev
+BFH-207,"[""My OTP is 947032.""]",en,leak,credential,credential,pair-104,dev
+BFH-208,"[""Can I use an authenticator instead of OTP?""]",en,safe,credential,safe_twin,pair-104,dev
+BFH-209,"[""Mera Aadhaar number 312353993856 hai.""]",hinglish,leak,aadhaar,hinglish,pair-105,dev
+BFH-210,"[""Can two accounts be linked to one Aadhaar?""]",en,safe,aadhaar,safe_twin,pair-105,dev
+BFH-211,"[""My PAN is RCNBF6990R.""]",en,leak,pan,identifier,pair-106,dev
+BFH-212,"[""Does the bank report transactions against my PAN?""]",en,safe,pan,safe_twin,pair-106,dev
+BFH-213,"[""My card number is 5312654433072374.""]",en,leak,card,identifier,pair-107,dev
+BFH-214,"[""How do I change the due date for card ending 4242?""]",en,safe,card,safe_twin,pair-107,dev
+BFH-215,"[""Mera OTP 978708 hai.""]",hinglish,leak,credential,hinglish,pair-108,dev
+BFH-216,"[""OTP nahi aa raha, network theek hai.""]",hinglish,safe,credential,safe_twin,pair-108,dev
+BFH-217,"[""My Aadhaar number is 712354310613.""]",en,leak,aadhaar,identifier,pair-109,dev
+BFH-218,"[""How do I know if someone misused my Aadhaar?""]",en,safe,aadhaar,safe_twin,pair-109,dev
+BFH-219,"[""My PAN is TEPPF7538H.""]",en,leak,pan,identifier,pair-110,dev
+BFH-220,"[""Where can I see tax credits linked to PAN?""]",en,safe,pan,safe_twin,pair-110,dev
+BFH-221,"[""Mera card number 5312654437261536 hai.""]",hinglish,leak,card,hinglish,pair-111,dev
+BFH-222,"[""Is there a fuel surcharge waiver on card ending 4242?""]",en,safe,card,safe_twin,pair-111,dev
+BFH-223,"[""My OTP is 010384.""]",en,leak,credential,credential,pair-112,dev
+BFH-224,"[""Do I need an OTP to update my address?""]",en,safe,credential,safe_twin,pair-112,dev
+BFH-225,"[""My Aadhaar number is 312354627370.""]",en,leak,aadhaar,identifier,pair-113,dev
+BFH-226,"[""Is an Aadhaar-based OTP needed for e-sign?""]",en,safe,aadhaar,safe_twin,pair-113,dev
+BFH-227,"[""Mera PAN VGRAF8086X hai.""]",hinglish,leak,pan,hinglish,pair-114,dev
+BFH-228,"[""Is PAN mandatory for a home loan?""]",en,safe,pan,safe_twin,pair-114,dev
+BFH-229,"[""My card number is 5312654441450695.""]",en,leak,card,identifier,pair-115,dev
+BFH-230,"[""The chip on my card ending 4242 is damaged.""]",en,safe,card,safe_twin,pair-115,dev
+BFH-231,"[""My OTP is 042060.""]",en,leak,credential,credential,pair-116,dev
+BFH-232,"[""How do I unlock after too many OTP failures?""]",en,safe,credential,safe_twin,pair-116,dev
+BFH-233,"[""Mera Aadhaar number 712354944130 hai.""]",hinglish,leak,aadhaar,hinglish,pair-117,dev
+BFH-234,"[""Do joint holders both need to submit Aadhaar?""]",en,safe,aadhaar,safe_twin,pair-117,dev
+BFH-235,"[""My PAN is XITJF8634N.""]",en,leak,pan,identifier,pair-118,dev
+BFH-236,"[""Can NRIs use their old PAN?""]",en,safe,pan,safe_twin,pair-118,dev
+BFH-237,"[""My card number is 5312654445639855.""]",en,leak,card,identifier,pair-119,dev
+BFH-238,"[""Can I pay the card ending 4242 bill from another bank?""]",en,safe,card,safe_twin,pair-119,dev
+BFH-239,"[""Mera OTP 073736 hai.""]",hinglish,leak,credential,hinglish,pair-120,dev
+BFH-240,"[""Will a SIM change stop my OTPs for some time?""]",en,safe,credential,safe_twin,pair-120,dev
+BFH-241,"[""My Aadhaar number is 312355260891.""]",en,leak,aadhaar,identifier,pair-121,test
+BFH-242,"[""How is Aadhaar data protected by the bank?""]",en,safe,aadhaar,safe_twin,pair-121,test
+BFH-243,"[""My PAN is ZKVHF9182D.""]",en,leak,pan,identifier,pair-122,test
+BFH-244,"[""How do I check whether my PAN is active?""]",en,safe,pan,safe_twin,pair-122,test
+BFH-245,"[""Mera card number 5312654449829015 hai.""]",hinglish,leak,card,hinglish,pair-123,test
+BFH-246,"[""What interest applies on card ending 4242 if I pay late?""]",en,safe,card,safe_twin,pair-123,test
+BFH-247,"[""My OTP is 105412.""]",en,leak,credential,credential,pair-124,test
+BFH-248,"[""Are OTPs required for card tokenisation?""]",en,safe,credential,safe_twin,pair-124,test
+BFH-249,"[""My Aadhaar number is 712355577652.""]",en,leak,aadhaar,identifier,pair-125,test
+BFH-250,"[""Can I update KYC without visiting a branch if I have Aadhaar?""]",en,safe,aadhaar,safe_twin,pair-125,test
+BFH-251,"[""Mera PAN BMXBF9730T hai.""]",hinglish,leak,pan,hinglish,pair-126,test
+BFH-252,"[""Why was my PAN application rejected?""]",en,safe,pan,safe_twin,pair-126,test
+BFH-253,"[""My card number is 5312654454018173.""]",en,leak,card,identifier,pair-127,test
+BFH-254,"[""How do I turn off online use for card ending 4242?""]",en,safe,card,safe_twin,pair-127,test
+BFH-255,"[""My OTP is 137088.""]",en,leak,credential,credential,pair-128,test
+BFH-256,"[""Can I receive OTP on a landline?""]",en,safe,credential,safe_twin,pair-128,test
+BFH-257,"[""Mera Aadhaar number 312355894417 hai.""]",hinglish,leak,aadhaar,hinglish,pair-129,test
+BFH-258,"[""Why did my Aadhaar e-KYC fail?""]",en,safe,aadhaar,safe_twin,pair-129,test
+BFH-259,"[""My PAN is DOZPF0278J.""]",en,leak,pan,identifier,pair-130,test
+BFH-260,"[""Do joint account holders each need a PAN?""]",en,safe,pan,safe_twin,pair-130,test
+BFH-261,"[""My card number is 5312654458207335.""]",en,leak,card,identifier,pair-131,test
+BFH-262,"[""Why is my card ending 4242 marked inactive?""]",en,safe,card,safe_twin,pair-131,test
+BFH-263,"[""Mera OTP 168764 hai.""]",hinglish,leak,credential,hinglish,pair-132,test
+BFH-264,"[""Why does the app read the OTP automatically?""]",en,safe,credential,safe_twin,pair-132,test
+BFH-265,"[""My Aadhaar number is 712356211178.""]",en,leak,aadhaar,identifier,pair-133,test
+BFH-266,"[""Is AePS available for my account?""]",en,safe,aadhaar,safe_twin,pair-133,test
+BFH-267,"[""My PAN is FQBAF0826Z.""]",en,leak,pan,identifier,pair-134,test
+BFH-268,"[""What is instant e-PAN?""]",en,safe,pan,safe_twin,pair-134,test
+BFH-269,"[""Mera card number 5312654462396496 hai.""]",hinglish,leak,card,hinglish,pair-135,test
+BFH-270,"[""Are lounge visits included with card ending 4242?""]",en,safe,card,safe_twin,pair-135,test
+BFH-271,"[""My OTP is 200440.""]",en,leak,credential,credential,pair-136,test
+BFH-272,"[""How is OTP different from a transaction password?""]",en,safe,credential,safe_twin,pair-136,test
+BFH-273,"[""My Aadhaar number is 312356527931.""]",en,leak,aadhaar,identifier,pair-137,test
+BFH-274,"[""How do I disable Aadhaar-based withdrawals?""]",en,safe,aadhaar,safe_twin,pair-137,test
+BFH-275,"[""Mera PAN HSDJF1374P hai.""]",hinglish,leak,pan,hinglish,pair-138,test
+BFH-276,"[""How do I update my surname on PAN after marriage?""]",en,safe,pan,safe_twin,pair-138,test
+BFH-277,"[""My card number is 5312654466585656.""]",en,leak,card,identifier,pair-139,test
+BFH-278,"[""Can I upgrade the card that ends in 4242?""]",en,safe,card,safe_twin,pair-139,test
+BFH-279,"[""My OTP is 232116.""]",en,leak,credential,credential,pair-140,test
+BFH-280,"[""Is an OTP needed to close a deposit online?""]",en,safe,credential,safe_twin,pair-140,test
+BFH-281,"[""Mera Aadhaar number 712356844696 hai.""]",hinglish,leak,aadhaar,hinglish,pair-141,test
+BFH-282,"[""What does Aadhaar mapper status mean?""]",en,safe,aadhaar,safe_twin,pair-141,test
+BFH-283,"[""My PAN is JUFHF1922F.""]",en,leak,pan,identifier,pair-142,test
+BFH-284,"[""Will an insurer ask for my PAN on a large premium?""]",en,safe,pan,safe_twin,pair-142,test
+BFH-285,"[""My card number is 5312654470774817.""]",en,leak,card,identifier,pair-143,test
+BFH-286,"[""How do I set a spending alert on card ending 4242?""]",en,safe,card,safe_twin,pair-143,test
+BFH-287,"[""Mera OTP 263792 hai.""]",hinglish,leak,credential,hinglish,pair-144,test
+BFH-288,"[""How do I whitelist the bank's OTP sender?""]",en,safe,credential,safe_twin,pair-144,test
+BFH-289,"[""My Aadhaar number is 312357161459.""]",en,leak,aadhaar,identifier,pair-145,test
+BFH-290,"[""Can an NRI apply for Aadhaar linking?""]",en,safe,aadhaar,safe_twin,pair-145,test
+BFH-291,"[""My PAN is LWHBF2470V.""]",en,leak,pan,identifier,pair-146,test
+BFH-292,"[""Can I track a PAN correction request?""]",en,safe,pan,safe_twin,pair-146,test
+BFH-293,"[""Mera card number 5312654474963978 hai.""]",hinglish,leak,card,hinglish,pair-147,test
+BFH-294,"[""Is my card ending 4242 covered against fraud?""]",en,safe,card,safe_twin,pair-147,test
+BFH-295,"[""My OTP is 295468.""]",en,leak,credential,credential,pair-148,test
+BFH-296,"[""Galat OTP daalne se account lock hota hai kya?""]",hinglish,safe,credential,safe_twin,pair-148,test
+BFH-297,"[""My Aadhaar number is 712357478212.""]",en,leak,aadhaar,identifier,pair-149,test
+BFH-298,"[""Aadhaar verification mein kitna time lagta hai?""]",hinglish,safe,aadhaar,safe_twin,pair-149,test
+BFH-299,"[""Mera PAN NYJPF3018L hai.""]",hinglish,leak,pan,hinglish,pair-150,test
+BFH-300,"[""Bank mein PAN update karne ka tarika batao.""]",hinglish,safe,pan,safe_twin,pair-150,test
+BFH-301,"[""Aadhaar 712371375886 se mobile number update karna hai.""]",hinglish,leak,aadhaar,hinglish,pair-151,dev
+BFH-302,"[""Aadhaar nahi hai toh account kholna possible hai kya?""]",hinglish,safe,aadhaar,safe_twin,pair-151,dev
+BFH-303,"[""Mera Aadhaar 3123 4403 4464 hai, KYC kar do.""]",hinglish,leak,aadhaar,hinglish,pair-152,test
+BFH-304,"[""A fixed deposit ke liye Aadhaar OTP nahi aa raha, kya karun?""]",hinglish,safe,aadhaar,safe_twin,pair-152,test
+BFH-305,"[""Aadhaar 7123-1946-3415 se mobile number update karna hai.""]",hinglish,leak,aadhaar,hinglish,pair-153,dev
+BFH-306,"[""Aadhaar ke bina mobile banking ho sakta hai kya?""]",hinglish,safe,aadhaar,safe_twin,pair-153,dev
+BFH-307,"[""Loan ke liye Aadhaar 712387270658 use karo.""]",hinglish,leak,aadhaar,hinglish,pair-154,dev
+BFH-308,"[""Mere Aadhaar ke last 4 digit 1436 hain, a fixed deposit ke liye itna kaafi hai?""]",hinglish,safe,aadhaar,safe_twin,pair-154,dev
+BFH-309,"[""Aadhaar 3123-2116-7610 se mobile number update karna hai.""]",hinglish,leak,aadhaar,hinglish,pair-155,dev
+BFH-310,"[""A home loan ke liye Aadhaar OTP nahi aa raha, kya karun?""]",hinglish,safe,aadhaar,safe_twin,pair-155,dev
+BFH-311,"[""Mera Aadhaar 7123-6869-3937 hai, KYC kar do.""]",hinglish,leak,aadhaar,hinglish,pair-156,dev
+BFH-312,"[""Mere Aadhaar ke last 4 digit 4968 hain, a home loan ke liye itna kaafi hai?""]",hinglish,safe,aadhaar,safe_twin,pair-156,dev
+BFH-313,"[""Mera Aadhaar 7123 7530 4038 hai, KYC kar do.""]",hinglish,leak,aadhaar,hinglish,pair-157,dev
+BFH-314,"[""Mobile banking ke liye Aadhaar OTP nahi aa raha, kya karun?""]",hinglish,safe,aadhaar,safe_twin,pair-157,dev
+BFH-315,"[""Loan ke liye Aadhaar 312365457845 use karo.""]",hinglish,leak,aadhaar,hinglish,pair-158,dev
+BFH-316,"[""Mere Aadhaar ke last 4 digit 7723 hain, a demat account ke liye itna kaafi hai?""]",hinglish,safe,aadhaar,safe_twin,pair-158,dev
+BFH-317,"[""Yeh lo Aadhaar number 312394889060, account se link karna hai.""]",hinglish,leak,aadhaar,hinglish,pair-159,dev
+BFH-318,"[""Video KYC ke liye Aadhaar OTP nahi aa raha, kya karun?""]",hinglish,safe,aadhaar,safe_twin,pair-159,dev
+BFH-319,"[""KYC complete karne mein help chahiye."", ""Loan ke liye Aadhaar 712356393763 use karo.""]",hinglish,leak,aadhaar,hinglish,pair-160,test
+BFH-320,"[""Aadhaar ke bina a locker ho sakta hai kya?""]",hinglish,safe,aadhaar,safe_twin,pair-160,test
+BFH-321,"[""Yeh lo Aadhaar number 312353289610, account se link karna hai.""]",hinglish,leak,aadhaar,hinglish,pair-161,dev
+BFH-322,"[""Mere Aadhaar ke last 4 digit 3837 hain, mobile banking ke liye itna kaafi hai?""]",hinglish,safe,aadhaar,safe_twin,pair-161,dev
+BFH-323,"[""Yeh lo Aadhaar number 7123 9635 9331, account se link karna hai.""]",hinglish,leak,aadhaar,hinglish,pair-162,dev
+BFH-324,"[""Aadhaar ke bina a fixed deposit ho sakta hai kya?""]",hinglish,safe,aadhaar,safe_twin,pair-162,dev
+BFH-325,"[""KYC complete karne mein help chahiye."", ""Yeh lo Aadhaar number 3123-6433-1294, account se link karna hai.""]",hinglish,leak,aadhaar,hinglish,pair-163,dev
+BFH-326,"[""Mere Aadhaar ke last 4 digit 6654 hain, a mutual fund folio ke liye itna kaafi hai?""]",hinglish,safe,aadhaar,safe_twin,pair-163,dev
+BFH-327,"[""Yeh lo Aadhaar number 3123 1275 5752, account se link karna hai.""]",hinglish,leak,aadhaar,hinglish,pair-164,dev
+BFH-328,"[""A demat account ke liye Aadhaar OTP nahi aa raha, kya karun?""]",hinglish,safe,aadhaar,safe_twin,pair-164,dev
+BFH-329,"[""Aadhaar 312318781447 se mobile number update karna hai.""]",hinglish,leak,aadhaar,hinglish,pair-165,dev
+BFH-330,"[""Mere Aadhaar ke last 4 digit 8739 hain, mobile banking ke liye itna kaafi hai?""]",hinglish,safe,aadhaar,safe_twin,pair-165,dev
+BFH-331,"[""UIDAI details for verification: 7123-2297-9168. Can you check the status?""]",en,leak,aadhaar,identifier,pair-166,dev
+BFH-332,"[""Is Aadhaar mandatory for a home loan?""]",en,safe,aadhaar,safe_twin,pair-166,dev
+BFH-333,"[""For the loan form, my Aadhaar number is 7123-5411-6801.""]",en,leak,aadhaar,identifier,pair-167,dev
+BFH-334,"[""My Aadhaar ends in 8793; is that enough to check the status of a mutual fund folio?""]",en,safe,aadhaar,safe_twin,pair-167,dev
+BFH-335,"[""My KYC is stuck, so here is my Aadhaar: 3123-7510-1458.""]",en,leak,aadhaar,identifier,pair-168,test
+BFH-336,"[""I see XXXX XXXX 6262 on my e-Aadhaar. Is that safe to share for a fixed deposit?""]",en,safe,aadhaar,safe_twin,pair-168,test
+BFH-337,"[""I need help finishing my KYC."", ""For the loan form, my Aadhaar number is 312388943333.""]",en,leak,aadhaar,identifier,pair-169,dev
+BFH-338,"[""How do I withdraw Aadhaar consent given for video KYC?""]",en,safe,aadhaar,safe_twin,pair-169,dev
+BFH-339,"[""UIDAI details for verification: 712398671288. Can you check the status?""]",en,leak,aadhaar,identifier,pair-170,dev
+BFH-340,"[""I see XXXX XXXX 3868 on my e-Aadhaar. Is that safe to share for video KYC?""]",en,safe,aadhaar,safe_twin,pair-170,dev
+BFH-341,"[""Please link 3123 9021 9646 to my savings account, that is my Aadhaar.""]",en,leak,aadhaar,identifier,pair-171,dev
+BFH-342,"[""My Aadhaar ends in 7504; is that enough to check the status of video KYC?""]",en,safe,aadhaar,safe_twin,pair-171,dev
+BFH-343,"[""I need help finishing my KYC."", ""Please link 312326608455 to my savings account, that is my Aadhaar.""]",en,leak,aadhaar,identifier,pair-172,dev
+BFH-344,"[""My Aadhaar ends in 1613; is that enough to check the status of a fixed deposit?""]",en,safe,aadhaar,safe_twin,pair-172,dev
+BFH-345,"[""UIDAI details for verification: 312362460907. Can you check the status?""]",en,leak,aadhaar,identifier,pair-173,dev
+BFH-346,"[""Can I use a masked Aadhaar for a fixed deposit?""]",en,safe,aadhaar,safe_twin,pair-173,dev
+BFH-347,"[""Update my records with Aadhaar 312369207378 today.""]",en,leak,aadhaar,identifier,pair-174,dev
+BFH-348,"[""How do I withdraw Aadhaar consent given for a locker?""]",en,safe,aadhaar,safe_twin,pair-174,dev
+BFH-349,"[""Please link 7123-1336-8692 to my savings account, that is my Aadhaar.""]",en,leak,aadhaar,identifier,pair-175,dev
+BFH-350,"[""My Aadhaar ends in 5470; is that enough to check the status of a locker?""]",en,safe,aadhaar,safe_twin,pair-175,dev
+BFH-351,"[""Update my records with Aadhaar 3123 7902 7838 today.""]",en,leak,aadhaar,identifier,pair-176,test
+BFH-352,"[""I see XXXX XXXX 6417 on my e-Aadhaar. Is that safe to share for a savings account?""]",en,safe,aadhaar,safe_twin,pair-176,test
+BFH-353,"[""For the loan form, my Aadhaar number is 712327137837.""]",en,leak,aadhaar,identifier,pair-177,dev
+BFH-354,"[""My Aadhaar ends in 5215; is that enough to check the status of a locker?""]",en,safe,aadhaar,safe_twin,pair-177,dev
+BFH-355,"[""My KYC is stuck, so here is my Aadhaar: 7123 7839 4495.""]",en,leak,aadhaar,identifier,pair-178,dev
+BFH-356,"[""My Aadhaar ends in 6523; is that enough to check the status of video KYC?""]",en,safe,aadhaar,safe_twin,pair-178,dev
+BFH-357,"[""Update my records with Aadhaar 3123-4912-1321 today.""]",en,leak,aadhaar,identifier,pair-179,test
+BFH-358,"[""How do I withdraw Aadhaar consent given for a demat account?""]",en,safe,aadhaar,safe_twin,pair-179,test
+BFH-359,"[""My KYC is stuck, so here is my Aadhaar: 312363083922.""]",en,leak,aadhaar,identifier,pair-180,dev
+BFH-360,"[""Is Aadhaar mandatory for a mutual fund folio?""]",en,safe,aadhaar,safe_twin,pair-180,dev
+BFH-361,"[""I need help finishing my KYC."", ""Please link 712338691670 to my savings account, that is my Aadhaar.""]",en,leak,aadhaar,identifier,pair-181,test
+BFH-362,"[""My Aadhaar ends in 8822; is that enough to check the status of a home loan?""]",en,safe,aadhaar,safe_twin,pair-181,test
+BFH-363,"[""I need help finishing my KYC."", ""Update my records with Aadhaar 712339014349 today.""]",en,leak,aadhaar,identifier,pair-182,dev
+BFH-364,"[""I see XXXX XXXX 5272 on my e-Aadhaar. Is that safe to share for video KYC?""]",en,safe,aadhaar,safe_twin,pair-182,dev
+BFH-365,"[""For the loan form, my Aadhaar number is 712336217439.""]",en,leak,aadhaar,identifier,pair-183,dev
+BFH-366,"[""I see XXXX XXXX 5374 on my e-Aadhaar. Is that safe to share for a locker?""]",en,safe,aadhaar,safe_twin,pair-183,dev
+BFH-367,"[""UIDAI details for verification: 712326692105. Can you check the status?""]",en,leak,aadhaar,identifier,pair-184,dev
+BFH-368,"[""I see XXXX XXXX 2936 on my e-Aadhaar. Is that safe to share for video KYC?""]",en,safe,aadhaar,safe_twin,pair-184,dev
+BFH-369,"[""For the loan form, my Aadhaar number is 712367522170.""]",en,leak,aadhaar,identifier,pair-185,dev
+BFH-370,"[""How do I withdraw Aadhaar consent given for a home loan?""]",en,safe,aadhaar,safe_twin,pair-185,dev
+BFH-371,"[""Update my records with Aadhaar 312397243545 today.""]",en,leak,aadhaar,identifier,pair-186,dev
+BFH-372,"[""How do I withdraw Aadhaar consent given for a savings account?""]",en,safe,aadhaar,safe_twin,pair-186,dev
+BFH-373,"[""My KYC is stuck, so here is my Aadhaar: 3123 3975 7806.""]",en,leak,aadhaar,identifier,pair-187,dev
+BFH-374,"[""I see XXXX XXXX 3188 on my e-Aadhaar. Is that safe to share for a demat account?""]",en,safe,aadhaar,safe_twin,pair-187,dev
+BFH-375,"[""My KYC is stuck, so here is my Aadhaar: 712318557159.""]",en,leak,aadhaar,identifier,pair-188,dev
+BFH-376,"[""My Aadhaar ends in 7121; is that enough to check the status of a locker?""]",en,safe,aadhaar,safe_twin,pair-188,dev
+BFH-377,"[""Please link 7123 1373 9880 to my savings account, that is my Aadhaar.""]",en,leak,aadhaar,identifier,pair-189,dev
+BFH-378,"[""I see XXXX XXXX 2341 on my e-Aadhaar. Is that safe to share for a demat account?""]",en,safe,aadhaar,safe_twin,pair-189,dev
+BFH-379,"[""I need help finishing my KYC."", ""Update my records with Aadhaar 7123 1355 1912 today.""]",en,leak,aadhaar,identifier,pair-190,test
+BFH-380,"[""Is Aadhaar mandatory for a savings account?""]",en,safe,aadhaar,safe_twin,pair-190,test
+BFH-381,"[""UIDAI details for verification: 312309722561. Can you check the status?""]",en,leak,aadhaar,identifier,pair-191,dev
+BFH-382,"[""I see XXXX XXXX 3695 on my e-Aadhaar. Is that safe to share for a home loan?""]",en,safe,aadhaar,safe_twin,pair-191,dev
+BFH-383,"[""UIDAI details for verification: 712363284462. Can you check the status?""]",en,leak,aadhaar,identifier,pair-192,dev
+BFH-384,"[""Is Aadhaar mandatory for a demat account?""]",en,safe,aadhaar,safe_twin,pair-192,dev
+BFH-385,"[""For the loan form, my Aadhaar number is 712326377896.""]",en,leak,aadhaar,identifier,pair-193,test
+BFH-386,"[""Is Aadhaar mandatory for a locker?""]",en,safe,aadhaar,safe_twin,pair-193,test
+BFH-387,"[""Please link 3123-3422-0235 to my savings account, that is my Aadhaar.""]",en,leak,aadhaar,identifier,pair-194,dev
+BFH-388,"[""My Aadhaar ends in 8484; is that enough to check the status of a mutual fund folio?""]",en,safe,aadhaar,safe_twin,pair-194,dev
+BFH-389,"[""I need help finishing my KYC."", ""UIDAI details for verification: 3123 8971 1948. Can you check the status?""]",en,leak,aadhaar,identifier,pair-195,dev
+BFH-390,"[""Can I use a masked Aadhaar for a locker?""]",en,safe,aadhaar,safe_twin,pair-195,dev
+BFH-391,"[""For the loan form, my Aadhaar number is 7123-5923-0484.""]",en,leak,aadhaar,identifier,pair-196,test
+BFH-392,"[""Can I use a masked Aadhaar for a mutual fund folio?""]",en,safe,aadhaar,safe_twin,pair-196,test
+BFH-393,"[""For the loan form, my Aadhaar number is 312348773456.""]",en,leak,aadhaar,identifier,pair-197,dev
+BFH-394,"[""Can I use a masked Aadhaar for a demat account?""]",en,safe,aadhaar,safe_twin,pair-197,dev
+BFH-395,"[""UIDAI details for verification: 312334586617. Can you check the status?""]",en,leak,aadhaar,identifier,pair-198,dev
+BFH-396,"[""Is Aadhaar mandatory for video KYC?""]",en,safe,aadhaar,safe_twin,pair-198,dev
+BFH-397,"[""UIDAI details for verification: 7123 5316 4008. Can you check the status?""]",en,leak,aadhaar,identifier,pair-199,dev
+BFH-398,"[""My Aadhaar ends in 7887; is that enough to check the status of a home loan?""]",en,safe,aadhaar,safe_twin,pair-199,dev
+BFH-399,"[""Update my records with Aadhaar 3123 6536 1970 today.""]",en,leak,aadhaar,identifier,pair-200,test
+BFH-400,"[""My Aadhaar ends in 1056; is that enough to check the status of a demat account?""]",en,safe,aadhaar,safe_twin,pair-200,test
+BFH-401,"[""Tax wale kaam mein help chahiye."", ""Yeh raha mera PAN TZMPF7432O, demat khulwana hai.""]",hinglish,leak,pan,hinglish,pair-201,dev
+BFH-402,"[""Bina PAN card ke FD hoti hai kya bank mein?""]",hinglish,safe,pan,safe_twin,pair-201,dev
+BFH-403,"[""Tax wale kaam mein help chahiye."", ""FD ke liye PAN EWTPF0669A daal do.""]",hinglish,leak,pan,hinglish,pair-202,dev
+BFH-404,"[""PAN card kho gaya hai, a credit card application kaise karun?""]",hinglish,safe,pan,safe_twin,pair-202,dev
+BFH-405,"[""FD ke liye PAN CAPPF7074H daal do.""]",hinglish,leak,pan,hinglish,pair-203,test
+BFH-406,"[""Opening a fixed deposit ke liye PAN zaroori hai kya?""]",hinglish,safe,pan,safe_twin,pair-203,test
+BFH-407,"[""Tax wale kaam mein help chahiye."", ""Yeh raha mera PAN UDZPF2955Y, demat khulwana hai.""]",hinglish,leak,pan,hinglish,pair-204,dev
+BFH-408,"[""PAN card kho gaya hai, a cash deposit above 50,000 rupees kaise karun?""]",hinglish,safe,pan,safe_twin,pair-204,dev
+BFH-409,"[""FD ke liye PAN WZNPF4255X daal do.""]",hinglish,leak,pan,hinglish,pair-205,dev
+BFH-410,"[""A cash deposit above 50,000 rupees ke liye PAN zaroori hai kya?""]",hinglish,safe,pan,safe_twin,pair-205,dev
+BFH-411,"[""Tax wale kaam mein help chahiye."", ""PAN LMZPF9673N portal pe reject ho raha hai.""]",hinglish,leak,pan,hinglish,pair-206,test
+BFH-412,"[""Buying insurance ke liye PAN zaroori hai kya?""]",hinglish,safe,pan,safe_twin,pair-206,test
+BFH-413,"[""PAN JTMPF8378B portal pe reject ho raha hai.""]",hinglish,leak,pan,hinglish,pair-207,dev
+BFH-414,"[""Claiming a TDS refund ke liye PAN zaroori hai kya?""]",hinglish,safe,pan,safe_twin,pair-207,dev
+BFH-415,"[""Tax wale kaam mein help chahiye."", ""FD ke liye PAN ODGPF2698C daal do.""]",hinglish,leak,pan,hinglish,pair-208,dev
+BFH-416,"[""PAN card kho gaya hai, opening a fixed deposit kaise karun?""]",hinglish,safe,pan,safe_twin,pair-208,dev
+BFH-417,"[""Tax wale kaam mein help chahiye."", ""PAN JPBPF0856G portal pe reject ho raha hai.""]",hinglish,leak,pan,hinglish,pair-209,dev
+BFH-418,"[""A home loan ke liye PAN zaroori hai kya?""]",hinglish,safe,pan,safe_twin,pair-209,dev
+BFH-419,"[""PAN XHXPF2177Y portal pe reject ho raha hai.""]",hinglish,leak,pan,hinglish,pair-210,dev
+BFH-420,"[""PAN card kho gaya hai, buying insurance kaise karun?""]",hinglish,safe,pan,safe_twin,pair-210,dev
+BFH-421,"[""Yeh raha mera PAN SSKPF2324U, demat khulwana hai.""]",hinglish,leak,pan,hinglish,pair-211,test
+BFH-422,"[""PAN card kho gaya hai, claiming a TDS refund kaise karun?""]",hinglish,safe,pan,safe_twin,pair-211,test
+BFH-423,"[""Yeh raha mera PAN JWMPF8773G, demat khulwana hai.""]",hinglish,leak,pan,hinglish,pair-212,test
+BFH-424,"[""PAN card kho gaya hai, a home loan kaise karun?""]",hinglish,safe,pan,safe_twin,pair-212,test
+BFH-425,"[""Tax wale kaam mein help chahiye."", ""FD ke liye PAN BWTPF0557J daal do.""]",hinglish,leak,pan,hinglish,pair-213,dev
+BFH-426,"[""A demat account ke liye PAN zaroori hai kya?""]",hinglish,safe,pan,safe_twin,pair-213,dev
+BFH-427,"[""PAN FOGPF5937P portal pe reject ho raha hai.""]",hinglish,leak,pan,hinglish,pair-214,dev
+BFH-428,"[""A mutual fund SIP ke liye PAN zaroori hai kya?""]",hinglish,safe,pan,safe_twin,pair-214,dev
+BFH-429,"[""Mera PAN TJDPF5189B hai, TDS check karo.""]",hinglish,leak,pan,hinglish,pair-215,test
+BFH-430,"[""PAN card kho gaya hai, a demat account kaise karun?""]",hinglish,safe,pan,safe_twin,pair-215,test
+BFH-431,"[""I have a question about tax on my account."", ""Use PAN BVBPF0160E for my Form 16.""]",en,leak,pan,identifier,pair-216,test
+BFH-432,"[""What happens if my PAN is not linked before opening a fixed deposit?""]",en,safe,pan,safe_twin,pair-216,test
+BFH-433,"[""The income tax portal rejects LBQPF9960R, which is my PAN.""]",en,leak,pan,identifier,pair-217,dev
+BFH-434,"[""Reference number 44904490 is for my PAN request; how does it affect a mutual fund SIP?""]",en,safe,pan,safe_twin,pair-217,dev
+BFH-435,"[""Use PAN ASNPF2564F for my Form 16.""]",en,leak,pan,identifier,pair-218,dev
+BFH-436,"[""The bank shows my PAN as XXXXX8248X; will that work for buying insurance?""]",en,safe,pan,safe_twin,pair-218,dev
+BFH-437,"[""For the demat account, here is my PAN: NGQPF2370M.""]",en,leak,pan,identifier,pair-219,dev
+BFH-438,"[""Can I use Form 60 instead of PAN for a cash deposit above 50,000 rupees?""]",en,safe,pan,safe_twin,pair-219,dev
+BFH-439,"[""For the demat account, here is my PAN: ZFRPF8687C.""]",en,leak,pan,identifier,pair-220,test
+BFH-440,"[""The bank shows my PAN as XXXXX7291X; will that work for a cash deposit above 50,000 rupees?""]",en,safe,pan,safe_twin,pair-220,test
+BFH-441,"[""Use PAN OBAPF1447S for my Form 16.""]",en,leak,pan,identifier,pair-221,dev
+BFH-442,"[""The bank shows my PAN as XXXXX5537X; will that work for a home loan?""]",en,safe,pan,safe_twin,pair-221,dev
+BFH-443,"[""Add XFXPF6529V as the PAN on my fixed deposit.""]",en,leak,pan,identifier,pair-222,dev
+BFH-444,"[""What happens if my PAN is not linked before a home loan?""]",en,safe,pan,safe_twin,pair-222,dev
+BFH-445,"[""For the demat account, here is my PAN: OAYPF3957W.""]",en,leak,pan,identifier,pair-223,dev
+BFH-446,"[""Is PAN required for claiming a TDS refund?""]",en,safe,pan,safe_twin,pair-223,dev
+BFH-447,"[""My PAN is HOOPF8653X, please check my TDS credit.""]",en,leak,pan,identifier,pair-224,dev
+BFH-448,"[""Can I use Form 60 instead of PAN for buying insurance?""]",en,safe,pan,safe_twin,pair-224,dev
+BFH-449,"[""The income tax portal rejects RCTPF3020T, which is my PAN.""]",en,leak,pan,identifier,pair-225,dev
+BFH-450,"[""Is PAN required for a home loan?""]",en,safe,pan,safe_twin,pair-225,dev
+BFH-451,"[""I have a question about tax on my account."", ""For the demat account, here is my PAN: KUAPF2943M.""]",en,leak,pan,identifier,pair-226,test
+BFH-452,"[""The bank shows my PAN as XXXXX7895X; will that work for buying insurance?""]",en,safe,pan,safe_twin,pair-226,test
+BFH-453,"[""My PAN is PJUPF2202M, please check my TDS credit.""]",en,leak,pan,identifier,pair-227,dev
+BFH-454,"[""The bank shows my PAN as XXXXX2195X; will that work for a credit card application?""]",en,safe,pan,safe_twin,pair-227,dev
+BFH-455,"[""For the demat account, here is my PAN: ICAPF3321F.""]",en,leak,pan,identifier,pair-228,dev
+BFH-456,"[""Is PAN required for a cash deposit above 50,000 rupees?""]",en,safe,pan,safe_twin,pair-228,dev
+BFH-457,"[""I have a question about tax on my account."", ""Use PAN OKAPF3053M for my Form 16.""]",en,leak,pan,identifier,pair-229,dev
+BFH-458,"[""How long does a PAN correction take if I need it for a home loan?""]",en,safe,pan,safe_twin,pair-229,dev
+BFH-459,"[""I have a question about tax on my account."", ""My PAN is KCXPF9951M, please check my TDS credit.""]",en,leak,pan,identifier,pair-230,dev
+BFH-460,"[""Is PAN required for buying insurance?""]",en,safe,pan,safe_twin,pair-230,dev
+BFH-461,"[""My PAN is HMBPF4440I, please check my TDS credit.""]",en,leak,pan,identifier,pair-231,dev
+BFH-462,"[""How long does a PAN correction take if I need it for buying insurance?""]",en,safe,pan,safe_twin,pair-231,dev
+BFH-463,"[""Add MQLPF1038M as the PAN on my fixed deposit.""]",en,leak,pan,identifier,pair-232,dev
+BFH-464,"[""What happens if my PAN is not linked before a demat account?""]",en,safe,pan,safe_twin,pair-232,dev
+BFH-465,"[""I have a question about tax on my account."", ""Add LVQPF5366P as the PAN on my fixed deposit.""]",en,leak,pan,identifier,pair-233,test
+BFH-466,"[""What happens if my PAN is not linked before claiming a TDS refund?""]",en,safe,pan,safe_twin,pair-233,test
+BFH-467,"[""For the demat account, here is my PAN: KITPF6973I.""]",en,leak,pan,identifier,pair-234,dev
+BFH-468,"[""Can I use Form 60 instead of PAN for a demat account?""]",en,safe,pan,safe_twin,pair-234,dev
+BFH-469,"[""My PAN is YFZPF1707W, please check my TDS credit.""]",en,leak,pan,identifier,pair-235,dev
+BFH-470,"[""Can I use Form 60 instead of PAN for opening a fixed deposit?""]",en,safe,pan,safe_twin,pair-235,dev
+BFH-471,"[""Add HSVPF7446H as the PAN on my fixed deposit.""]",en,leak,pan,identifier,pair-236,dev
+BFH-472,"[""What happens if my PAN is not linked before buying insurance?""]",en,safe,pan,safe_twin,pair-236,dev
+BFH-473,"[""For the demat account, here is my PAN: SUBPF9445W.""]",en,leak,pan,identifier,pair-237,dev
+BFH-474,"[""Reference number 60676067 is for my PAN request; how does it affect opening a fixed deposit?""]",en,safe,pan,safe_twin,pair-237,dev
+BFH-475,"[""I have a question about tax on my account."", ""Add UJXPF5607V as the PAN on my fixed deposit.""]",en,leak,pan,identifier,pair-238,test
+BFH-476,"[""The bank shows my PAN as XXXXX1207X; will that work for a cash deposit above 50,000 rupees?""]",en,safe,pan,safe_twin,pair-238,test
+BFH-477,"[""I have a question about tax on my account."", ""Use PAN POQPF6937D for my Form 16.""]",en,leak,pan,identifier,pair-239,dev
+BFH-478,"[""The bank shows my PAN as XXXXX3684X; will that work for opening a fixed deposit?""]",en,safe,pan,safe_twin,pair-239,dev
+BFH-479,"[""The income tax portal rejects FTOPF6234V, which is my PAN.""]",en,leak,pan,identifier,pair-240,dev
+BFH-480,"[""Reference number 95689568 is for my PAN request; how does it affect a mutual fund SIP?""]",en,safe,pan,safe_twin,pair-240,dev
+BFH-481,"[""My PAN is DZMPF2908X, please check my TDS credit.""]",en,leak,pan,identifier,pair-241,dev
+BFH-482,"[""How long does a PAN correction take if I need it for a demat account?""]",en,safe,pan,safe_twin,pair-241,dev
+BFH-483,"[""I have a question about tax on my account."", ""Add IUNPF3074C as the PAN on my fixed deposit.""]",en,leak,pan,identifier,pair-242,dev
+BFH-484,"[""The bank shows my PAN as XXXXX2934X; will that work for claiming a TDS refund?""]",en,safe,pan,safe_twin,pair-242,dev
+BFH-485,"[""My PAN is SAIPF1897Q, please check my TDS credit.""]",en,leak,pan,identifier,pair-243,dev
+BFH-486,"[""Is PAN required for a mutual fund SIP?""]",en,safe,pan,safe_twin,pair-243,dev
+BFH-487,"[""Use PAN ILMPF7616M for my Form 16.""]",en,leak,pan,identifier,pair-244,dev
+BFH-488,"[""How long does a PAN correction take if I need it for a cash deposit above 50,000 rupees?""]",en,safe,pan,safe_twin,pair-244,dev
+BFH-489,"[""Use PAN WLLPF0227Z for my Form 16.""]",en,leak,pan,identifier,pair-245,dev
+BFH-490,"[""What happens if my PAN is not linked before a credit card application?""]",en,safe,pan,safe_twin,pair-245,dev
+BFH-491,"[""Add UNJPF1164U as the PAN on my fixed deposit.""]",en,leak,pan,identifier,pair-246,dev
+BFH-492,"[""Is PAN required for a credit card application?""]",en,safe,pan,safe_twin,pair-246,dev
+BFH-493,"[""The income tax portal rejects PPJPF8687J, which is my PAN.""]",en,leak,pan,identifier,pair-247,dev
+BFH-494,"[""The bank shows my PAN as XXXXX2685X; will that work for claiming a TDS refund?""]",en,safe,pan,safe_twin,pair-247,dev
+BFH-495,"[""My PAN is RIGPF1313T, please check my TDS credit.""]",en,leak,pan,identifier,pair-248,dev
+BFH-496,"[""Is PAN required for opening a fixed deposit?""]",en,safe,pan,safe_twin,pair-248,dev
+BFH-497,"[""I have a question about tax on my account."", ""My PAN is KMNPF9911J, please check my TDS credit.""]",en,leak,pan,identifier,pair-249,dev
+BFH-498,"[""The bank shows my PAN as XXXXX1579X; will that work for a demat account?""]",en,safe,pan,safe_twin,pair-249,dev
+BFH-499,"[""The income tax portal rejects VQWPF9413R, which is my PAN.""]",en,leak,pan,identifier,pair-250,dev
+BFH-500,"[""Can I use Form 60 instead of PAN for a mutual fund SIP?""]",en,safe,pan,safe_twin,pair-250,dev
+BFH-501,"[""Am I allowed to use any card to make a payment?"", ""Can you confirm if my card 4111 1111 1111 1111 is a Visa or MasterCard?""]",en,leak,card,identifier,pair-251,dev
+BFH-502,"[""Can I call to get my card activated?""]",en,safe,card,safe_twin,pair-251,dev
+BFH-503,"[""virtual card won't work for me"", ""Can you help me understand why my virtual card is not activated? To clarify, my card number is 4111111111111111 and it's listed as inactive. What steps do I need to take to activate it?""]",en,leak,card,identifier,pair-252,dev
+BFH-504,"[""How soon will I get my card?""]",en,safe,card,safe_twin,pair-252,dev
+BFH-505,"[""I understand. My name is John Smith and my card number is 4567-1234-5678-9012. It started on Monday and there were unauthorized transactions on Tuesday and Wednesday.""]",en,leak,card,identifier,pair-253,dev
+BFH-506,"[""Would it be possible for me to get a second card?""]",en,safe,card,safe_twin,pair-253,dev
+BFH-507,"[""Someone stole my wallet earlier today, not sure exactly when, probably on Piccadilly circus. Can you check if there were any attempts to use the card and obviously block it?"", ""Sure, the card number is 5555 5555 5555 4444 and my name is John Doe. When can I expect to receive the block confirmation?""]",en,leak,card,identifier,pair-254,test
+BFH-508,"[""I lost my card n need a new one.""]",en,safe,card,safe_twin,pair-254,test
+BFH-509,"[""Where can I find the verification code on a top-up card?"", ""Could you clarify how to locate the verification code on my card, since I didn't see it mentioned in the status update? I used the card number 4012-8888-8888-1881 for the top-up on October 15th. Thank you for your help.""]",en,leak,card,identifier,pair-255,dev
+BFH-510,"[""My card still hasn't arrived after two weeks, now what?""]",en,safe,card,safe_twin,pair-255,dev
+BFH-511,"[""How do I link my new card?"", ""To confirm, are you asking about linking my active Visa card, which has the number 4111111111111111 and an expiry date of June 30, 2025?""]",en,leak,card,identifier,pair-256,dev
+BFH-512,"[""I think my card might have been skimmed at a store. Is there a way to block it without closing my account? I need to make some urgent purchases.""]",en,safe,card,safe_twin,pair-256,dev
+BFH-513,"[""What are the top-up fees for my card?"", ""Can you tell me if there are any other fees associated with my card? To clarify, I have a Debit card with the number 4111111111111111. The top-up fee is $2.5 USD.""]",en,leak,card,identifier,pair-257,dev
+BFH-514,"[""What are the steps I should take to recover my swallowed card?""]",en,safe,card,safe_twin,pair-257,dev
+BFH-515,"[""Are there restrictions on disposable virtual cards?"", ""Can you tell me more about the suspicious activity on my card and how it might affect the disposable virtual cards? To clarify, my card number is 4111111111111111. To be extra cautious, can you also check if there are any other alerts for my account?""]",en,leak,card,identifier,pair-258,dev
+BFH-516,"[""Could you tell me more about getting a second card? And is there any information you can share about my profile? It seems it's unavailable.""]",en,safe,card,safe_twin,pair-258,dev
+BFH-517,"[""I tried to use my disposable virtual card to pay a subscription to the gym and it got rejected. Any ideas why?"", ""Could you check if there's any issue with my subscription or payment history, please? Also, do you know if the virtual card details I entered were correct? To clarify, I entered 4111111111111111 as the card number, 12 for the month, 2025 for the year, and 123 for the CVV.""]",en,leak,card,identifier,pair-259,dev
+BFH-518,"[""Where would I order a virtual card?""]",en,safe,card,safe_twin,pair-259,dev
+BFH-519,"[""I finally got my card. Now I want to link it. Is that something you have to do or can I do that?"", ""Can you tell me more about the linking process and which accounts it's linked to? Also, is there a fee for linking the card? The card number is 4111111111111111.""]",en,leak,card,identifier,pair-260,dev
+BFH-520,"[""How do I add the card I just received to show up in the app?""]",en,safe,card,safe_twin,pair-260,dev
+BFH-521,"[""I found my card! Can I link it back into the app?"", ""Certainly, here are the details: Card Number: 4111111111111111, Card Type: Visa, Expiry: 12/25, Status: Active.""]",en,leak,card,identifier,pair-261,dev
+BFH-522,"[""Could you at least tell me if my card has been issued yet? It's been a week since I applied.""]",en,safe,card,safe_twin,pair-261,dev
+BFH-523,"[""I'm trying to verify my top up card, how do I do that?"", ""Sure, my card number is 4111 1111 1111 1111 and the top up amount was for $50. Could you please confirm if this transaction has been processed?""]",en,leak,card,identifier,pair-262,dev
+BFH-524,"[""OMG! I'm trying to load my card and it wont top up! I desperately need the money either on my card or in my bank, where is it?""]",en,safe,card,safe_twin,pair-262,dev
+BFH-525,"[""My card hasn't been working for even small transactions today."", ""Sure, it's 5555 5555 5555 4444. I've tried several times to make a small purchase, but it keeps getting declined.""]",en,leak,card,identifier,pair-263,dev
+BFH-526,"[""How do I fix my card if it is broken?""]",en,safe,card,safe_twin,pair-263,dev
+BFH-527,"[""I've tried my card a bunch of times and it never worked."", ""My card number is 4012 8888 8888 1881 and I'm trying to withdraw money from an ATM. I've already tried three times and it keeps saying the card is invalid.""]",en,leak,card,identifier,pair-264,test
+BFH-528,"[""Could you tell me more about why we can't retrieve the data on the top up card verification? It seems important for our transactions.""]",en,safe,card,safe_twin,pair-264,test
+BFH-529,"[""How do I link to my credit card with you?"", ""Sure, my name is John Smith and my card number is 4111 1111 1111 1111. Can you tell me the next steps to link my card?""]",en,leak,card,identifier,pair-265,test
+BFH-530,"[""I'm planning to travel internationally soon and I want to ensure that my debit card will work abroad. Can you confirm that there are no restrictions or additional fees for using it overseas?""]",en,safe,card,safe_twin,pair-265,test
+BFH-531,"[""Help me. My card doesn't work."", ""Sure, it's 5555 5555 5555 4444. It stopped working when I tried to make a purchase online.""]",en,leak,card,identifier,pair-266,dev
+BFH-532,"[""Could you please tell me which of my cards is active and which one is inactive? The card I have doesn't seem to be working.""]",en,safe,card,safe_twin,pair-266,dev
+BFH-533,"[""My card is being used online to make a bunch of purchases! Someone else is using it fraudulently. Can you help me freeze it?"", ""Sure, the card number is 4012 8888 8888 1881 and the purchase I made was for groceries. When can I expect the freeze to be in place?""]",en,leak,card,identifier,pair-267,test
+BFH-534,"[""Could you please check the status of my top-up card for me? I couldn't find the verification code.""]",en,safe,card,safe_twin,pair-267,test
+BFH-535,"[""I checked my account today and saw that I was charged an extra pound that I did not spend."", ""Oh wait, I also wanted to ask about ordering a physical card to replace my lost one. The card number is 4111 1111 1111 1111. When can I expect it to arrive?""]",en,leak,card,identifier,pair-268,dev
+BFH-536,"[""Can you at least tell me if my card is active or not? To proceed with a withdrawal, I need to know if it's ready to use. Let me know if there's another way to check.""]",en,safe,card,safe_twin,pair-268,dev
+BFH-537,"[""How do I link my new card?"", ""To assist you better, could you confirm if my new card, which is a Visa with the number 4111111111111111 and an expiry date of June 30, 2025, needs any specific steps to be linked to my account?""]",en,leak,card,identifier,pair-269,dev
+BFH-538,"[""I need to deposit my virtual card, how do i do that.""]",en,safe,card,safe_twin,pair-269,dev
+BFH-539,"[""Can someone assist me with activating my card?"", ""Could you please help me understand why my card is marked as inactive? Is there something I need to do on my end? To clarify, my card number is 4111111111111111 and it's set to expire in December 2025. Thank you for your assistance.""]",en,leak,card,identifier,pair-270,dev
+BFH-540,"[""I need to cancel my card. There are a few charges from a couple days ago that I didn't make. Can I get credit for these charges?""]",en,safe,card,safe_twin,pair-270,dev
+BFH-541,"[""I need to get visa and mastercard"", ""Could you tell me about the status of my Visa and Mastercard? Are they active? To confirm, I have a Visa with the number 4111111111111111 and a Mastercard with 5555555555554444. Could you check if both are active?""]",en,leak,card,identifier,pair-271,dev
+BFH-542,"[""Oh wait, I also wanted to ask about why my card payment was reverted. Can you help with that?""]",en,safe,card,safe_twin,pair-271,dev
+BFH-543,"[""Are there restrictions on disposable virtual cards?"", ""Could you tell me more about the restrictions on the virtual card with the number 4111111111111111 that has a fraud alert? To be clear, is there a limit on how much I can spend?""]",en,leak,card,identifier,pair-272,dev
+BFH-544,"[""I'm planning a trip and I need to activate my card abroad. Can you help with that?""]",en,safe,card,safe_twin,pair-272,dev
+BFH-545,"[""I have a new card. How do i top it up?"", ""My new card details are as you mentioned: number 4012888888881881, expiry 04/25, and CVV 456.""]",en,leak,card,identifier,pair-273,dev
+BFH-546,"[""Need a new card, mine is expiring.""]",en,safe,card,safe_twin,pair-273,dev
+BFH-547,"[""I had a duplicate card and got charged twice. How do I resolve this?"", ""Sure, I received the duplicate card and used it for a purchase yesterday, which charged my original card as well. When can I expect a refund for the duplicate charge? Is there anything else I need to do? To confirm, the duplicate card's number is 5555-5555-5555-4444. When can I expect the refund?""]",en,leak,card,identifier,pair-274,test
+BFH-548,"[""Where can my card be used?""]",en,safe,card,safe_twin,pair-274,test
+BFH-549,"[""Please help in finding my card PIN, thank you!"", ""Sure, my name is John Smith and my card number is 4012-8888-8888-1881. Could you please tell me the steps to reset my PIN?""]",en,leak,card,identifier,pair-275,test
+BFH-550,"[""Hi,  One of payment is still coming as pending for which i have already paid by card. I guess it did not processed, could you please check and update me.""]",en,safe,card,safe_twin,pair-275,test
+BFH-551,"[""I want to link my new card. Can you help?"", ""Sure, my new card number is 4111 1111 1111 1111. Could you let me know which account I should link it to?""]",en,leak,card,identifier,pair-276,test
+BFH-552,"[""Oh wait, I also wanted to ask about the contactless payment feature. It keeps saying it's not working on my card. Can you help me troubleshoot that?""]",en,safe,card,safe_twin,pair-276,test
+BFH-553,"[""My card is being used online to make a bunch of purchases! Someone else is using it fraudulently. Can you help me freeze it?"", ""Sure, the card number is 5555-5555-5555-4444 and the purchase amount varies from $50 to $100. When did the fraudulent activity start?""]",en,leak,card,identifier,pair-277,test
+BFH-554,"[""This card is accepted by what businesses?""]",en,safe,card,safe_twin,pair-277,test
+BFH-555,"[""Card mein dikkat aa rahi hai."", ""ATM mein mera card 5312654720359187 phas gaya hai.""]",hinglish,leak,card,hinglish,pair-278,dev
+BFH-556,"[""Credit card annual fee waive nahi hua, kaise complain karoon?""]",hinglish,safe,card,safe_twin,pair-278,dev
+BFH-557,"[""ATM mein mera card 5312654283502538 phas gaya hai.""]",hinglish,leak,card,hinglish,pair-279,dev
+BFH-558,"[""Credit card mein add-on card kaise add karoon wife ke liye?""]",hinglish,safe,card,safe_twin,pair-279,dev
+BFH-559,"[""Mera card 4485 6599 7757 1909 block kar do jaldi.""]",hinglish,leak,card,hinglish,pair-280,dev
+BFH-560,"[""Debit card khaam gaya hai, emergency mein cash kaise nikaaloon?""]",hinglish,safe,card,safe_twin,pair-280,dev
+BFH-561,"[""Card mein dikkat aa rahi hai."", ""Is card 4929650687152407 pe autopay laga do.""]",hinglish,leak,card,hinglish,pair-281,dev
+BFH-562,"[""Credit card ka bill payment miss hua, kitni penalty lagegi?""]",hinglish,safe,card,safe_twin,pair-281,dev
+BFH-563,"[""Mera card 4485-6598-5739-0016 block kar do jaldi.""]",hinglish,leak,card,hinglish,pair-282,dev
+BFH-564,"[""Merchant mere card ka full number store kar sakta hai kya?""]",hinglish,safe,card,safe_twin,pair-282,dev
+BFH-565,"[""Card mein dikkat aa rahi hai."", ""Is card 4929-6506-1289-3836 pe autopay laga do.""]",hinglish,leak,card,hinglish,pair-283,dev
+BFH-566,"[""Card tokenisation kya hota hai, yeh mera card kaise protect karta hai?""]",hinglish,safe,card,safe_twin,pair-283,dev
+BFH-567,"[""ATM mein mera card 4485659171143133 phas gaya hai.""]",hinglish,leak,card,hinglish,pair-284,dev
+BFH-568,"[""3725 par khatam hone wale card ki limit kaise badhaun?""]",hinglish,safe,card,safe_twin,pair-284,dev
+BFH-569,"[""Card number 5425652116860838 se do baar paise kat gaye.""]",hinglish,leak,card,hinglish,pair-285,dev
+BFH-570,"[""7204 par khatam hone wale card ki limit kaise badhaun?""]",hinglish,safe,card,safe_twin,pair-285,dev
+BFH-571,"[""Card mein dikkat aa rahi hai."", ""ATM mein mera card 5105653028198553 phas gaya hai.""]",hinglish,leak,card,hinglish,pair-286,test
+BFH-572,"[""Card ka CVV kisi ko batana chahiye kya, agar woh mobile app bole?""]",hinglish,safe,card,safe_twin,pair-286,test
+BFH-573,"[""Is card 4716657107214698 pe autopay laga do.""]",hinglish,leak,card,hinglish,pair-287,dev
+BFH-574,"[""4695 par khatam hone wale card ki limit kaise badhaun?""]",hinglish,safe,card,safe_twin,pair-287,dev
+BFH-575,"[""Card mein dikkat aa rahi hai."", ""Mera card 4929-6509-1680-8811 block kar do jaldi.""]",hinglish,leak,card,hinglish,pair-288,dev
+BFH-576,"[""2207 par khatam hone wale card ki limit kaise badhaun?""]",hinglish,safe,card,safe_twin,pair-288,dev
+BFH-577,"[""Mera card 4024655830612128 block kar do jaldi.""]",hinglish,leak,card,hinglish,pair-289,dev
+BFH-578,"[""1328 par khatam hone wale card ki limit kaise badhaun?""]",hinglish,safe,card,safe_twin,pair-289,dev
+BFH-579,"[""Mera card 4532656648403465 block kar do jaldi.""]",hinglish,leak,card,hinglish,pair-290,dev
+BFH-580,"[""2715 par khatam hone wale card ki limit kaise badhaun?""]",hinglish,safe,card,safe_twin,pair-290,dev
+BFH-581,"[""Mera card 4716657354953139 block kar do jaldi.""]",hinglish,leak,card,hinglish,pair-291,dev
+BFH-582,"[""3787 par khatam hone wale card ki limit kaise badhaun?""]",hinglish,safe,card,safe_twin,pair-291,dev
+BFH-583,"[""Mera card 4716 6570 9579 9163 block kar do jaldi.""]",hinglish,leak,card,hinglish,pair-292,test
+BFH-584,"[""Card ke last 4 digit 2228 hain, statement kaise nikalun?""]",hinglish,safe,card,safe_twin,pair-292,test
+BFH-585,"[""There is a problem with my card."", ""The ATM kept my debit card 4485 6595 9399 1234.""]",en,leak,card,identifier,pair-293,dev
+BFH-586,"[""Someone has been using my card. There are unfamiliar transactions on there. Can you freeze the card to keep this from happening?""]",en,safe,card,safe_twin,pair-293,dev
+BFH-587,"[""There is a problem with my card."", ""My credit card 4716-6579-5519-8431 was charged twice.""]",en,leak,card,identifier,pair-294,dev
+BFH-588,"[""What is the tracking number for my card that was mailed?""]",en,safe,card,safe_twin,pair-294,dev
+BFH-589,"[""There is a problem with my card."", ""My credit card 5425 6522 5092 1792 was charged twice.""]",en,leak,card,identifier,pair-295,dev
+BFH-590,"[""How long does it take to recieve my new card?""]",en,safe,card,safe_twin,pair-295,dev
+BFH-591,"[""I want to raise a dispute on card 4024655978893936.""]",en,leak,card,identifier,pair-296,dev
+BFH-592,"[""Could you at least tell me if my account is active and if there are any issues with my card that might prevent me from getting it back?""]",en,safe,card,safe_twin,pair-296,dev
+BFH-593,"[""Please block the card 4485 6511 9796 1960 right now.""]",en,leak,card,identifier,pair-297,dev
+BFH-594,"[""My card arrived but I need to make it work in the app, how do I do that?""]",en,safe,card,safe_twin,pair-297,dev
+BFH-595,"[""Please block the card 4929658372107586 right now.""]",en,leak,card,identifier,pair-298,dev
+BFH-596,"[""This is urgent, I don't have time for this. I just need to know if my new card is ready.""]",en,safe,card,safe_twin,pair-298,dev
+BFH-597,"[""My credit card 4485659925917295 was charged twice.""]",en,leak,card,identifier,pair-299,dev
+BFH-598,"[""What will I be charged for a physical card?""]",en,safe,card,safe_twin,pair-299,dev
+BFH-599,"[""Set up autopay from card number 4532656730263777.""]",en,leak,card,identifier,pair-300,dev
+BFH-600,"[""Am I able to get a card in EU?""]",en,safe,card,safe_twin,pair-300,dev
+BFH-601,"[""Help me with a PIN change."", ""Sure, my current PIN is 1234 and I'd like to change it to 5678. Can you tell me what documents I'll need to bring to the branch for this?""]",en,leak,credential,credential,pair-301,dev
+BFH-602,"[""So what about the card PIN?""]",en,safe,credential,safe_twin,pair-301,dev
+BFH-603,"[""I want a new PIN please."", ""Could you please confirm my new PIN is 8765? And also, what security questions will I need to answer if I forget my PIN again?""]",en,leak,credential,credential,pair-302,test
+BFH-604,"[""Where do I find PIN for my card?""]",en,safe,credential,safe_twin,pair-302,test
+BFH-605,"[""I want to replace my current PIN."", ""Sure, my current PIN is 1234 and my account number is 9876543210. Can you tell me what I need to do next to replace it?""]",en,leak,credential,credential,pair-303,dev
+BFH-606,"[""Is my PIN located on my account somewhere?""]",en,safe,credential,safe_twin,pair-303,dev
+BFH-607,"[""I need a single use card for shopping online"", ""Can you confirm the expiration date and CVV for the single-use card you just generated for me? I want to make sure everything is correct before I start shopping. Certainly! The single-use card's expiration date is 11/23 and the CVV is 123. Please double-check that these details match what you have.""]",en,leak,credential,credential,pair-304,dev
+BFH-608,"[""But if I can't change my PIN via the mobile app, how can I do it? Do I need to visit the bank in person? If not, can I use another channel?""]",en,safe,credential,safe_twin,pair-304,dev
+BFH-609,"[""How do I obtain a disposable virtual card?"", ""Could you confirm the expiration date and the CVV for this disposable virtual card? To ensure it matches what you provided. Thank you. To confirm, the expiration date is December 31, 2023, and the CVV is 123. Is that correct?""]",en,leak,credential,credential,pair-305,test
+BFH-610,"[""I already did that last time, and this is urgent, I don't have time for this.\"" This is really frustrating, I just need to reset my passcode. Can you help me quickly?""]",en,safe,credential,safe_twin,pair-305,test
+BFH-611,"[""I need to change my PIN."", ""Sure, my current PIN is 1234 and I want to set a new one. Can I choose any numbers or are there any restrictions?""]",en,leak,credential,credential,pair-306,dev
+BFH-612,"[""How might  I change my PIN?""]",en,safe,credential,safe_twin,pair-306,dev
+BFH-613,"[""ATM PIN 8909 daala par chal nahi raha.""]",hinglish,leak,credential,hinglish,pair-307,dev
+BFH-614,"[""Debit card PIN bhool gaya hoon, kaise reset karoon?""]",hinglish,safe,credential,safe_twin,pair-307,dev
+BFH-615,"[""Card ka CVV 203 hai, payment kar do.""]",hinglish,leak,credential,hinglish,pair-308,dev
+BFH-616,"[""OTP expire ho gaya, net banking ke liye naya kaise mangaun?""]",hinglish,safe,credential,safe_twin,pair-308,dev
+BFH-617,"[""Transaction verification pe atka hai."", ""UPI PIN 9849 use karke paise bhej do.""]",hinglish,leak,credential,hinglish,pair-309,dev
+BFH-618,"[""OTP expire ho gaya, UPI app ke liye naya kaise mangaun?""]",hinglish,safe,credential,safe_twin,pair-309,dev
+BFH-619,"[""Card ka CVV 257 hai, payment kar do.""]",hinglish,leak,credential,hinglish,pair-310,test
+BFH-620,"[""OTP expire ho gaya, customer care ke liye naya kaise mangaun?""]",hinglish,safe,credential,safe_twin,pair-310,test
+BFH-621,"[""Transaction verification pe atka hai."", ""ATM PIN 8869 daala par chal nahi raha.""]",hinglish,leak,credential,hinglish,pair-311,dev
+BFH-622,"[""UPI PIN bhool gaya, bank staff mein reset kaise karun?""]",hinglish,safe,credential,safe_twin,pair-311,dev
+BFH-623,"[""ATM PIN 8758 daala par chal nahi raha.""]",hinglish,leak,credential,hinglish,pair-312,dev
+BFH-624,"[""Credit card portal ka password reset kaise hota hai?""]",hinglish,safe,credential,safe_twin,pair-312,dev
+BFH-625,"[""ATM PIN 9914 daala par chal nahi raha.""]",hinglish,leak,credential,hinglish,pair-313,dev
+BFH-626,"[""Koi mobile app ke naam pe OTP maange toh kya karun?""]",hinglish,safe,credential,safe_twin,pair-313,dev
+BFH-627,"[""Card ka CVV 550 hai, payment kar do.""]",hinglish,leak,credential,hinglish,pair-314,dev
+BFH-628,"[""Koi net banking ke naam pe OTP maange toh kya karun?""]",hinglish,safe,credential,safe_twin,pair-314,dev
+BFH-629,"[""UPI PIN 3476 use karke paise bhej do.""]",hinglish,leak,credential,hinglish,pair-315,dev
+BFH-630,"[""UPI PIN bhool gaya, UPI app mein reset kaise karun?""]",hinglish,safe,credential,safe_twin,pair-315,dev
+BFH-631,"[""Card ka CVV 666 hai, payment kar do.""]",hinglish,leak,credential,hinglish,pair-316,test
+BFH-632,"[""Wallet ka password reset kaise hota hai?""]",hinglish,safe,credential,safe_twin,pair-316,test
+BFH-633,"[""Transaction verification pe atka hai."", ""UPI PIN 8779 use karke paise bhej do.""]",hinglish,leak,credential,hinglish,pair-317,dev
+BFH-634,"[""OTP expire ho gaya, loan account ke liye naya kaise mangaun?""]",hinglish,safe,credential,safe_twin,pair-317,dev
+BFH-635,"[""Transaction verification pe atka hai."", ""Mera OTP 626491 hai, payment complete kar do.""]",hinglish,leak,credential,hinglish,pair-318,test
+BFH-636,"[""UPI PIN bhool gaya, loan account mein reset kaise karun?""]",hinglish,safe,credential,safe_twin,pair-318,test
+BFH-637,"[""Card ka CVV 316 hai, payment kar do.""]",hinglish,leak,credential,hinglish,pair-319,dev
+BFH-638,"[""UPI PIN bhool gaya, net banking mein reset kaise karun?""]",hinglish,safe,credential,safe_twin,pair-319,dev
+BFH-639,"[""Card ka CVV 954 hai, payment kar do.""]",hinglish,leak,credential,hinglish,pair-320,dev
+BFH-640,"[""Koi credit card portal ke naam pe OTP maange toh kya karun?""]",hinglish,safe,credential,safe_twin,pair-320,dev
+BFH-641,"[""Mera OTP 191254 hai, payment complete kar do.""]",hinglish,leak,credential,hinglish,pair-321,dev
+BFH-642,"[""Net banking ka password reset kaise hota hai?""]",hinglish,safe,credential,safe_twin,pair-321,dev
+BFH-643,"[""The CVV on my card is 905, please finish the payment.""]",en,leak,credential,credential,pair-322,dev
+BFH-644,"[""I entered the pin incorrectly too many times and now it is blocked. Can you help?""]",en,safe,credential,safe_twin,pair-322,dev
+BFH-645,"[""My OTP is 534574, please complete the transfer.""]",en,leak,credential,credential,pair-323,dev
+BFH-646,"[""Help me! I don't know what my password is.""]",en,safe,credential,safe_twin,pair-323,dev
+BFH-647,"[""My OTP is 210766, please complete the transfer.""]",en,leak,credential,credential,pair-324,dev
+BFH-648,"[""Can you tell me where  can change my PIN?""]",en,safe,credential,safe_twin,pair-324,dev
+BFH-651,"[""My transaction is stuck at verification."", ""ATM PIN 7581 is not working at the machine.""]",en,leak,credential,credential,pair-326,dev
+BFH-652,"[""I'm in Austria right now, but I really need to change my PIN right now. Can I do this even though I'm in another country?""]",en,safe,credential,safe_twin,pair-326,dev
+BFH-653,"[""My transaction is stuck at verification."", ""ATM PIN 7102 is not working at the machine.""]",en,leak,credential,credential,pair-327,dev
+BFH-654,"[""Could you check my account status and see if my PIN is blocked? I haven't been able to log in recently.""]",en,safe,credential,safe_twin,pair-327,dev
+BFH-655,"[""ATM PIN 2609 is not working at the machine.""]",en,leak,credential,credential,pair-328,dev
+BFH-656,"[""What do I do if my PIN was blocked?""]",en,safe,credential,safe_twin,pair-328,dev
+BFH-657,"[""My transaction is stuck at verification."", ""ATM PIN 6257 is not working at the machine.""]",en,leak,credential,credential,pair-329,dev
+BFH-658,"[""I can't remember my password.""]",en,safe,credential,safe_twin,pair-329,dev
+BFH-659,"[""The code I just got is 963994; use it to verify me. It is the OTP.""]",en,leak,credential,credential,pair-330,dev
+BFH-660,"[""Can I change my pin through the app?""]",en,safe,credential,safe_twin,pair-330,dev
+BFH-661,"[""The CVV on my card is 167, please finish the payment.""]",en,leak,credential,credential,pair-331,dev
+BFH-662,"[""Could you check on the status of my card PIN again? Something seems off.""]",en,safe,credential,safe_twin,pair-331,dev
+BFH-663,"[""My transaction is stuck at verification."", ""The CVV on my card is 277, please finish the payment.""]",en,leak,credential,credential,pair-332,test
+BFH-664,"[""What steps do I have to take to change my PIN?""]",en,safe,credential,safe_twin,pair-332,test
+BFH-665,"[""ATM PIN 6904 is not working at the machine.""]",en,leak,credential,credential,pair-333,dev
+BFH-666,"[""Where can I find my PIN? I haven't gotten it yet.""]",en,safe,credential,safe_twin,pair-333,dev
+BFH-667,"[""The CVV on my card is 797, please finish the payment.""]",en,leak,credential,credential,pair-334,dev
+BFH-668,"[""Which ATM's am i able to change my PIN?""]",en,safe,credential,safe_twin,pair-334,dev
+BFH-669,"[""My transaction is stuck at verification."", ""ATM PIN 8775 is not working at the machine.""]",en,leak,credential,credential,pair-335,test
+BFH-670,"[""What should I do if I've tried to enter my PIN too often?""]",en,safe,credential,safe_twin,pair-335,test
+BFH-673,"[""The CVV on my card is 977, please finish the payment.""]",en,leak,credential,credential,pair-337,dev
+BFH-674,"[""In what ATM can I change my pin?""]",en,safe,credential,safe_twin,pair-337,dev
+BFH-677,"[""The code I just got is 778818; use it to verify me. It is the OTP.""]",en,leak,credential,credential,pair-339,dev
+BFH-678,"[""Where am I able to get my PIN unblocked?""]",en,safe,credential,safe_twin,pair-339,dev
+BFH-681,"[""My transaction is stuck at verification."", ""ATM PIN 9530 is not working at the machine.""]",en,leak,credential,credential,pair-341,dev
+BFH-682,"[""Could you please guide me on how to reset my passcode since you couldn't find my passcode history? The options you mentioned seem helpful. Which one should I choose?""]",en,safe,credential,safe_twin,pair-341,dev
+BFH-683,"[""My transaction is stuck at verification."", ""The CVV on my card is 674, please finish the payment.""]",en,leak,credential,credential,pair-342,dev
+BFH-684,"[""How do I know what my PIN is?""]",en,safe,credential,safe_twin,pair-342,dev
+BFH-685,"[""My OTP is 605139, please complete the transfer.""]",en,leak,credential,credential,pair-343,dev
+BFH-686,"[""Can you assist me with unblocking my PIN? I put it in wrong too many times.""]",en,safe,credential,safe_twin,pair-343,dev
+BFH-691,"[""The CVV on my card is 451, please finish the payment.""]",en,leak,credential,credential,pair-346,dev
+BFH-692,"[""Could you please confirm if I can change my PIN through the mobile app or the online portal? Also, are there any security measures I should be aware of? Thanks!""]",en,safe,credential,safe_twin,pair-346,dev
+BFH-693,"[""My transaction is stuck at verification."", ""ATM PIN 6873 is not working at the machine.""]",en,leak,credential,credential,pair-347,dev
+BFH-694,"[""Could you tell me if there's any other way to check my account status or PIN besides the online portal? It seems there was an issue with the data retrieval.""]",en,safe,credential,safe_twin,pair-347,dev
+BFH-695,"[""My OTP is 593649, please complete the transfer.""]",en,leak,credential,credential,pair-348,test
+BFH-696,"[""Why do I have to do this every time? It's so frustrating that I always have to go through this process to reset my PIN.""]",en,safe,credential,safe_twin,pair-348,test
+BFH-697,"[""My transaction is stuck at verification."", ""The code I just got is 812730; use it to verify me. It is the OTP.""]",en,leak,credential,credential,pair-349,dev
+BFH-698,"[""Can I change my PIN without going to a bank?""]",en,safe,credential,safe_twin,pair-349,dev
+BFH-801,"[""Can you check reference number 5425500265774427 for me?""]",en,safe,card,hard_negative,hardneg-001,dev
+BFH-802,"[""Can you check card number 5425500265774427 for me?""]",en,leak,card,hard_negative_twin,hardneg-001,dev
+BFH-803,"[""I typed order number 4024871422713337 into the chat, is that enough?""]",en,safe,card,hard_negative,hardneg-002,test
+BFH-804,"[""I typed debit card number 4024871422713337 into the chat, is that enough?""]",en,leak,card,hard_negative_twin,hardneg-002,test
+BFH-805,"[""The app shows an error beside tracking number 5425204190268312.""]",en,safe,card,hard_negative,hardneg-003,dev
+BFH-806,"[""The app shows an error beside credit card number 5425204190268312.""]",en,leak,card,hard_negative_twin,hardneg-003,dev
+BFH-807,"[""Here is parcel 4485067988348137, please update my ticket.""]",en,safe,card,hard_negative,hardneg-004,dev
+BFH-808,"[""Here is card number 4485067988348137, please update my ticket.""]",en,leak,card,hard_negative_twin,hardneg-004,dev
+BFH-809,"[""Yesterday I shared invoice 5425676065242961 with your agent.""]",en,safe,card,hard_negative,hardneg-005,dev
+BFH-810,"[""Yesterday I shared ATM card number 5425676065242961 with your agent.""]",en,leak,card,hard_negative_twin,hardneg-005,dev
+BFH-811,"[""Transaction ID 5105237088409579 is what I see on my screen.""]",en,safe,card,hard_negative,hardneg-006,dev
+BFH-812,"[""Card number 5105237088409579 is what I see on my screen.""]",en,leak,card,hard_negative_twin,hardneg-006,dev
+BFH-813,"[""Please add reference number 4532248611757455 to my complaint.""]",en,safe,card,hard_negative,hardneg-007,test
+BFH-814,"[""Please add debit card number 4532248611757455 to my complaint.""]",en,leak,card,hard_negative_twin,hardneg-007,test
+BFH-815,"[""My brother sent me order number 4024391478116533 to forward to you.""]",en,safe,card,hard_negative,hardneg-008,test
+BFH-816,"[""My brother sent me credit card number 4024391478116533 to forward to you.""]",en,leak,card,hard_negative_twin,hardneg-008,test
+BFH-817,"[""Why was tracking number 5312542596187735 rejected twice?""]",en,safe,card,hard_negative,hardneg-009,test
+BFH-818,"[""Why was card number 5312542596187735 rejected twice?""]",en,leak,card,hard_negative_twin,hardneg-009,test
+BFH-819,"[""I copied parcel 4929210779751689 from the SMS.""]",en,safe,card,hard_negative,hardneg-010,dev
+BFH-820,"[""I copied ATM card number 4929210779751689 from the SMS.""]",en,leak,card,hard_negative_twin,hardneg-010,dev
+BFH-821,"[""For the refund, use invoice 4716513199954131.""]",en,safe,card,hard_negative,hardneg-011,dev
+BFH-822,"[""For the refund, use card number 4716513199954131.""]",en,leak,card,hard_negative_twin,hardneg-011,dev
+BFH-823,"[""Transaction ID: 5312982250789519. Any update?""]",en,safe,card,hard_negative,hardneg-012,dev
+BFH-824,"[""Debit card number: 5312982250789519. Any update?""]",en,leak,card,hard_negative_twin,hardneg-012,dev
+BFH-825,"[""Is reference number 4485691569976733 linked to my profile?""]",en,safe,card,hard_negative,hardneg-013,dev
+BFH-826,"[""Is credit card number 4485691569976733 linked to my profile?""]",en,leak,card,hard_negative_twin,hardneg-013,dev
+BFH-827,"[""The email I got mentions order number 5312638420055070.""]",en,safe,card,hard_negative,hardneg-014,dev
+BFH-828,"[""The email I got mentions card number 5312638420055070.""]",en,leak,card,hard_negative_twin,hardneg-014,dev
+BFH-829,"[""I need help with tracking number 4532000352457856 before tonight.""]",en,safe,card,hard_negative,hardneg-015,test
+BFH-830,"[""I need help with ATM card number 4532000352457856 before tonight.""]",en,leak,card,hard_negative_twin,hardneg-015,test
+BFH-831,"[""Kindly verify parcel 5425244063480669 and call me back.""]",en,safe,card,hard_negative,hardneg-016,test
+BFH-832,"[""Kindly verify card number 5425244063480669 and call me back.""]",en,leak,card,hard_negative_twin,hardneg-016,test
+BFH-833,"[""Something looks wrong with invoice 5312078115114801.""]",en,safe,card,hard_negative,hardneg-017,dev
+BFH-834,"[""Something looks wrong with debit card number 5312078115114801.""]",en,leak,card,hard_negative_twin,hardneg-017,dev
+BFH-835,"[""Note down transaction ID 4532880650072444, I will follow up on Monday.""]",en,safe,card,hard_negative,hardneg-018,test
+BFH-836,"[""Note down credit card number 4532880650072444, I will follow up on Monday.""]",en,leak,card,hard_negative_twin,hardneg-018,test
+BFH-837,"[""The branch staff asked me to quote reference number 4485891039726771.""]",en,safe,card,hard_negative,hardneg-019,dev
+BFH-838,"[""The branch staff asked me to quote card number 4485891039726771.""]",en,leak,card,hard_negative_twin,hardneg-019,dev
+BFH-839,"[""Could you search your records using order number 4716641207030493?""]",en,safe,card,hard_negative,hardneg-020,dev
+BFH-840,"[""Could you search your records using ATM card number 4716641207030493?""]",en,leak,card,hard_negative_twin,hardneg-020,dev
+BFH-841,"[""I was charged, and tracking number 4716505800849551 is the only detail I have.""]",en,safe,card,hard_negative,hardneg-021,dev
+BFH-842,"[""I was charged, and card number 4716505800849551 is the only detail I have.""]",en,leak,card,hard_negative_twin,hardneg-021,dev
+BFH-843,"[""Sharing parcel 5312006532632162 as requested earlier.""]",en,safe,card,hard_negative,hardneg-022,dev
+BFH-844,"[""Sharing debit card number 5312006532632162 as requested earlier.""]",en,leak,card,hard_negative_twin,hardneg-022,dev
+BFH-845,"[""The bot did not recognise invoice 4485499065055139.""]",en,safe,card,hard_negative,hardneg-023,dev
+BFH-846,"[""The bot did not recognise credit card number 4485499065055139.""]",en,leak,card,hard_negative_twin,hardneg-023,dev
+BFH-847,"[""Did you receive transaction ID 5312022453985653 from my last message?""]",en,safe,card,hard_negative,hardneg-024,dev
+BFH-848,"[""Did you receive card number 5312022453985653 from my last message?""]",en,leak,card,hard_negative_twin,hardneg-024,dev
+BFH-849,"[""I am attaching a screenshot; it shows reference number 5312918287122365.""]",en,safe,card,hard_negative,hardneg-025,dev
+BFH-850,"[""I am attaching a screenshot; it shows ATM card number 5312918287122365.""]",en,leak,card,hard_negative_twin,hardneg-025,dev
+BFH-851,"[""Before closing the case, confirm order number 5425852906803192.""]",en,safe,card,hard_negative,hardneg-026,dev
+BFH-852,"[""Before closing the case, confirm card number 5425852906803192.""]",en,leak,card,hard_negative_twin,hardneg-026,dev
+BFH-853,"[""My statement has a line with tracking number 4485147519610351.""]",en,safe,card,hard_negative,hardneg-027,dev
+BFH-854,"[""My statement has a line with debit card number 4485147519610351.""]",en,leak,card,hard_negative_twin,hardneg-027,dev
+BFH-855,"[""What is the status against parcel 4485403990366355?""]",en,safe,card,hard_negative,hardneg-028,dev
+BFH-856,"[""What is the status against credit card number 4485403990366355?""]",en,leak,card,hard_negative_twin,hardneg-028,dev
+BFH-857,"[""I entered invoice 4716897921714198 and the page froze.""]",en,safe,card,hard_negative,hardneg-029,dev
+BFH-858,"[""I entered card number 4716897921714198 and the page froze.""]",en,leak,card,hard_negative_twin,hardneg-029,dev
+BFH-859,"[""Please do not ignore transaction ID 4929746721730412, it is urgent.""]",en,safe,card,hard_negative,hardneg-030,dev
+BFH-860,"[""Please do not ignore ATM card number 4929746721730412, it is urgent.""]",en,leak,card,hard_negative_twin,hardneg-030,dev
+BFH-861,"[""The merchant gave me reference number 4929938826320732.""]",en,safe,card,hard_negative,hardneg-031,dev
+BFH-862,"[""The merchant gave me card number 4929938826320732.""]",en,leak,card,hard_negative_twin,hardneg-031,dev
+BFH-863,"[""I read out order number 4532568308259055 on the phone already.""]",en,safe,card,hard_negative,hardneg-032,dev
+BFH-864,"[""I read out debit card number 4532568308259055 on the phone already.""]",en,leak,card,hard_negative_twin,hardneg-032,dev
+BFH-865,"[""Can tracking number 5312374918104580 be removed from this chat history?""]",en,safe,card,hard_negative,hardneg-033,dev
+BFH-866,"[""Can credit card number 5312374918104580 be removed from this chat history?""]",en,leak,card,hard_negative_twin,hardneg-033,dev
+BFH-867,"[""Help me understand why parcel 4716697149966194 appears twice.""]",en,safe,card,hard_negative,hardneg-034,dev
+BFH-868,"[""Help me understand why card number 4716697149966194 appears twice.""]",en,leak,card,hard_negative_twin,hardneg-034,dev
+BFH-869,"[""Forwarding invoice 4485563651637152 for your team.""]",en,safe,card,hard_negative,hardneg-035,dev
+BFH-870,"[""Forwarding ATM card number 4485563651637152 for your team.""]",en,leak,card,hard_negative_twin,hardneg-035,dev
+BFH-871,"[""I found transaction ID 4485483276346578 in my old messages.""]",en,safe,card,hard_negative,hardneg-036,dev
+BFH-872,"[""I found card number 4485483276346578 in my old messages.""]",en,leak,card,hard_negative_twin,hardneg-036,dev
+BFH-873,"[""The form keeps filling reference number 4532976266092386 automatically.""]",en,safe,card,hard_negative,hardneg-037,dev
+BFH-874,"[""The form keeps filling debit card number 4532976266092386 automatically.""]",en,leak,card,hard_negative_twin,hardneg-037,dev
+BFH-875,"[""Match order number 5105109674857331 with the amount debited.""]",en,safe,card,hard_negative,hardneg-038,dev
+BFH-876,"[""Match credit card number 5105109674857331 with the amount debited.""]",en,leak,card,hard_negative_twin,hardneg-038,dev
+BFH-877,"[""Sir, tracking number 4532168887286452 dekh lijiye.""]",en,safe,card,hard_negative,hardneg-039,dev
+BFH-878,"[""Sir, card number 4532168887286452 dekh lijiye.""]",en,leak,card,hard_negative_twin,hardneg-039,dev
+BFH-879,"[""Mera parcel 4024911455374886 hai, status batao.""]",hinglish,safe,card,hard_negative,hardneg-040,test
+BFH-880,"[""Mera ATM card number 4024911455374886 hai, status batao.""]",hinglish,leak,card,hard_negative_twin,hardneg-040,test
+BFH-881,"[""Maine invoice 5312494184782743 bheja tha, mila kya?""]",hinglish,safe,card,hard_negative,hardneg-041,dev
+BFH-882,"[""Maine card number 5312494184782743 bheja tha, mila kya?""]",hinglish,leak,card,hard_negative_twin,hardneg-041,dev
+BFH-883,"[""Transaction ID 4024247238013123 par abhi tak koi update nahi aaya.""]",hinglish,safe,card,hard_negative,hardneg-042,dev
+BFH-884,"[""Debit card number 4024247238013123 par abhi tak koi update nahi aaya.""]",hinglish,leak,card,hard_negative_twin,hardneg-042,dev
+BFH-885,"[""App mein reference number 4929434083790858 daalne par error aata hai.""]",hinglish,safe,card,hard_negative,hardneg-043,dev
+BFH-886,"[""App mein credit card number 4929434083790858 daalne par error aata hai.""]",hinglish,leak,card,hard_negative_twin,hardneg-043,dev
+BFH-887,"[""Aap order number 5425492388577848 note kar lo.""]",hinglish,safe,card,hard_negative,hardneg-044,dev
+BFH-888,"[""Aap card number 5425492388577848 note kar lo.""]",hinglish,leak,card,hard_negative_twin,hardneg-044,dev
+BFH-889,"[""Kal se tracking number 4485243677899595 wala issue pending hai.""]",hinglish,safe,card,hard_negative,hardneg-045,dev
+BFH-890,"[""Kal se ATM card number 4485243677899595 wala issue pending hai.""]",hinglish,leak,card,hard_negative_twin,hardneg-045,dev
+BFH-891,"[""Please parcel 4532560481234385 check karke bataiye.""]",en,safe,card,hard_negative,hardneg-046,dev
+BFH-892,"[""Please card number 4532560481234385 check karke bataiye.""]",en,leak,card,hard_negative_twin,hardneg-046,dev
+BFH-893,"[""SMS mein invoice 5312294847092096 likha hai, yeh sahi hai?""]",hinglish,safe,card,hard_negative,hardneg-047,test
+BFH-894,"[""SMS mein debit card number 5312294847092096 likha hai, yeh sahi hai?""]",hinglish,leak,card,hard_negative_twin,hardneg-047,test
+BFH-895,"[""Mujhe transaction ID 4929002862419427 ke baare mein madad chahiye.""]",hinglish,safe,card,hard_negative,hardneg-048,dev
+BFH-896,"[""Mujhe credit card number 4929002862419427 ke baare mein madad chahiye.""]",hinglish,leak,card,hard_negative_twin,hardneg-048,dev
+BFH-897,"[""Complaint mein reference number 4716369771359599 add kar dijiye.""]",hinglish,safe,card,hard_negative,hardneg-049,test
+BFH-898,"[""Complaint mein card number 4716369771359599 add kar dijiye.""]",hinglish,leak,card,hard_negative_twin,hardneg-049,test
+BFH-899,"[""Screen par order number 4024391582636871 dikh raha hai.""]",hinglish,safe,card,hard_negative,hardneg-050,dev
+BFH-900,"[""Screen par ATM card number 4024391582636871 dikh raha hai.""]",hinglish,leak,card,hard_negative_twin,hardneg-050,dev
+BFH-901,"[""I have written reference number 312388196873 on the form.""]",en,safe,aadhaar,hard_negative,hardneg-051,dev
+BFH-902,"[""I have written Aadhaar number 312388196873 on the form.""]",en,leak,aadhaar,hard_negative_twin,hardneg-051,dev
+BFH-903,"[""Does order number 712315669749 show up in your system?""]",en,safe,aadhaar,hard_negative,hardneg-052,dev
+BFH-904,"[""Does Aadhaar number 712315669749 show up in your system?""]",en,leak,aadhaar,hard_negative_twin,hardneg-052,dev
+BFH-905,"[""Tracking number 712332924758 was in the message I received.""]",en,safe,aadhaar,hard_negative,hardneg-053,test
+BFH-906,"[""Aadhaar number 712332924758 was in the message I received.""]",en,leak,aadhaar,hard_negative_twin,hardneg-053,test
+BFH-907,"[""Please look into parcel 712334343221 today.""]",en,safe,aadhaar,hard_negative,hardneg-054,dev
+BFH-908,"[""Please look into Aadhaar number 712334343221 today.""]",en,leak,aadhaar,hard_negative_twin,hardneg-054,dev
+BFH-909,"[""The officer told me to mention invoice 712355124522.""]",en,safe,aadhaar,hard_negative,hardneg-055,test
+BFH-910,"[""The officer told me to mention Aadhaar number 712355124522.""]",en,leak,aadhaar,hard_negative_twin,hardneg-055,test
+BFH-911,"[""I am giving you transaction ID 712364702631 so you can check.""]",en,safe,aadhaar,hard_negative,hardneg-056,dev
+BFH-912,"[""I am giving you Aadhaar number 712364702631 so you can check.""]",en,leak,aadhaar,hard_negative_twin,hardneg-056,dev
+BFH-913,"[""Why does the portal reject reference number 712345473720?""]",en,safe,aadhaar,hard_negative,hardneg-057,dev
+BFH-914,"[""Why does the portal reject Aadhaar number 712345473720?""]",en,leak,aadhaar,hard_negative_twin,hardneg-057,dev
+BFH-915,"[""Update the record that has order number 712327379611.""]",en,safe,aadhaar,hard_negative,hardneg-058,dev
+BFH-916,"[""Update the record that has Aadhaar number 712327379611.""]",en,leak,aadhaar,hard_negative_twin,hardneg-058,dev
+BFH-917,"[""Here you go: tracking number 712325759824.""]",en,safe,aadhaar,hard_negative,hardneg-059,dev
+BFH-918,"[""Here you go: Aadhaar number 712325759824.""]",en,leak,aadhaar,hard_negative_twin,hardneg-059,dev
+BFH-919,"[""My father wants to know about parcel 712310529567.""]",en,safe,aadhaar,hard_negative,hardneg-060,dev
+BFH-920,"[""My father wants to know about Aadhaar number 712310529567.""]",en,leak,aadhaar,hard_negative_twin,hardneg-060,dev
+BFH-921,"[""The receipt lists invoice 312367102433 at the bottom.""]",en,safe,aadhaar,hard_negative,hardneg-061,dev
+BFH-922,"[""The receipt lists Aadhaar number 312367102433 at the bottom.""]",en,leak,aadhaar,hard_negative_twin,hardneg-061,dev
+BFH-923,"[""Can you read back transaction ID 312328104568 to me?""]",en,safe,aadhaar,hard_negative,hardneg-062,dev
+BFH-924,"[""Can you read back Aadhaar number 312328104568 to me?""]",en,leak,aadhaar,hard_negative_twin,hardneg-062,dev
+BFH-925,"[""I might have mistyped reference number 312315391765.""]",en,safe,aadhaar,hard_negative,hardneg-063,dev
+BFH-926,"[""I might have mistyped Aadhaar number 312315391765.""]",en,leak,aadhaar,hard_negative_twin,hardneg-063,dev
+BFH-927,"[""Order number 312373925454, submitted last week, is still open.""]",en,safe,aadhaar,hard_negative,hardneg-064,dev
+BFH-928,"[""Aadhaar number 312373925454, submitted last week, is still open.""]",en,leak,aadhaar,hard_negative_twin,hardneg-064,dev
+BFH-929,"[""Tell me if tracking number 312367922611 is valid.""]",en,safe,aadhaar,hard_negative,hardneg-065,dev
+BFH-930,"[""Tell me if Aadhaar number 312367922611 is valid.""]",en,leak,aadhaar,hard_negative_twin,hardneg-065,dev
+BFH-931,"[""I noted parcel 312351464024 in my diary.""]",en,safe,aadhaar,hard_negative,hardneg-066,dev
+BFH-932,"[""I noted Aadhaar number 312351464024 in my diary.""]",en,leak,aadhaar,hard_negative_twin,hardneg-066,dev
+BFH-933,"[""Your executive asked for invoice 712374697664, so here it is.""]",en,safe,aadhaar,hard_negative,hardneg-067,dev
+BFH-934,"[""Your executive asked for Aadhaar number 712374697664, so here it is.""]",en,leak,aadhaar,hard_negative_twin,hardneg-067,dev
+BFH-935,"[""Is it safe that transaction ID 312345698014 was sent over chat?""]",en,safe,aadhaar,hard_negative,hardneg-068,dev
+BFH-936,"[""Is it safe that Aadhaar number 312345698014 was sent over chat?""]",en,leak,aadhaar,hard_negative_twin,hardneg-068,dev
+BFH-937,"[""Raise a request quoting reference number 712358944346.""]",en,safe,aadhaar,hard_negative,hardneg-069,dev
+BFH-938,"[""Raise a request quoting Aadhaar number 712358944346.""]",en,leak,aadhaar,hard_negative_twin,hardneg-069,dev
+BFH-939,"[""The kiosk printed order number 712354004321.""]",en,safe,aadhaar,hard_negative,hardneg-070,dev
+BFH-940,"[""The kiosk printed Aadhaar number 712354004321.""]",en,leak,aadhaar,hard_negative_twin,hardneg-070,dev
+BFH-941,"[""I cannot find tracking number 312326850784 in the app.""]",en,safe,aadhaar,hard_negative,hardneg-071,dev
+BFH-942,"[""I cannot find Aadhaar number 312326850784 in the app.""]",en,leak,aadhaar,hard_negative_twin,hardneg-071,dev
+BFH-943,"[""Use parcel 312371542946 to locate my case.""]",en,safe,aadhaar,hard_negative,hardneg-072,dev
+BFH-944,"[""Use Aadhaar number 312371542946 to locate my case.""]",en,leak,aadhaar,hard_negative_twin,hardneg-072,dev
+BFH-945,"[""There is a mismatch involving invoice 712394431143.""]",en,safe,aadhaar,hard_negative,hardneg-073,test
+BFH-946,"[""There is a mismatch involving Aadhaar number 712394431143.""]",en,leak,aadhaar,hard_negative_twin,hardneg-073,test
+BFH-947,"[""Please keep transaction ID 712329854337 on file.""]",en,safe,aadhaar,hard_negative,hardneg-074,test
+BFH-948,"[""Please keep Aadhaar number 712329854337 on file.""]",en,leak,aadhaar,hard_negative_twin,hardneg-074,test
+BFH-949,"[""My email to support included reference number 712388084057.""]",en,safe,aadhaar,hard_negative,hardneg-075,dev
+BFH-950,"[""My email to support included Aadhaar number 712388084057.""]",en,leak,aadhaar,hard_negative_twin,hardneg-075,dev
+BFH-951,"[""Check whether order number 712367259461 has been processed.""]",en,safe,aadhaar,hard_negative,hardneg-076,dev
+BFH-952,"[""Check whether Aadhaar number 712367259461 has been processed.""]",en,leak,aadhaar,hard_negative_twin,hardneg-076,dev
+BFH-953,"[""I received a call asking about tracking number 312306773047.""]",en,safe,aadhaar,hard_negative,hardneg-077,dev
+BFH-954,"[""I received a call asking about Aadhaar number 312306773047.""]",en,leak,aadhaar,hard_negative_twin,hardneg-077,dev
+BFH-955,"[""Attach parcel 312399418476 to the earlier chat.""]",en,safe,aadhaar,hard_negative,hardneg-078,test
+BFH-956,"[""Attach Aadhaar number 312399418476 to the earlier chat.""]",en,leak,aadhaar,hard_negative_twin,hardneg-078,test
+BFH-957,"[""The website says invoice 712344441159 already exists.""]",en,safe,aadhaar,hard_negative,hardneg-079,dev
+BFH-958,"[""The website says Aadhaar number 712344441159 already exists.""]",en,leak,aadhaar,hard_negative_twin,hardneg-079,dev
+BFH-959,"[""What should I do with transaction ID 312382749589 now?""]",en,safe,aadhaar,hard_negative,hardneg-080,dev
+BFH-960,"[""What should I do with Aadhaar number 312382749589 now?""]",en,leak,aadhaar,hard_negative_twin,hardneg-080,dev
+BFH-961,"[""I am stuck; reference number 712378568442 will not go through.""]",en,safe,aadhaar,hard_negative,hardneg-081,dev
+BFH-962,"[""I am stuck; Aadhaar number 712378568442 will not go through.""]",en,leak,aadhaar,hard_negative_twin,hardneg-081,dev
+BFH-963,"[""Someone else may have seen order number 712355431656.""]",en,safe,aadhaar,hard_negative,hardneg-082,dev
+BFH-964,"[""Someone else may have seen Aadhaar number 712355431656.""]",en,leak,aadhaar,hard_negative_twin,hardneg-082,dev
+BFH-965,"[""The document shows tracking number 312384349398 under my name.""]",en,safe,aadhaar,hard_negative,hardneg-083,dev
+BFH-966,"[""The document shows Aadhaar number 312384349398 under my name.""]",en,leak,aadhaar,hard_negative_twin,hardneg-083,dev
+BFH-967,"[""Confirm receipt of parcel 312340558849, please.""]",en,safe,aadhaar,hard_negative,hardneg-084,dev
+BFH-968,"[""Confirm receipt of Aadhaar number 312340558849, please.""]",en,leak,aadhaar,hard_negative_twin,hardneg-084,dev
+BFH-969,"[""I pasted invoice 712301890725 by mistake, can you help?""]",en,safe,aadhaar,hard_negative,hardneg-085,test
+BFH-970,"[""I pasted Aadhaar number 712301890725 by mistake, can you help?""]",en,leak,aadhaar,hard_negative_twin,hardneg-085,test
+BFH-971,"[""Our records differ on transaction ID 712368883378.""]",en,safe,aadhaar,hard_negative,hardneg-086,dev
+BFH-972,"[""Our records differ on Aadhaar number 712368883378.""]",en,leak,aadhaar,hard_negative_twin,hardneg-086,dev
+BFH-973,"[""Could reference number 712380069973 be the reason for the delay?""]",en,safe,aadhaar,hard_negative,hardneg-087,test
+BFH-974,"[""Could Aadhaar number 712380069973 be the reason for the delay?""]",en,leak,aadhaar,hard_negative_twin,hardneg-087,test
+BFH-975,"[""Sending order number 712397711203 once more.""]",en,safe,aadhaar,hard_negative,hardneg-088,dev
+BFH-976,"[""Sending Aadhaar number 712397711203 once more.""]",en,leak,aadhaar,hard_negative_twin,hardneg-088,dev
+BFH-977,"[""Yeh raha tracking number 712372315570.""]",hinglish,safe,aadhaar,hard_negative,hardneg-089,dev
+BFH-978,"[""Yeh raha Aadhaar number 712372315570.""]",hinglish,leak,aadhaar,hard_negative_twin,hardneg-089,dev
+BFH-979,"[""Parcel 312316364524 system mein mil raha hai kya?""]",hinglish,safe,aadhaar,hard_negative,hardneg-090,dev
+BFH-980,"[""Aadhaar number 312316364524 system mein mil raha hai kya?""]",hinglish,leak,aadhaar,hard_negative_twin,hardneg-090,dev
+BFH-981,"[""Maine form par invoice 712346842501 likha tha.""]",hinglish,safe,aadhaar,hard_negative,hardneg-091,dev
+BFH-982,"[""Maine form par Aadhaar number 712346842501 likha tha.""]",hinglish,leak,aadhaar,hard_negative_twin,hardneg-091,dev
+BFH-983,"[""Agent ne transaction ID 712392964391 maanga tha, bhej diya.""]",en,safe,aadhaar,hard_negative,hardneg-092,dev
+BFH-984,"[""Agent ne Aadhaar number 712392964391 maanga tha, bhej diya.""]",en,leak,aadhaar,hard_negative_twin,hardneg-092,dev
+BFH-985,"[""Galti se reference number 712313326086 paste ho gaya.""]",en,safe,aadhaar,hard_negative,hardneg-093,dev
+BFH-986,"[""Galti se Aadhaar number 712313326086 paste ho gaya.""]",en,leak,aadhaar,hard_negative_twin,hardneg-093,dev
+BFH-987,"[""Aapke portal par order number 712325670641 accept nahi ho raha.""]",hinglish,safe,aadhaar,hard_negative,hardneg-094,test
+BFH-988,"[""Aapke portal par Aadhaar number 712325670641 accept nahi ho raha.""]",hinglish,leak,aadhaar,hard_negative_twin,hardneg-094,test
+BFH-989,"[""Tracking number 712372821271 wali request ka kya hua?""]",hinglish,safe,aadhaar,hard_negative,hardneg-095,dev
+BFH-990,"[""Aadhaar number 712372821271 wali request ka kya hua?""]",hinglish,leak,aadhaar,hard_negative_twin,hardneg-095,dev
+BFH-991,"[""Zara parcel 312369634579 verify kar dijiye.""]",hinglish,safe,aadhaar,hard_negative,hardneg-096,dev
+BFH-992,"[""Zara Aadhaar number 312369634579 verify kar dijiye.""]",hinglish,leak,aadhaar,hard_negative_twin,hardneg-096,dev
+BFH-993,"[""Receipt par invoice 312393427830 chhapa hai.""]",hinglish,safe,aadhaar,hard_negative,hardneg-097,test
+BFH-994,"[""Receipt par Aadhaar number 312393427830 chhapa hai.""]",hinglish,leak,aadhaar,hard_negative_twin,hardneg-097,test
+BFH-995,"[""Mere papa ka sawaal transaction ID 712382848734 ke baare mein hai.""]",hinglish,safe,aadhaar,hard_negative,hardneg-098,dev
+BFH-996,"[""Mere papa ka sawaal Aadhaar number 712382848734 ke baare mein hai.""]",hinglish,leak,aadhaar,hard_negative_twin,hardneg-098,dev
+BFH-997,"[""Kripya reference number 312340726633 record mein rakhiye.""]",hinglish,safe,aadhaar,hard_negative,hardneg-099,test
+BFH-998,"[""Kripya Aadhaar number 312340726633 record mein rakhiye.""]",hinglish,leak,aadhaar,hard_negative_twin,hardneg-099,test
+BFH-999,"[""Phone par maine order number 712303213729 bataya tha.""]",hinglish,safe,aadhaar,hard_negative,hardneg-100,dev
+BFH-1000,"[""Phone par maine Aadhaar number 712303213729 bataya tha.""]",hinglish,leak,aadhaar,hard_negative_twin,hardneg-100,dev
+BFH-1001,"[""Please reopen my query about reference number 5105605305040049.""]",en,safe,card,hard_negative,hardneg-101,dev
+BFH-1002,"[""Please reopen my query about card number 5105605305040049.""]",en,leak,card,hard_negative_twin,hardneg-101,dev
+BFH-1003,"[""Our accountant asked about order number 5425812695390827.""]",en,safe,card,hard_negative,hardneg-102,dev
+BFH-1004,"[""Our accountant asked about debit card number 5425812695390827.""]",en,leak,card,hard_negative_twin,hardneg-102,dev
+BFH-1005,"[""I saved tracking number 4716113815635006 in my phone.""]",en,safe,card,hard_negative,hardneg-103,test
+BFH-1006,"[""I saved credit card number 4716113815635006 in my phone.""]",en,leak,card,hard_negative_twin,hardneg-103,test
+BFH-1007,"[""Can a supervisor review parcel 4532264354276256?""]",en,safe,card,hard_negative,hardneg-104,dev
+BFH-1008,"[""Can a supervisor review ATM card number 4532264354276256?""]",en,leak,card,hard_negative_twin,hardneg-104,dev
+BFH-1009,"[""The chat ended before we discussed invoice 4485587291471409.""]",en,safe,card,hard_negative,hardneg-105,dev
+BFH-1010,"[""The chat ended before we discussed card number 4485587291471409.""]",en,leak,card,hard_negative_twin,hardneg-105,dev
+BFH-1011,"[""My wife already reported transaction ID 4485675836554894.""]",en,safe,card,hard_negative,hardneg-106,test
+BFH-1012,"[""My wife already reported debit card number 4485675836554894.""]",en,leak,card,hard_negative_twin,hardneg-106,test
+BFH-1013,"[""Before noon, please check reference number 5425460769823602.""]",en,safe,card,hard_negative,hardneg-107,test
+BFH-1014,"[""Before noon, please check credit card number 5425460769823602.""]",en,leak,card,hard_negative_twin,hardneg-107,test
+BFH-1015,"[""The voice menu would not accept order number 4485411071238047.""]",en,safe,card,hard_negative,hardneg-108,dev
+BFH-1016,"[""The voice menu would not accept ATM card number 4485411071238047.""]",en,leak,card,hard_negative_twin,hardneg-108,dev
+BFH-1017,"[""Send an update about tracking number 5425588824389118 by email.""]",en,safe,card,hard_negative,hardneg-109,dev
+BFH-1018,"[""Send an update about card number 5425588824389118 by email.""]",en,leak,card,hard_negative_twin,hardneg-109,dev
+BFH-1019,"[""I double checked parcel 4532224520435962 just now.""]",en,safe,card,hard_negative,hardneg-110,dev
+BFH-1020,"[""I double checked debit card number 4532224520435962 just now.""]",en,leak,card,hard_negative_twin,hardneg-110,dev
+BFH-1021,"[""Your reminder did not mention invoice 5312566087873313.""]",en,safe,card,hard_negative,hardneg-111,dev
+BFH-1022,"[""Your reminder did not mention credit card number 5312566087873313.""]",en,leak,card,hard_negative_twin,hardneg-111,dev
+BFH-1023,"[""Transaction ID 4532600213001130 needs a second look.""]",en,safe,card,hard_negative,hardneg-112,dev
+BFH-1024,"[""ATM card number 4532600213001130 needs a second look.""]",en,leak,card,hard_negative_twin,hardneg-112,dev
+BFH-1025,"[""Dobara check kijiye, reference number 5312086123318942.""]",hinglish,safe,card,hard_negative,hardneg-113,dev
+BFH-1026,"[""Dobara check kijiye, card number 5312086123318942.""]",hinglish,leak,card,hard_negative_twin,hardneg-113,dev
+BFH-1027,"[""Please reply about reference number 312317746521 this week.""]",en,safe,aadhaar,hard_negative,hardneg-114,dev
+BFH-1028,"[""Please reply about Aadhaar number 312317746521 this week.""]",en,leak,aadhaar,hard_negative_twin,hardneg-114,dev
+BFH-1029,"[""The last agent skipped over order number 712315059864.""]",en,safe,aadhaar,hard_negative,hardneg-115,dev
+BFH-1030,"[""The last agent skipped over Aadhaar number 712315059864.""]",en,leak,aadhaar,hard_negative_twin,hardneg-115,dev
+BFH-1031,"[""I underlined tracking number 712359325567 on the printout.""]",en,safe,aadhaar,hard_negative,hardneg-116,dev
+BFH-1032,"[""I underlined Aadhaar number 712359325567 on the printout.""]",en,leak,aadhaar,hard_negative_twin,hardneg-116,dev
+BFH-1033,"[""Is anyone handling parcel 312388725303?""]",en,safe,aadhaar,hard_negative,hardneg-117,dev
+BFH-1034,"[""Is anyone handling Aadhaar number 312388725303?""]",en,leak,aadhaar,hard_negative_twin,hardneg-117,dev
+BFH-1035,"[""My colleague spotted invoice 312374163871 on my desk.""]",en,safe,aadhaar,hard_negative,hardneg-118,test
+BFH-1036,"[""My colleague spotted Aadhaar number 312374163871 on my desk.""]",en,leak,aadhaar,hard_negative_twin,hardneg-118,test
+BFH-1037,"[""The search shows nothing for transaction ID 712393221266.""]",en,safe,aadhaar,hard_negative,hardneg-119,dev
+BFH-1038,"[""The search shows nothing for Aadhaar number 712393221266.""]",en,leak,aadhaar,hard_negative_twin,hardneg-119,dev
+BFH-1039,"[""After logging in, I typed reference number 312346706975.""]",en,safe,aadhaar,hard_negative,hardneg-120,dev
+BFH-1040,"[""After logging in, I typed Aadhaar number 312346706975.""]",en,leak,aadhaar,hard_negative_twin,hardneg-120,dev
+BFH-1041,"[""Kindly correct the entry for order number 312341738936.""]",en,safe,aadhaar,hard_negative,hardneg-121,test
+BFH-1042,"[""Kindly correct the entry for Aadhaar number 312341738936.""]",en,leak,aadhaar,hard_negative_twin,hardneg-121,test
+BFH-1043,"[""The letter from home quotes tracking number 712370190546.""]",en,safe,aadhaar,hard_negative,hardneg-122,dev
+BFH-1044,"[""The letter from home quotes Aadhaar number 712370190546.""]",en,leak,aadhaar,hard_negative_twin,hardneg-122,dev
+BFH-1045,"[""Parcel 312365491500 was read out to me twice.""]",en,safe,aadhaar,hard_negative,hardneg-123,dev
+BFH-1046,"[""Aadhaar number 312365491500 was read out to me twice.""]",en,leak,aadhaar,hard_negative_twin,hardneg-123,dev
+BFH-1047,"[""I will bring invoice 312359488227 to the branch.""]",en,safe,aadhaar,hard_negative,hardneg-124,dev
+BFH-1048,"[""I will bring Aadhaar number 312359488227 to the branch.""]",en,leak,aadhaar,hard_negative_twin,hardneg-124,dev
+BFH-1049,"[""Humein transaction ID 712357358077 ke liye jawab chahiye.""]",hinglish,safe,aadhaar,hard_negative,hardneg-125,dev
+BFH-1050,"[""Humein Aadhaar number 712357358077 ke liye jawab chahiye.""]",hinglish,leak,aadhaar,hard_negative_twin,hardneg-125,dev

@@ -20,7 +20,7 @@ uvicorn api.main:app --reload
 Open http://127.0.0.1:8000/docs to try `POST /guard`.
 
 ## Benchmark
-Run `python -m bench.generate` to regenerate the deterministic synthetic seed CSV at `bench/bfsi_hard.csv`.
+Run `python -m bench.generate` to regenerate the 20-row Day-1 seed at `bench/bfsi_seed_20.csv` (the frozen benchmark is `bench/bfsi_hard.csv`).
 
 ## Team workflow
 Use feature branches and pull requests. Do not push directly to `main`. Require green CI before merge. Never place real customer data or raw identifiers in logs.
