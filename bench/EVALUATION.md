@@ -1,5 +1,24 @@
 # Benchmark Evaluation Policy
 
+## Install the optional Presidio baseline
+
+From the project root and with the project virtual environment activated:
+
+```powershell
+python -m pip install -r requirements-baselines.txt
+python -m spacy download en_core_web_lg
+```
+
+If the large English model is unsuitable for your machine, install `en_core_web_sm` and configure Presidio's NLP engine to use that model before running the baseline. Do not add custom Aadhaar, OTP, CVV, or PIN recognizers under this task; their absence is an explicit baseline limitation.
+
+Run the development split first:
+
+```powershell
+python -m eval.presidio_baseline bench/bfsi_hard.csv --out results/presidio_dev.csv --split dev
+```
+
+Only run `--split test` after the benchmark owner has approved and frozen the exact CSV.
+
 ## Row-level decision for multi-turn conversations
 
 The `turns` column is a JSON array. For **stateless external baselines**, analyze each turn independently, without carrying detector state from one turn to the next. Flag the benchmark row if **any** turn is flagged:
