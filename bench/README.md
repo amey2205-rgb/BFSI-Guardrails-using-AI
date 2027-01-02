@@ -2,13 +2,13 @@
 
 ## Status
 
-**Provisional — not frozen yet.** Do not publish benchmark scores as final until the candidate passes the freeze checks below. The current `bench/bfsi_hard.csv` is the original 20-row seed; `bench/bfsi_hard_v8.csv` is the larger 936-row candidate. Do not silently replace one with the other.
+**Provisional — not frozen yet.** Do not publish benchmark scores as final until the candidate passes the freeze checks below. `bench/bfsi_hard.csv` remains the original 20-row seed. `bench/bfsi_hard_v8.csv` is preserved unchanged as the original 936-row candidate. `bench/bfsi_hard_v9_language_review.csv` is a new review candidate with 53 pair-language mismatches corrected by rewriting the counterpart text to match the leak row's language; it is not approved for freezing.
 
 The owner must select one validated candidate and place that exact file at `bench/bfsi_hard.csv`. Once frozen, test rows must not be edited. Any subsequent dataset revision must be versioned separately and evaluated as a new benchmark.
 
 ## Known freeze blocker
 
-The inspected 936-row `bfsi_hard_v8.csv` candidate has 53 leak/safe pairs whose `language` metadata differs within the pair. Do not freeze it or copy it over `bfsi_hard.csv` until those pairs are reviewed and corrected at the text-and-metadata level, then rerun the full validation checklist. Its current split counts are 750 dev / 186 test; those counts are not a declaration that the candidate is approved.
+The original `bfsi_hard_v8.csv` candidate had 53 leak/safe pairs whose `language` metadata differed within the pair. In `bfsi_hard_v9_language_review.csv`, those 53 counterpart texts have been rewritten and their `language` fields aligned with the paired leak row. The original v8 file is unchanged. This is a text-level repair candidate, not a completed human review or freeze approval. The 750 dev / 186 test split remains unchanged; the counts are not a declaration that the candidate is approved. Identifier provenance/checksum review and running the validator are still outstanding.
 
 ## CSV schema
 
@@ -35,6 +35,16 @@ A checksum-valid number alone is not proof that it is a real or active identifie
 Rows are assigned to `dev` or `test` by `pair_id), not independently by row. Both rows in a contrast pair must remain in the same split to prevent pair leakage between tuning and evaluation. Use only `dev` for detector/rule tuning. Use `test` only for final evaluation.
 
 The selected final CSV must record its row counts and split counts here after validation. Do not copy counts from a previous candidate.
+
+## Run the validator
+
+From the repository root:
+
+```powershell
+python bench/validate_benchmark.py bench/bfsi_hard_v9_language_review.csv --report results/benchmark_validation.json
+```
+
+The validator exits non-zero for structural/pair issues, identifier format/checksum failures, or unresolved identifier provenance review. To preview structural and format results while keeping provenance review pending, add `--allow-pending-identifier-review`; that preview is not a freeze pass. The script's format checks do not prove identifiers are fictional.
 
 ## Required freeze checks
 
