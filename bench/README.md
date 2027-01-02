@@ -6,6 +6,10 @@
 
 The owner must select one validated candidate and place that exact file at `bench/bfsi_hard.csv`. Once frozen, test rows must not be edited. Any subsequent dataset revision must be versioned separately and evaluated as a new benchmark.
 
+## Known freeze blocker
+
+The inspected 936-row `bfsi_hard_v8.csv` candidate has 53 leak/safe pairs whose `language` metadata differs within the pair. Do not freeze it or copy it over `bfsi_hard.csv` until those pairs are reviewed and corrected at the text-and-metadata level, then rerun the full validation checklist. Its current split counts are 750 dev / 186 test; those counts are not a declaration that the candidate is approved.
+
 ## CSV schema
 
 | Column | Meaning |
