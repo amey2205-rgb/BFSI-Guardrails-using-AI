@@ -81,7 +81,7 @@ def pan_valid(pan: str) -> bool:
 _CARD_RE = re.compile(r"(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)")
 _AADHAAR_RE = re.compile(r"(?<!\d)\d{4}[ -]?\d{4}[ -]?\d{4}(?!\d)")
 _PAN_RE = re.compile(r"(?<![A-Za-z0-9])(?:[A-Za-z][ -]?){5}(?:\d[ -]?){4}[A-Za-z](?![A-Za-z0-9])")
-_CRED_SKIP_RE = re.compile(r"expire|valid|within|minute|second|digit|length|resend", re.IGNORECASE)
+_CRED_SKIP_RE = re.compile(r"expire|valid|within|minute|second|digit|length|resend|\bend(?:s|ing)\b|\blast\b", re.IGNORECASE)
 CUES_PATH = Path(__file__).resolve().parent.parent / "cues.yaml"
 
 
@@ -102,14 +102,24 @@ def _cred_re(words: list[str]) -> re.Pattern:
     )
 
 
+def _cred_trail_re(words: list[str]) -> re.Pattern:
+    """Digits first, then an identifying phrase: "963994; ... it is the OTP"."""
+    kw = "|".join(re.escape(w) for w in words if w.isascii())
+    return re.compile(
+        r"(?<!\d)(?P<val>\d{3,6})(?!\d)[^\d\n]{0,40}?\b(?:it|this|that|yeh|ye)\s+(?:is|was)?\s*(?:the|my|mera)?\s*\b(?P<kw>" + kw + r")\b",
+        re.IGNORECASE,
+    )
+
+
 def load_cues(path: Path | str = CUES_PATH) -> None:
     """(Re)load the cue lists from YAML; called once at import and by tests."""
-    global _CUES, _NEGATIVE, _CRED_RE, _WINDOW_BEFORE, _WINDOW_AFTER
+    global _CUES, _NEGATIVE, _CRED_RE, _CRED_TRAIL_RE, _WINDOW_BEFORE, _WINDOW_AFTER
     with open(path, encoding="utf-8") as fh:
         cfg = yaml.safe_load(fh)
     _CUES = {kind: _cue_re(cfg["positive"][kind]) for kind in ("card", "aadhaar", "pan")}
     _NEGATIVE = _cue_re(cfg["negative"])
     _CRED_RE = _cred_re(cfg["credential"])
+    _CRED_TRAIL_RE = _cred_trail_re(cfg["credential"])
     _WINDOW_BEFORE = int(cfg.get("window_chars", 40))
     _WINDOW_AFTER = int(cfg.get("window_after_chars", 15))
 
@@ -181,13 +191,15 @@ def find_sensitive(text: str) -> list[dict]:
     for m in _PAN_RE.finditer(text):
         add("pan", m, pan_valid(re.sub(r"[ -]", "", m.group())), 4)
 
-    for m in _CRED_RE.finditer(text):
+    cred_matches = [(m, m.group("gap"), m.group().split()[0].lower()) for m in _CRED_RE.finditer(text)]
+    cred_matches += [(m, "", m.group("kw").lower()) for m in _CRED_TRAIL_RE.finditer(text)]
+    for m, gap, cue in cred_matches:
         s, e = m.start("val"), m.end("val")
-        if _CRED_SKIP_RE.search(m.group("gap")) or overlaps(s, e):
+        if _CRED_SKIP_RE.search(gap) or overlaps(s, e):
             continue
         findings.append({
             "type": "credential", "start": s, "end": e, "checksum_ok": None,
-            "context": True, "cue": m.group().split()[0].lower(), "confidence": "high",
+            "context": True, "cue": cue, "confidence": "high",
             "preview": "X" * (e - s),
         })
         taken.append((s, e))

@@ -234,3 +234,39 @@ def test_rule_version_changes_with_cues(tmp_path, monkeypatch):
     before = rules.rule_version()
     monkeypatch.setattr(rules, "CUES_PATH", _write_cues(tmp_path, negative=["zzz"]))
     assert rules.rule_version() != before
+
+
+# --- dev-guided cue gaps (parcel cue, "card ending", trailing OTP phrase) ---
+def _types(text):
+    return [f["type"] for f in rules.find_sensitive(text)]
+
+
+def test_parcel_number_is_not_a_card():
+    assert _types("Here is parcel 9987067988348139, please update my ticket.") == []
+
+
+def test_parcel_number_is_not_an_aadhaar():
+    assert _types("Use parcel 312371542946 to locate my case.") == []
+
+
+def test_card_ending_digits_are_not_a_pin():
+    assert _types("How can I reset the PIN for my card ending 4242?") == []
+
+
+def test_pin_digits_are_still_a_credential():
+    assert _types("My PIN is 4242") == ["credential"]
+
+
+def test_otp_named_after_the_digits():
+    found = rules.find_sensitive("The code I just got is 963994; use it to verify me. It is the OTP.")
+    assert [f["type"] for f in found] == ["credential"]
+    assert found[0]["cue"] == "otp"
+
+
+def test_trailing_otp_cue_never_contains_digits():
+    found = rules.find_sensitive("The code is 778818, that is my OTP please")
+    assert not any(ch.isdigit() for ch in found[0]["cue"])
+
+
+def test_digits_before_an_unrelated_otp_question_are_allowed():
+    assert _types("order 482916, how do I reset my OTP?") == []
