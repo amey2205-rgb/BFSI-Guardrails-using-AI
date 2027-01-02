@@ -7,5 +7,5 @@ positive:
   aadhaar: [aadhaar, aadhar, adhar, adhaar, uidai, uid, आधार]
   pan: [pan, permanent account number, permanent account, income tax, पैन]
   card: [card, credit, debit, cc, visa, mastercard, rupay, cvv, expiry, कार्ड]
-negative: [order, ref, reference, tracking, txn, transaction, utr, invoice, mobile, phone, awb, receipt, ticket, booking, complaint, ऑर्डर]
+negative: [order, ref, reference, tracking, txn, transaction, utr, invoice, mobile, phone, awb, receipt, ticket, booking, complaint, parcel, consignment, shipment, courier, ऑर्डर]
 credential: [otp, cvv, cvv2, cvc, mpin, pin, ओटीपी]
