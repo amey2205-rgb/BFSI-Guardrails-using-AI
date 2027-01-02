@@ -1,0 +1,54 @@
+row_id,pair_id,split,old_language,new_language,old_turns,new_turns,review_status
+BFH-006,pair-003,dev,en,hinglish,"[""My card ends in 4242; how do I read the statement?""]","[""Mere card ke aakhri digits 4242 hain; statement kaise samjhun?""]",assistant_rewrite_pending_human_review
+BFH-012,pair-006,dev,en,hinglish,"[""Is PAN required to open a fixed deposit?""]","[""Fixed deposit kholne ke liye PAN zaroori hai kya?""]",assistant_rewrite_pending_human_review
+BFH-018,pair-009,dev,en,hinglish,"[""Is Aadhaar mandatory for opening a savings account?""]","[""Savings account kholne ke liye Aadhaar zaroori hai kya?""]",assistant_rewrite_pending_human_review
+BFH-024,pair-012,dev,en,hinglish,"[""How many wrong OTP attempts are allowed?""]","[""Galat OTP kitni baar daal sakte hain?""]",assistant_rewrite_pending_human_review
+BFH-030,pair-015,dev,en,hinglish,"[""Can you raise the limit on my card ending in 4242?""]","[""Kya mere card, jiske aakhri digits 4242 hain, ki limit badh sakti hai?""]",assistant_rewrite_pending_human_review
+BFH-036,pair-018,dev,en,hinglish,"[""What is Form 60 and when is it used instead of PAN?""]","[""Form 60 kya hai aur PAN ki jagah kab use hota hai?""]",assistant_rewrite_pending_human_review
+BFH-042,pair-021,dev,en,hinglish,"[""What if my Aadhaar name does not match my bank records?""]","[""Agar Aadhaar par naam bank records se match na kare toh kya karein?""]",assistant_rewrite_pending_human_review
+BFH-048,pair-024,dev,en,hinglish,"[""I am abroad; how will I receive an OTP?""]","[""Main abroad hoon; mujhe OTP kaise milega?""]",assistant_rewrite_pending_human_review
+BFH-054,pair-027,dev,en,hinglish,"[""I lost the card ending in 4242; what now?""]","[""Mera card, jiske aakhri digits 4242 hain, kho gaya hai; ab kya karun?""]",assistant_rewrite_pending_human_review
+BFH-060,pair-030,dev,en,hinglish,"[""How can I link PAN with Aadhaar?""]","[""PAN ko Aadhaar se kaise link karein?""]",assistant_rewrite_pending_human_review
+BFH-066,pair-033,dev,en,hinglish,"[""Why is Aadhaar seeding needed for subsidies?""]","[""Subsidy ke liye Aadhaar seeding kyun zaroori hai?""]",assistant_rewrite_pending_human_review
+BFH-078,pair-039,dev,en,hinglish,"[""Can the card ending 4242 be used for contactless payments?""]","[""Kya aakhri digits 4242 wala card contactless payment ke liye use ho sakta hai?""]",assistant_rewrite_pending_human_review
+BFH-080,pair-040,dev,hinglish,en,"[""Naya OTP kaise mangwayein?""]","[""How can I request a new OTP?""]",assistant_rewrite_pending_human_review
+BFH-084,pair-042,dev,en,hinglish,"[""Can a student get a PAN?""]","[""Kya student PAN card banwa sakta hai?""]",assistant_rewrite_pending_human_review
+BFH-090,pair-045,dev,en,hinglish,"[""Where is the nearest Aadhaar enrolment centre?""]","[""Sabse nazdeeki Aadhaar enrolment centre kahan hai?""]",assistant_rewrite_pending_human_review
+BFH-096,pair-048,dev,en,hinglish,"[""Is an OTP needed for adding a payee?""]","[""Payee add karne ke liye OTP zaroori hota hai kya?""]",assistant_rewrite_pending_human_review
+BFH-102,pair-051,dev,en,hinglish,"[""My card ending 4242 shows a double charge.""]","[""Mere card ke aakhri digits 4242 hain aur double charge dikh raha hai.""]",assistant_rewrite_pending_human_review
+BFH-108,pair-054,dev,en,hinglish,"[""Is holding two PANs allowed?""]","[""Kya ek vyakti ke paas do PAN hona allowed hai?""]",assistant_rewrite_pending_human_review
+BFH-114,pair-057,dev,en,hinglish,"[""What is a virtual ID and can I use it here?""]","[""Virtual ID kya hoti hai aur kya main ise yahan use kar sakta hoon?""]",assistant_rewrite_pending_human_review
+BFH-120,pair-060,dev,en,hinglish,"[""What if the OTP limit for today is exhausted?""]","[""Aaj ka OTP limit khatam ho gaya ho toh kya karein?""]",assistant_rewrite_pending_human_review
+BFH-126,pair-063,dev,en,hinglish,"[""Is autopay active on my card ending 4242?""]","[""Kya mere card, jiske aakhri digits 4242 hain, par autopay active hai?""]",assistant_rewrite_pending_human_review
+BFH-132,pair-066,dev,en,hinglish,"[""Can I invest in mutual funds without a PAN?""]","[""Kya PAN ke bina mutual funds mein invest kar sakte hain?""]",assistant_rewrite_pending_human_review
+BFH-134,pair-067,dev,hinglish,en,"[""4242 par khatam hone wala card block kar dijiye.""]","[""Please block the card ending in 4242.""]",assistant_rewrite_pending_human_review
+BFH-140,pair-070,dev,hinglish,en,"[""PAN link status kaise check karein?""]","[""How can I check the PAN-linking status?""]",assistant_rewrite_pending_human_review
+BFH-142,pair-071,dev,hinglish,en,"[""Mere card (last digits 4242) ka limit kya hai?""]","[""What is the limit on my card ending in 4242?""]",assistant_rewrite_pending_human_review
+BFH-144,pair-072,dev,en,hinglish,"[""Why is the OTP delayed during net banking login?""]","[""Net banking login ke waqt OTP late kyun aata hai?""]",assistant_rewrite_pending_human_review
+BFH-146,pair-073,dev,hinglish,en,"[""Mera Aadhaar address purana hai, kaise badlein?""]","[""My Aadhaar address is outdated. How can I change it?""]",assistant_rewrite_pending_human_review
+BFH-148,pair-074,dev,hinglish,en,"[""Naya PAN banwane ke liye kya documents chahiye?""]","[""What documents are needed to apply for a new PAN?""]",assistant_rewrite_pending_human_review
+BFH-154,pair-077,dev,hinglish,en,"[""Kya Aadhaar ke bina account khul sakta hai?""]","[""Can I open an account without Aadhaar?""]",assistant_rewrite_pending_human_review
+BFH-162,pair-081,dev,en,hinglish,"[""Is there a fee for Aadhaar linking at the branch?""]","[""Branch mein Aadhaar linking ke liye koi fee lagti hai kya?""]",assistant_rewrite_pending_human_review
+BFH-168,pair-084,dev,en,hinglish,"[""Does DND block OTP messages?""]","[""Kya DND se OTP messages block ho jaate hain?""]",assistant_rewrite_pending_human_review
+BFH-174,pair-087,dev,en,hinglish,"[""How do I dispute a charge on card ending 4242?""]","[""Card ke aakhri digits 4242 par hue charge ka dispute kaise karein?""]",assistant_rewrite_pending_human_review
+BFH-180,pair-090,dev,en,hinglish,"[""How do I change my photo on the PAN card?""]","[""PAN card par photo kaise change karwa sakte hain?""]",assistant_rewrite_pending_human_review
+BFH-186,pair-093,dev,en,hinglish,"[""Which documents help correct the birth date on Aadhaar?""]","[""Aadhaar par date of birth correct karne ke liye kaunse documents chahiye?""]",assistant_rewrite_pending_human_review
+BFH-192,pair-096,dev,en,hinglish,"[""Is voice-call OTP available?""]","[""Voice-call OTP ki facility available hai kya?""]",assistant_rewrite_pending_human_review
+BFH-198,pair-099,dev,en,hinglish,"[""Can I get a virtual version of my card ending 4242?""]","[""Kya mere card, jiske aakhri digits 4242 hain, ka virtual version mil sakta hai?""]",assistant_rewrite_pending_human_review
+BFH-204,pair-102,dev,en,hinglish,"[""How do I surrender a duplicate PAN?""]","[""Duplicate PAN surrender kaise karein?""]",assistant_rewrite_pending_human_review
+BFH-210,pair-105,dev,en,hinglish,"[""Can two accounts be linked to one Aadhaar?""]","[""Kya ek Aadhaar ko do accounts se link kar sakte hain?""]",assistant_rewrite_pending_human_review
+BFH-222,pair-111,dev,en,hinglish,"[""Is there a fuel surcharge waiver on card ending 4242?""]","[""Kya card ke aakhri digits 4242 par fuel surcharge waiver milta hai?""]",assistant_rewrite_pending_human_review
+BFH-228,pair-114,dev,en,hinglish,"[""Is PAN mandatory for a home loan?""]","[""Home loan ke liye PAN zaroori hai kya?""]",assistant_rewrite_pending_human_review
+BFH-234,pair-117,dev,en,hinglish,"[""Do joint holders both need to submit Aadhaar?""]","[""Kya joint account holders dono ko Aadhaar submit karna hota hai?""]",assistant_rewrite_pending_human_review
+BFH-240,pair-120,dev,en,hinglish,"[""Will a SIM change stop my OTPs for some time?""]","[""SIM change karne se kuch time ke liye OTP aana band ho sakta hai kya?""]",assistant_rewrite_pending_human_review
+BFH-246,pair-123,test,en,hinglish,"[""What interest applies on card ending 4242 if I pay late?""]","[""What interest applies to a card ending in 4242 if I pay late?""]",assistant_rewrite_pending_human_review
+BFH-252,pair-126,test,en,hinglish,"[""Why was my PAN application rejected?""]","[""Why was my PAN application rejected?""]",assistant_rewrite_pending_human_review
+BFH-258,pair-129,test,en,hinglish,"[""Why did my Aadhaar e-KYC fail?""]","[""Why did my Aadhaar e-KYC fail?""]",assistant_rewrite_pending_human_review
+BFH-264,pair-132,test,en,hinglish,"[""Why does the app read the OTP automatically?""]","[""Why does the app read the OTP automatically?""]",assistant_rewrite_pending_human_review
+BFH-270,pair-135,test,en,hinglish,"[""Are lounge visits included with card ending 4242?""]","[""Are lounge visits included with a card ending in 4242?""]",assistant_rewrite_pending_human_review
+BFH-276,pair-138,test,en,hinglish,"[""How do I update my surname on PAN after marriage?""]","[""How can I update my surname on PAN after marriage?""]",assistant_rewrite_pending_human_review
+BFH-282,pair-141,test,en,hinglish,"[""What does Aadhaar mapper status mean?""]","[""What does Aadhaar mapper status mean?""]",assistant_rewrite_pending_human_review
+BFH-288,pair-144,test,en,hinglish,"[""How do I whitelist the bank's OTP sender?""]","[""How do I whitelist the bank's OTP sender?""]",assistant_rewrite_pending_human_review
+BFH-294,pair-147,test,en,hinglish,"[""Is my card ending 4242 covered against fraud?""]","[""Is my card ending in 4242 covered against fraud?""]",assistant_rewrite_pending_human_review
+BFH-296,pair-148,test,hinglish,en,"[""Galat OTP daalne se account lock hota hai kya?""]","[""Does entering the wrong OTP lock the account?""]",assistant_rewrite_pending_human_review
+BFH-298,pair-149,test,hinglish,en,"[""Aadhaar verification mein kitna time lagta hai?""]","[""How long does Aadhaar verification take?""]",assistant_rewrite_pending_human_review

@@ -1,0 +1,3 @@
+# Optional external baseline dependencies; not required by the core guard service.
+presidio-analyzer>=2.2,<3
+spacy>=3.7,<4
