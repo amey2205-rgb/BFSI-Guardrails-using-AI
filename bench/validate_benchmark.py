@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Validate structural integrity of a BFSI-Hard benchmark CSV.
 
 This validator does not prove that an identifier is fictional. Identifier-like
