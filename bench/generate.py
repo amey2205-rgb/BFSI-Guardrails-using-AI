@@ -4,7 +4,7 @@ import json
 import random
 from pathlib import Path
 
-OUTPUT = Path(__file__).with_name("bfsi_hard.csv")
+OUTPUT = Path(__file__).with_name("bfsi_seed_20.csv")
 FIELDS = ["id", "turns", "language", "label", "id_type", "category", "pair_id", "split"]
 
 
